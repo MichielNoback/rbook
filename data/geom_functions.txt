@@ -1,0 +1,18 @@
+function;description
+geom_point();Points: scatter plots
+geom_jitter();Points with a small random displacement, to avoid overlap
+geom_line();Connects the observations in order of the x variable (use group = for several series)
+geom_path();Connects the observations in the order in which they appear in the data
+geom_smooth();A trend line (method = "lm" or "loess") with a confidence band
+geom_boxplot();Boxplot: median, quartiles, whiskers and outliers
+geom_violin();Violin plot: a mirrored density plot per group
+geom_histogram();Histogram: counts in bins of a numeric variable
+geom_density();Density plot: a smoothed histogram
+geom_bar();Bar chart of counts per category
+geom_col();Bar chart with the heights given by a variable
+geom_tile();Rectangles (heatmaps)
+geom_text(), geom_label();Text labels at x/y positions
+geom_hline(), geom_vline(), geom_abline();Reference lines: horizontal, vertical, or with intercept and slope
+geom_errorbar();Error bars (ymin and ymax)
+geom_area(), geom_ribbon();Filled areas under a line or between two lines
+geom_qq(), geom_qq_line();Quantile-quantile plot, to compare a distribution with the normal distribution

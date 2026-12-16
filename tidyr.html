@@ -4,27 +4,56 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 8 Tidying dataframes using Package tidyr | Data Analysis and Visualization using R</title>
+<title>Chapter 11 Tidying data with tidyr | Data Analysis and Visualization using R</title>
 <meta name="author" content="Michiel Noback">
-<meta name="description" content="This chapter explores the package tidyr which is part of the tidyverse set of packages. This package is an essential tool collection in the process of organizing you data in a tidy way. A dataset...">
-<meta name="generator" content="bookdown 0.29 with bs4_book()">
-<meta property="og:title" content="Chapter 8 Tidying dataframes using Package tidyr | Data Analysis and Visualization using R">
+<meta name="description" content="In this chapter you will learn how to recognise untidy data, and make it tidy with pivot_longer(); how to split column names that hold two variables; how to make a wide table with pivot_wider();...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 11 Tidying data with tidyr | Data Analysis and Visualization using R">
 <meta property="og:type" content="book">
-<meta property="og:description" content="This chapter explores the package tidyr which is part of the tidyverse set of packages. This package is an essential tool collection in the process of organizing you data in a tidy way. A dataset...">
+<meta property="og:description" content="In this chapter you will learn how to recognise untidy data, and make it tidy with pivot_longer(); how to split column names that hold two variables; how to make a wide table with pivot_wider();...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 8 Tidying dataframes using Package tidyr | Data Analysis and Visualization using R">
-<meta name="twitter:description" content="This chapter explores the package tidyr which is part of the tidyverse set of packages. This package is an essential tool collection in the process of organizing you data in a tidy way. A dataset...">
+<meta name="twitter:title" content="Chapter 11 Tidying data with tidyr | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn how to recognise untidy data, and make it tidy with pivot_longer(); how to split column names that hold two variables; how to make a wide table with pivot_wider();...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.4.2/transition.js"></script><script src="libs/bs3compat-0.4.2/tabs.js"></script><script src="libs/bs3compat-0.4.2/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.1/htmlwidgets.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
-<script src="libs/datatables-binding-0.27/datatables.js"></script><link href="libs/dt-core-1.12.1/css/jquery.dataTables.min.css" rel="stylesheet">
-<link href="libs/dt-core-1.12.1/css/jquery.dataTables.extra.css" rel="stylesheet">
-<script src="libs/dt-core-1.12.1/js/jquery.dataTables.min.js"></script><link href="libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
-<script src="libs/crosstalk-1.2.0/js/crosstalk.min.js"></script><script src="libs/plotly-binding-4.10.4/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
-<script src="libs/plotly-main-2.11.1/plotly-latest.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
   </style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -51,851 +80,588 @@
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
 <li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
 <li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
-<li><a class="" href="complex-datatypes-and-file-reading.html"><span class="header-section-number">4</span> Complex Datatypes and File Reading</a></li>
-<li><a class="" href="ggplot2.html"><span class="header-section-number">5</span> Basics of the ggplot2 package</a></li>
-<li><a class="" href="built-in-functions.html"><span class="header-section-number">6</span> Built-in Functions</a></li>
-<li><a class="" href="flow-control-and-scripting.html"><span class="header-section-number">7</span> Flow control and scripting</a></li>
-<li><a class="active" href="tidyr.html"><span class="header-section-number">8</span> Tidying dataframes using Package tidyr</a></li>
-<li><a class="" href="mangling.html"><span class="header-section-number">9</span> Old school data mangling</a></li>
-<li><a class="" href="dplyr.html"><span class="header-section-number">10</span> Data mangling with dplyr</a></li>
-<li><a class="" href="regex.html"><span class="header-section-number">11</span> Text processing with regex</a></li>
-<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">12</span> Package ggplot2 revisited</a></li>
-<li><a class="" href="date-time.html"><span class="header-section-number">13</span> Working with date-time data</a></li>
-<li><a class="" href="eda-1.html"><span class="header-section-number">14</span> Exploratory Data Analysis I</a></li>
-<li><a class="" href="eda-2.html"><span class="header-section-number">15</span> Exploratory Data Analysis II</a></li>
-<li><a class="" href="adding-interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
-<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="active" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
 <li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
 <li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
 </ul>
 
         <div class="book-extra">
-          
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
         </div>
       </nav>
 </div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="tidyr" class="section level1" number="8">
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="tidyr" class="section level1" number="11">
 <h1>
-<span class="header-section-number">8</span> Tidying dataframes using Package <code>tidyr</code><a class="anchor" aria-label="anchor" href="#tidyr"><i class="fas fa-link"></i></a>
+<span class="header-section-number">11</span> Tidying data with tidyr<a class="anchor" aria-label="anchor" href="#tidyr"><i class="fas fa-link"></i></a>
 </h1>
-<p>This chapter explores the package <code>tidyr</code> which is part of the <code>tidyverse</code> set of packages.</p>
-<p>This package is an essential tool collection in the process of organizing you data in a <strong><em>tidy</em></strong> way.</p>
-<div class="definitions">
-<p>A dataset is considered <strong><em>tidy</em></strong> when it is formed according to these rules:</p>
-<ol style="list-style-type: decimal">
-<li>Each variable has its own column.</li>
-<li>Each observation has its own row.</li>
-<li>Each value has its own cell.</li>
-</ol>
-</div>
 <div class="info">
-<p>Why do we want tidy data?</p>
+<p><strong>In this chapter you will learn</strong></p>
 <ul>
-<li>Because the entire tidyverse works with tidy data, especially the ggplot2 package.<br>
-</li>
-<li>Pivoting data is also often used to make specific data representations for other purposes.<br>
-</li>
-<li>Finally: we often receive “dirty” data that needs to be processed in order to be able to carry out our analyses.</li>
+<li>how to recognise untidy data, and make it tidy with <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>;</li>
+<li>how to split column names that hold two variables;</li>
+<li>how to make a wide table with <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code>;</li>
+<li>how to split and combine columns with <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code>, <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_position()</a></code>,
+<code><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_delim()</a></code> and <code><a href="https://tidyr.tidyverse.org/reference/unite.html">unite()</a></code>;</li>
+<li>how to find and handle explicit and implicit missing values with <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code>, <code><a href="https://tidyr.tidyverse.org/reference/replace_na.html">replace_na()</a></code>, <code><a href="https://tidyr.tidyverse.org/reference/fill.html">fill()</a></code> and
+<code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code>;</li>
+<li>how to combine tidyr and dplyr in a realistic workflow.</li>
 </ul>
 </div>
-<p>Here is an example dataset, downloaded from the WHO website <a href="https://www.who.int/immunization/monitoring_surveillance/burden/vpd/surveillance_type/active/measles_monthlydata/en/">here</a>
-Note: the original data was exported from Excel to csv, and a text editor was used to replace single quote occurrences (“’”) with an underscore. Otherwise, data will be corrupted.</p>
-<p>The data concerns disease occurrences for two diseases: measles and rubella (“rode hond” in Dutch).
-Suppose I would like to analyse distribution and timeline of these two diseases, in relation to each other.
-There are two problems here:
-1. The data needs to be clean
-2. The data needs to be combined from two files into one dataframe.</p>
-<p>Let’s start with the first: measles.
-Here is part of the measles data. It is not tidy. Why not?</p>
-<div class="inline-table"><table class="table table-sm">
-<caption>
-<span id="tab:load-measles">Table 8.1: </span>Why is this not a tidy dataset?</caption>
-<thead><tr class="header">
-<th align="left">Region</th>
-<th align="left">ISO3</th>
-<th align="left">Country</th>
-<th align="right">Year</th>
-<th align="right">January</th>
-<th align="right">February</th>
-<th align="right">March</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="right">17</td>
-<td align="right">19</td>
-<td align="right">37</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2012</td>
-<td align="right">373</td>
-<td align="right">289</td>
-<td align="right">381</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2013</td>
-<td align="right">725</td>
-<td align="right">646</td>
-<td align="right">734</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2014</td>
-<td align="right">1161</td>
-<td align="right">1101</td>
-<td align="right">1319</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2015</td>
-<td align="right">4</td>
-<td align="right">15</td>
-<td align="right">0</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2016</td>
-<td align="right">3</td>
-<td align="right">2</td>
-<td align="right">0</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2017</td>
-<td align="right">1</td>
-<td align="right">7</td>
-<td align="right">2</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2018</td>
-<td align="right">3</td>
-<td align="right">5</td>
-<td align="right">8</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2019</td>
-<td align="right">120</td>
-<td align="right">94</td>
-<td align="right">281</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">BDI</td>
-<td align="left">Burundi</td>
-<td align="right">2011</td>
-<td align="right">6</td>
-<td align="right">2</td>
-<td align="right">8</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">BDI</td>
-<td align="left">Burundi</td>
-<td align="right">2012</td>
-<td align="right">4</td>
-<td align="right">3</td>
-<td align="right">10</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">BDI</td>
-<td align="left">Burundi</td>
-<td align="right">2013</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">0</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">BDI</td>
-<td align="left">Burundi</td>
-<td align="right">2014</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">0</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">BDI</td>
-<td align="left">Burundi</td>
-<td align="right">2015</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">2</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">BDI</td>
-<td align="left">Burundi</td>
-<td align="right">2016</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="right">0</td>
-</tr>
-</tbody>
-</table></div>
-<p>The monthly counts are in separate columns. However, they are really all the same variable: measles cases. So this data needs to be tidied: There should be only one column called “cases” and another column called “month”. Or maybe even a single column “Date”? Because year and month are actually elements of a single unit of course. We’ll leave that for a later chapter.</p>
-<div id="the-pivot_longer-function" class="section level2" number="8.1">
-<h2>
-<span class="header-section-number">8.1</span> The <code>pivot_longer()</code> function<a class="anchor" aria-label="anchor" href="#the-pivot_longer-function"><i class="fas fa-link"></i></a>
-</h2>
-<p>Tidying has never been simpler, using the <code>pivot_longer</code> function:</p>
-<div class="sourceCode" id="cb406"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">measles_tidy</span> <span class="op">&lt;-</span> <span class="fu">pivot_longer</span><span class="op">(</span>data <span class="op">=</span> <span class="va">measles</span>,</span>
-<span>                             cols <span class="op">=</span> <span class="fl">5</span><span class="op">:</span><span class="fl">16</span>,</span>
-<span>                             names_to <span class="op">=</span> <span class="st">"Month"</span>,</span>
-<span>                             values_to <span class="op">=</span> <span class="st">"Cases"</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">measles_tidy</span>, n<span class="op">=</span><span class="fl">15</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-table"><table class="table table-sm">
-<thead><tr class="header">
-<th align="left">Region</th>
-<th align="left">ISO3</th>
-<th align="left">Country</th>
-<th align="right">Year</th>
-<th align="left">Month</th>
-<th align="right">Cases</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">January</td>
-<td align="right">17</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">February</td>
-<td align="right">19</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">March</td>
-<td align="right">37</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">April</td>
-<td align="right">41</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">May</td>
-<td align="right">11</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">June</td>
-<td align="right">8</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">July</td>
-<td align="right">5</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">August</td>
-<td align="right">4</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">September</td>
-<td align="right">32</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">October</td>
-<td align="right">10</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">November</td>
-<td align="right">8</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2011</td>
-<td align="left">December</td>
-<td align="right">0</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2012</td>
-<td align="left">January</td>
-<td align="right">373</td>
-</tr>
-<tr class="even">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2012</td>
-<td align="left">February</td>
-<td align="right">289</td>
-</tr>
-<tr class="odd">
-<td align="left">AFR</td>
-<td align="left">AGO</td>
-<td align="left">Angola</td>
-<td align="right">2012</td>
-<td align="left">March</td>
-<td align="right">381</td>
-</tr>
-</tbody>
-</table></div>
-<p>In the <code>pivot_longer</code> function, you provide three pieces of information:</p>
+<div class="definitions">
+<p>A dataset is <strong><em>tidy</em></strong> when</p>
 <ol style="list-style-type: decimal">
-<li><p>You need to tell which columns to collect the data and headers from. Here, all the month columns are collected: <code>cols = 5:16</code>. you can also use the names of the columns you want to gather.</p></li>
-<li><p>The name of the column to hold the “old” column headers: <code>names_to</code>. This is the name of the newly created column that will hold the information that is now present in the column headers that you are going to collect - in this case, the months names January-December. Hence, <code>names_to = Month</code>.</p></li>
-<li><p>The name for <code>values_to</code>. The <code>value_to</code> argument is the name of the column that will hold the actual measurements. In this case, the number of cases from each of the 12 month columns will be “gathered” in this column. Hence, <code>values_to = Cases</code>.</p></li>
+<li>each variable has its own column;</li>
+<li>each observation has its own row;</li>
+<li>each value has its own cell.</li>
 </ol>
-<p>The result is a “flattened but elongated” data structure. All data from the non-gathered columns (<code>Region</code>, <code>ISO3</code>, <code>Country</code>, and <code>Year</code>) will be expanded/duplicated for each of the 12 month rows that will be created.</p>
-<p>Here you can see the numbers as verification of the process:</p>
-<div class="sourceCode" id="cb407"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## The original dimensions</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">measles</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] 1746   16</code></pre>
-<div class="sourceCode" id="cb409"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## The tidied data</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">measles_tidy</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] 20952     6</code></pre>
-<div class="sourceCode" id="cb411"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## 12 times 1746 is 20952 rows</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles_tidy</span><span class="op">)</span> <span class="op">/</span> <span class="fl">12</span></span></code></pre></div>
-<pre><code>## [1] 1746</code></pre>
-<p>Obviously, the data you gather into a single column must be a single measurement type!</p>
-<div id="selecting-columns" class="section level3" number="8.1.1">
-<h3>
-<span class="header-section-number">8.1.1</span> Selecting columns<a class="anchor" aria-label="anchor" href="#selecting-columns"><i class="fas fa-link"></i></a>
-</h3>
-<p>The <code>cols=</code> argument can be specified using a whole bunch of different methods. A few are listed here.</p>
-<div class="sourceCode" id="cb413"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb413-1"><a href="tidyr.html#cb413-1" tabindex="-1"></a>cols <span class="ot">=</span> <span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>),</span>
-<span id="cb413-2"><a href="tidyr.html#cb413-2" tabindex="-1"></a>cols <span class="ot">=</span> <span class="sc">-</span>(Region<span class="sc">:</span>Year),</span>
-<span id="cb413-3"><a href="tidyr.html#cb413-3" tabindex="-1"></a>cols <span class="ot">=</span> January<span class="sc">:</span>December,</span>
-<span id="cb413-4"><a href="tidyr.html#cb413-4" tabindex="-1"></a>cols <span class="ot">=</span> <span class="sc">-</span><span class="fu">c</span>(Region, ISO3, Country, Year),</span></code></pre></div>
-<p>Later on, we’ll encounter some more means to select columns using the <em><strong>tidyselect helpers</strong></em>.</p>
+<p>You met these rules, and a first <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>, in section <a href="ggplot2.html#ggplot-tidy-data">6.2.2</a>.</p>
 </div>
-<div id="another-example" class="section level3" number="8.1.2">
-<h3>
-<span class="header-section-number">8.1.2</span> Another example<a class="anchor" aria-label="anchor" href="#another-example"><i class="fas fa-link"></i></a>
-</h3>
-<p>As an extra example, here is the dose_response data again.</p>
-<div class="sourceCode" id="cb414"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dose_response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="st">"data/dose_response2.txt"</span>,</span>
-<span>                            header <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>                            sep<span class="op">=</span><span class="st">";"</span>,</span>
-<span>                            colClasses<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"character"</span>, <span class="st">"factor"</span>, <span class="st">"integer"</span>, <span class="st">"integer"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">dose_response</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] "patient"   "sex"       "dose10mg"  "dose100mg"</code></pre>
-<p>It is processed by pivot_longer as well. This time, a Regular Expression is used to parse the dose as numbers only out of the header names.</p>
-<div class="sourceCode" id="cb416"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu">pivot_longer</span><span class="op">(</span>data <span class="op">=</span> <span class="va">dose_response</span>,</span>
-<span>             cols <span class="op">=</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"patient"</span>, <span class="st">"sex"</span><span class="op">)</span>,</span>
-<span>             names_to <span class="op">=</span> <span class="st">"dose"</span>,</span>
-<span>             names_pattern <span class="op">=</span> <span class="st">"dose(10|100)mg"</span>,</span>
-<span>             values_to <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">tmp</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="op">]</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-table"><table class="table table-sm">
-<thead><tr class="header">
-<th align="left">patient</th>
-<th align="left">sex</th>
-<th align="left">dose</th>
-<th align="right">response</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">001</td>
-<td align="left">f</td>
-<td align="left">10</td>
-<td align="right">12</td>
-</tr>
-<tr class="even">
-<td align="left">001</td>
-<td align="left">f</td>
-<td align="left">100</td>
-<td align="right">88</td>
-</tr>
-<tr class="odd">
-<td align="left">002</td>
-<td align="left">f</td>
-<td align="left">10</td>
-<td align="right">11</td>
-</tr>
-<tr class="even">
-<td align="left">002</td>
-<td align="left">f</td>
-<td align="left">100</td>
-<td align="right">54</td>
-</tr>
-<tr class="odd">
-<td align="left">003</td>
-<td align="left">m</td>
-<td align="left">10</td>
-<td align="right">54</td>
-</tr>
-<tr class="even">
-<td align="left">003</td>
-<td align="left">m</td>
-<td align="left">100</td>
-<td align="right">14</td>
-</tr>
-<tr class="odd">
-<td align="left">004</td>
-<td align="left">m</td>
-<td align="left">10</td>
-<td align="right">71</td>
-</tr>
-<tr class="even">
-<td align="left">004</td>
-<td align="left">m</td>
-<td align="left">100</td>
-<td align="right">21</td>
-</tr>
-<tr class="odd">
-<td align="left">005</td>
-<td align="left">f</td>
-<td align="left">10</td>
-<td align="right">19</td>
-</tr>
-<tr class="even">
-<td align="left">005</td>
-<td align="left">f</td>
-<td align="left">100</td>
-<td align="right">89</td>
-</tr>
-</tbody>
-</table></div>
-<p>The argument <code>names_pattern = "dose(10|100)mg"</code> specifies, using parentheses and the “or” symbol <code>|</code> that we want to extract only the numbers 10 or 100 from the column names. Regular expressions are discussed in another chapter (<a href="regex.html#regex">11</a>)</p>
-<p>Note however they are still character values so this requires a conversion:</p>
-<div class="sourceCode" id="cb417"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">tmp</span><span class="op">$</span><span class="va">dose</span><span class="op">)</span></span>
-<span><span class="va">tmp</span><span class="op">$</span><span class="va">dose</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">tmp</span><span class="op">$</span><span class="va">dose</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] "character"</code></pre>
-<p>More sophisticated techniques dealt are with in the chapter on package <code>dplyr</code> (<a href="mangling.html#mangling">9</a>).</p>
+<p>Why bother? ggplot2 and dplyr expect tidy data: one column per variable, which you can map to an axis, filter on or
+group by. Data you receive is often laid out for people to read, e.g. with one column per month, and has to be tidied
+before you can analyse it. That is what the <code>tidyr</code> package (part of the tidyverse) is for.</p>
+<div class="attention">
+<p>This chapter shows only the most important arguments of each function. All of them have more: read the help page
+(e.g. <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">?pivot_longer</a></code>), and try its examples at the bottom. Some exercises ask you to look up an argument there.</p>
 </div>
-<div id="a-more-complex-problem-two-sets-of-columns" class="section level3" number="8.1.3">
-<h3>
-<span class="header-section-number">8.1.3</span> A more complex problem: two sets of columns<a class="anchor" aria-label="anchor" href="#a-more-complex-problem-two-sets-of-columns"><i class="fas fa-link"></i></a>
-</h3>
-<p>How about a case with two sets of columns? Here, to create an example, a <code>tibble</code> is used. This is an extension of the well-known <code>data.frame</code> type. It is also part of the <code>tidyverse</code> and will be discussed in more detail as well.</p>
-<div class="sourceCode" id="cb419"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
-<span><span class="va">two_two_col</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>subject <span class="op">=</span> <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>,</span>
-<span>              T0_Control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>              T0_Treated <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">9.5</span>, <span class="fl">1.2</span><span class="op">)</span>,</span>
-<span>              T1_Control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">11</span>, <span class="fl">1.5</span><span class="op">)</span>,</span>
-<span>              T1_Treated <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">16</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">two_two_col</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-table"><table class="table table-sm">
-<thead><tr class="header">
-<th align="left">subject</th>
-<th align="right">T0_Control</th>
-<th align="right">T0_Treated</th>
-<th align="right">T1_Control</th>
-<th align="right">T1_Treated</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">a</td>
-<td align="right">8.79</td>
-<td align="right">10.11</td>
-<td align="right">10.28</td>
-<td align="right">15.8</td>
-</tr>
-<tr class="even">
-<td align="left">b</td>
-<td align="right">10.28</td>
-<td align="right">8.81</td>
-<td align="right">9.50</td>
-<td align="right">15.0</td>
-</tr>
-<tr class="odd">
-<td align="left">c</td>
-<td align="right">11.08</td>
-<td align="right">8.84</td>
-<td align="right">9.84</td>
-<td align="right">14.2</td>
-</tr>
-<tr class="even">
-<td align="left">d</td>
-<td align="right">7.65</td>
-<td align="right">8.82</td>
-<td align="right">11.10</td>
-<td align="right">14.3</td>
-</tr>
-<tr class="odd">
-<td align="left">e</td>
-<td align="right">10.43</td>
-<td align="right">8.43</td>
-<td align="right">12.44</td>
-<td align="right">20.8</td>
-</tr>
-</tbody>
-</table></div>
-<p>The measurements are spread over 4 columns and the column names actually represent the levels of <strong><em>two</em></strong> variables: Treatment and Time.
-Thus, to be tidy we need to mangle the data in this form:</p>
-<pre><code>subject time treatment response
-a       T0   Control   10.764
-a       T0   Treated   8.681
-a       T1   Control   13.057
-a       T1   Treated   15.188
-...</code></pre>
-<p>To solve this it requires another bit of knowledge of regular expressions:</p>
-<div class="sourceCode" id="cb421"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dose_response_long</span> <span class="op">&lt;-</span> <span class="fu">pivot_longer</span><span class="op">(</span>data <span class="op">=</span> <span class="va">two_two_col</span>,</span>
-<span>             cols <span class="op">=</span> <span class="op">-</span><span class="st">"subject"</span>,</span>
-<span>             names_pattern <span class="op">=</span> <span class="st">"(T.)_(Control|Treated)"</span>,</span>
-<span>             names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Time"</span>, <span class="st">"Treatment"</span><span class="op">)</span>,</span>
-<span>             values_to <span class="op">=</span> <span class="st">"Response"</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">dose_response_long</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-table"><table class="table table-sm">
-<thead><tr class="header">
-<th align="left">subject</th>
-<th align="left">Time</th>
-<th align="left">Treatment</th>
-<th align="right">Response</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">a</td>
-<td align="left">T0</td>
-<td align="left">Control</td>
-<td align="right">8.79</td>
-</tr>
-<tr class="even">
-<td align="left">a</td>
-<td align="left">T0</td>
-<td align="left">Treated</td>
-<td align="right">10.11</td>
-</tr>
-<tr class="odd">
-<td align="left">a</td>
-<td align="left">T1</td>
-<td align="left">Control</td>
-<td align="right">10.28</td>
-</tr>
-<tr class="even">
-<td align="left">a</td>
-<td align="left">T1</td>
-<td align="left">Treated</td>
-<td align="right">15.78</td>
-</tr>
-<tr class="odd">
-<td align="left">b</td>
-<td align="left">T0</td>
-<td align="left">Control</td>
-<td align="right">10.28</td>
-</tr>
-<tr class="even">
-<td align="left">b</td>
-<td align="left">T0</td>
-<td align="left">Treated</td>
-<td align="right">8.81</td>
-</tr>
-<tr class="odd">
-<td align="left">b</td>
-<td align="left">T1</td>
-<td align="left">Control</td>
-<td align="right">9.50</td>
-</tr>
-<tr class="even">
-<td align="left">b</td>
-<td align="left">T1</td>
-<td align="left">Treated</td>
-<td align="right">14.98</td>
-</tr>
-</tbody>
-</table></div>
-<p>The expression <code>names_pattern = "(T.).(Control|Treated)"</code> tells the function there are two groups in the column names to be widened. These groups are defined by the two sets of parentheses <code>()</code>. The first group is defined by the letter “T” follows by a single character specified by the dot <code>.</code> which says “any character”. The second group is <code>(Control|Treated)</code> which tells the function that it is formed by the word Control or Treated. In between is a random single underscore “_“.<br>
-Alternatively, and actually much simpler, the <code>names_sep</code> argument could have been used. For instance, <code>names_sep = '_'</code> tells to split the column names at the underscore character character, yielding this result:</p>
-<div class="sourceCode" id="cb422"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">alt</span> <span class="op">&lt;-</span> <span class="fu">pivot_longer</span><span class="op">(</span>data <span class="op">=</span> <span class="va">two_two_col</span>,</span>
-<span>             cols <span class="op">=</span> <span class="op">-</span><span class="st">"subject"</span>,</span>
-<span>             names_sep <span class="op">=</span> <span class="st">"_"</span>,</span>
-<span>             names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Time"</span>, <span class="st">"Treatment"</span><span class="op">)</span>,</span>
-<span>             values_to <span class="op">=</span> <span class="st">"Response"</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">alt</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-table"><table class="table table-sm">
-<thead><tr class="header">
-<th align="left">subject</th>
-<th align="left">Time</th>
-<th align="left">Treatment</th>
-<th align="right">Response</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">a</td>
-<td align="left">T0</td>
-<td align="left">Control</td>
-<td align="right">8.79</td>
-</tr>
-<tr class="even">
-<td align="left">a</td>
-<td align="left">T0</td>
-<td align="left">Treated</td>
-<td align="right">10.11</td>
-</tr>
-<tr class="odd">
-<td align="left">a</td>
-<td align="left">T1</td>
-<td align="left">Control</td>
-<td align="right">10.28</td>
-</tr>
-<tr class="even">
-<td align="left">a</td>
-<td align="left">T1</td>
-<td align="left">Treated</td>
-<td align="right">15.78</td>
-</tr>
-<tr class="odd">
-<td align="left">b</td>
-<td align="left">T0</td>
-<td align="left">Control</td>
-<td align="right">10.28</td>
-</tr>
-<tr class="even">
-<td align="left">b</td>
-<td align="left">T0</td>
-<td align="left">Treated</td>
-<td align="right">8.81</td>
-</tr>
-<tr class="odd">
-<td align="left">b</td>
-<td align="left">T1</td>
-<td align="left">Control</td>
-<td align="right">9.50</td>
-</tr>
-<tr class="even">
-<td align="left">b</td>
-<td align="left">T1</td>
-<td align="left">Treated</td>
-<td align="right">14.98</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-</div>
-<div id="widening-with-pivot_wider" class="section level2" number="8.2">
+<div id="pivot-longer" class="section level2" number="11.1">
 <h2>
-<span class="header-section-number">8.2</span> Widening with <code>pivot_wider()</code><a class="anchor" aria-label="anchor" href="#widening-with-pivot_wider"><i class="fas fa-link"></i></a>
+<span class="header-section-number">11.1</span> Longer: <code>pivot_longer()</code><a class="anchor" aria-label="anchor" href="#pivot-longer"><i class="fas fa-link"></i></a>
 </h2>
-<p>The opposite of <code>pivot_longer()</code> is <code>pivot_wider()</code>. First the simple case of a single column:</p>
-<div class="sourceCode" id="cb423"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">dose_response_long</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## # A tibble: 6 × 4
-##   subject Time  Treatment Response
+<p>The file <code>data/measles_cases_by_month.csv</code> holds the monthly numbers of measles cases per country, as reported to the
+WHO (see the Datasets appendix). Here are its first rows:</p>
+<div class="sourceCode" id="cb675"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/measles_cases_by_month.csv"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">measles</span></span></code></pre></div>
+<pre><code>## # A tibble: 2,422 × 16
+##   Region ISO3  Country  Year January February March April   May  June  July
+##   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+## 1 AFR    DZA   Algeria  2012       8       10    17     5    11     0     0
+## 2 AFR    DZA   Algeria  2013       0        0     0     0    NA    NA    NA
+## 3 AFR    DZA   Algeria  2014       0        0     0     0     0     0     0
+## 4 AFR    DZA   Algeria  2015       0        0     0     0     7    46     8
+## 5 AFR    DZA   Algeria  2016       3       NA     4     2    37     2     0
+## 6 AFR    DZA   Algeria  2017       0        7    28    35    44    22     4
+## # ℹ 2,416 more rows
+## # ℹ 5 more variables: August &lt;dbl&gt;, September &lt;dbl&gt;, October &lt;dbl&gt;,
+## #   November &lt;dbl&gt;, December &lt;dbl&gt;</code></pre>
+<p>This is not tidy. The twelve month columns hold one variable, the number of cases, and the month itself, a second
+variable, is hidden in the column names. Each row holds twelve observations. <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> makes it tidy:</p>
+<div class="sourceCode" id="cb677"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measles_long</span> <span class="op">&lt;-</span> <span class="va">measles</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="va">January</span><span class="op">:</span><span class="va">December</span>,</span>
+<span>               names_to <span class="op">=</span> <span class="st">"Month"</span>,</span>
+<span>               values_to <span class="op">=</span> <span class="st">"Cases"</span><span class="op">)</span></span>
+<span><span class="va">measles_long</span></span></code></pre></div>
+<pre><code>## # A tibble: 29,064 × 6
+##   Region ISO3  Country  Year Month    Cases
+##   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt;    &lt;dbl&gt;
+## 1 AFR    DZA   Algeria  2012 January      8
+## 2 AFR    DZA   Algeria  2012 February    10
+## 3 AFR    DZA   Algeria  2012 March       17
+## 4 AFR    DZA   Algeria  2012 April        5
+## 5 AFR    DZA   Algeria  2012 May         11
+## 6 AFR    DZA   Algeria  2012 June         0
+## # ℹ 29,058 more rows</code></pre>
+<p>You give <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> three things:</p>
+<ol style="list-style-type: decimal">
+<li>
+<code>cols</code>: the columns to pivot, here all months. They are selected like in <code>select()</code>, so you can also write
+<code>cols = -(Region:Year)</code> or use a tidyselect helper (section <a href="dplyr.html#select">9.4.1</a>).</li>
+<li>
+<code>names_to</code>: the name of the new column that holds the old column <em>names</em> (<code>"January"</code>, <code>"February"</code>, …).</li>
+<li>
+<code>values_to</code>: the name of the new column that holds the <em>values</em> of the pivoted columns.</li>
+</ol>
+<p>The other columns (<code>Region</code>, <code>ISO3</code>, <code>Country</code> and <code>Year</code>) are repeated for each of the twelve months, so the data
+gets twelve times as many rows:</p>
+<div class="sourceCode" id="cb679"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 2422</code></pre>
+<div class="sourceCode" id="cb681"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles_long</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 29064</code></pre>
+<div class="sourceCode" id="cb683"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles_long</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 12</code></pre>
+<p>Only pivot columns that hold the same kind of measurement: one column of values must have one unit.</p>
+</div>
+<div id="pivot-two-variables" class="section level2" number="11.2">
+<h2>
+<span class="header-section-number">11.2</span> Two variables in the column names<a class="anchor" aria-label="anchor" href="#pivot-two-variables"><i class="fas fa-link"></i></a>
+</h2>
+<p>Sometimes the column names hold two variables. In this (made up) experiment, five subjects were measured at two time
+points (<code>T0</code>, <code>T1</code>), under two conditions (<code>Control</code>, <code>Treated</code>):</p>
+<div class="sourceCode" id="cb685"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">experiment</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">subject</span>, <span class="op">~</span><span class="va">T0_Control</span>, <span class="op">~</span><span class="va">T0_Treated</span>, <span class="op">~</span><span class="va">T1_Control</span>, <span class="op">~</span><span class="va">T1_Treated</span>,</span>
+<span>  <span class="st">"a"</span>,            <span class="fl">10.8</span>,         <span class="fl">8.7</span>,        <span class="fl">13.1</span>,        <span class="fl">15.2</span>,</span>
+<span>  <span class="st">"b"</span>,             <span class="fl">9.9</span>,         <span class="fl">9.6</span>,        <span class="fl">11.4</span>,        <span class="fl">17.0</span>,</span>
+<span>  <span class="st">"c"</span>,            <span class="fl">11.1</span>,        <span class="fl">10.7</span>,        <span class="fl">10.2</span>,        <span class="fl">14.9</span>,</span>
+<span>  <span class="st">"d"</span>,             <span class="fl">9.7</span>,         <span class="fl">9.1</span>,        <span class="fl">12.0</span>,        <span class="fl">16.3</span>,</span>
+<span>  <span class="st">"e"</span>,            <span class="fl">10.4</span>,         <span class="fl">9.9</span>,        <span class="fl">11.6</span>,        <span class="fl">18.1</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">experiment</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   subject T0_Control T0_Treated T1_Control T1_Treated
+##   &lt;chr&gt;        &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
+## 1 a             10.8        8.7       13.1       15.2
+## 2 b              9.9        9.6       11.4       17  
+## 3 c             11.1       10.7       10.2       14.9
+## 4 d              9.7        9.1       12         16.3
+## 5 e             10.4        9.9       11.6       18.1</code></pre>
+<p>To be tidy, the data needs a column <code>time</code>, a column <code>condition</code> and a column <code>response</code>. Give <code>names_to</code> two
+names, and tell <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> how to split the column names with <code>names_sep</code>, the separator between the two parts:</p>
+<div class="sourceCode" id="cb687"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">experiment_long</span> <span class="op">&lt;-</span> <span class="va">experiment</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="op">-</span><span class="va">subject</span>,</span>
+<span>               names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"time"</span>, <span class="st">"condition"</span><span class="op">)</span>,</span>
+<span>               names_sep <span class="op">=</span> <span class="st">"_"</span>,</span>
+<span>               values_to <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
+<span><span class="va">experiment_long</span></span></code></pre></div>
+<pre><code>## # A tibble: 20 × 4
+##   subject time  condition response
 ##   &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt;        &lt;dbl&gt;
-## 1 a       T0    Control       8.79
-## 2 a       T0    Treated      10.1 
-## 3 a       T1    Control      10.3 
-## 4 a       T1    Treated      15.8 
-## 5 b       T0    Control      10.3 
-## 6 b       T0    Treated       8.81</code></pre>
-<p>Here is the reverse operation with <code>pivot_wider</code>:</p>
-<div class="sourceCode" id="cb425"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu">pivot_wider</span><span class="op">(</span>data <span class="op">=</span> <span class="va">dose_response_long</span>,</span>
-<span>                   names_from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">Time</span>, <span class="va">Treatment</span><span class="op">)</span>,</span>
-<span>                   values_from <span class="op">=</span> <span class="va">Response</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">tmp</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+## 1 a       T0    Control       10.8
+## 2 a       T0    Treated        8.7
+## 3 a       T1    Control       13.1
+## 4 a       T1    Treated       15.2
+## 5 b       T0    Control        9.9
+## 6 b       T0    Treated        9.6
+## # ℹ 14 more rows</code></pre>
+<p>When there is no single separator, <code>names_pattern</code> describes the parts with a regular expression, with one pair of
+parentheses per part: <code>names_pattern = "(T\\d)_(.+)"</code> gives the same result. Regular expressions are the topic of
+chapter <a href="regex.html#regex">12</a>.</p>
+</div>
+<div id="pivot-wider" class="section level2" number="11.3">
+<h2>
+<span class="header-section-number">11.3</span> Wider: <code>pivot_wider()</code><a class="anchor" aria-label="anchor" href="#pivot-wider"><i class="fas fa-link"></i></a>
+</h2>
+<p><code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> does the opposite: it spreads one column over several columns. It needs the column that gives the new
+column names (<code>names_from</code>) and the column with the values (<code>values_from</code>):</p>
+<div class="sourceCode" id="cb689"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">experiment_long</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">condition</span><span class="op">)</span>,</span>
+<span>              values_from <span class="op">=</span> <span class="va">response</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   subject T0_Control T0_Treated T1_Control T1_Treated
+##   &lt;chr&gt;        &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
+## 1 a             10.8        8.7       13.1       15.2
+## 2 b              9.9        9.6       11.4       17  
+## 3 c             11.1       10.7       10.2       14.9
+## 4 d              9.7        9.1       12         16.3
+## 5 e             10.4        9.9       11.6       18.1</code></pre>
+<p>Wide data is not tidy, but it is often easier for people to read. A typical use is a summary table in a report, e.g.
+the number of measles cases per year for a few countries, with one column per year:</p>
+<div class="sourceCode" id="cb691"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measles_long</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">Country</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Belgium"</span>, <span class="st">"France"</span>, <span class="st">"Germany"</span>, <span class="st">"Romania"</span><span class="op">)</span>, <span class="va">Year</span> <span class="op">&gt;=</span> <span class="fl">2020</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>Cases <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">Cases</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">Country</span>, <span class="va">Year</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">Year</span>, values_from <span class="op">=</span> <span class="va">Cases</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 7
+##   Country `2020` `2021` `2022` `2023` `2024` `2025`
+##   &lt;chr&gt;    &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+## 1 Belgium     60      7     19     68    527    371
+## 2 France     240     16     19    117    484    873
+## 3 Germany     73     11     15     80    653    241
+## 4 Romania    976      1      9   3371  30690   6832</code></pre>
+<p>A country and year without data would get <code>NA</code> in the wide table; <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> has an argument to fill in another
+value (look it up in <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">?pivot_wider</a></code>).</p>
+</div>
+<div id="separate-unite" class="section level2" number="11.4">
+<h2>
+<span class="header-section-number">11.4</span> Splitting and combining columns<a class="anchor" aria-label="anchor" href="#separate-unite"><i class="fas fa-link"></i></a>
+</h2>
+<p>One cell should hold one value. When a cell holds several values, split it.</p>
+<div id="separate-wider" class="section level3" number="11.4.1">
+<h3>
+<span class="header-section-number">11.4.1</span> Split into columns: <code>separate_wider_delim()</code><a class="anchor" aria-label="anchor" href="#separate-wider"><i class="fas fa-link"></i></a>
+</h3>
+<p>Sample names often hold several variables, such as the strain, the replicate and the time of sampling.
+<code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code> splits a column at a separator (<code>delim</code>) into new columns (<code>names</code>):</p>
+<div class="sourceCode" id="cb693"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT_1_24h"</span>, <span class="st">"WT_2_24h"</span>, <span class="st">"dKO_1_48h"</span>, <span class="st">"dKO_2_48h"</span><span class="op">)</span>,</span>
+<span>                  od <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.81</span>, <span class="fl">0.77</span>, <span class="fl">0.42</span>, <span class="fl">0.45</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">samples</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="va">sample</span>, delim <span class="op">=</span> <span class="st">"_"</span>, names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"strain"</span>, <span class="st">"replicate"</span>, <span class="st">"time"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 4
+##   strain replicate time     od
+##   &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt; &lt;dbl&gt;
+## 1 WT     1         24h    0.81
+## 2 WT     2         24h    0.77
+## 3 dKO    1         48h    0.42
+## 4 dKO    2         48h    0.45</code></pre>
+<p>The new columns are text. <code><a href="https://readr.tidyverse.org/reference/parse_number.html">readr::parse_number()</a></code> turns <code>"24h"</code> into <code>24</code>, and <code><a href="https://rdrr.io/r/base/integer.html">as.integer()</a></code> the replicate into a
+number, in a <code>mutate()</code> afterwards.
+When some values have more or fewer parts than <code>names</code>, <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code> stops with an error that tells you which
+rows are the problem; its arguments <code>too_few</code> and <code>too_many</code> say what to do with them instead.</p>
+<p>Two related functions:</p>
+<ul>
+<li>
+<code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_position()</a></code> splits at fixed positions. For instance, plate well <code>"A01"</code>:
+<code>separate_wider_position(well, widths = c(row = 1, column = 2))</code> gives row <code>"A"</code> and column <code>"01"</code>.</li>
+<li>
+<code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_regex()</a></code> splits with regular expressions (chapter <a href="regex.html#regex">12</a>), for parts that have no separator
+and no fixed width, such as <code>"A1"</code> and <code>"H12"</code>.</li>
+</ul>
+</div>
+<div id="separate-longer" class="section level3" number="11.4.2">
+<h3>
+<span class="header-section-number">11.4.2</span> Split into rows: <code>separate_longer_delim()</code><a class="anchor" aria-label="anchor" href="#separate-longer"><i class="fas fa-link"></i></a>
+</h3>
+<p>When a cell holds a list of values of the same variable, such as several genes, split it into rows:</p>
+<div class="sourceCode" id="cb695"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>protein <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"P1"</span>, <span class="st">"P2"</span>, <span class="st">"P3"</span><span class="op">)</span>,</span>
+<span>               genes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"BRCA1;BRCA2"</span>, <span class="st">"TP53"</span>, <span class="st">"MLH1;MSH2;MSH6"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">hits</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_delim</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="va">genes</span>, delim <span class="op">=</span> <span class="st">";"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 6 × 2
+##   protein genes
+##   &lt;chr&gt;   &lt;chr&gt;
+## 1 P1      BRCA1
+## 2 P1      BRCA2
+## 3 P2      TP53 
+## 4 P3      MLH1 
+## 5 P3      MSH2 
+## 6 P3      MSH6</code></pre>
+</div>
+<div id="unite" class="section level3" number="11.4.3">
+<h3>
+<span class="header-section-number">11.4.3</span> Combine columns: <code>unite()</code><a class="anchor" aria-label="anchor" href="#unite"><i class="fas fa-link"></i></a>
+</h3>
+<p><code><a href="https://tidyr.tidyverse.org/reference/unite.html">unite()</a></code> is the opposite of <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code>: it pastes columns together. Dates and times, for instance, are
+often in separate columns, but they are one variable:</p>
+<div class="sourceCode" id="cb697"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">activity</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2026-12-30"</span>, <span class="st">"2026-12-31"</span>, <span class="st">"2027-01-01"</span><span class="op">)</span>,</span>
+<span>                   time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"14:55"</span>, <span class="st">"21:01"</span>, <span class="st">"08:22"</span><span class="op">)</span>,</span>
+<span>                   steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3400</span>, <span class="fl">4812</span>, <span class="fl">512</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">activity</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unite.html">unite</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"datetime"</span>, <span class="va">date</span>, <span class="va">time</span>, sep <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+##   datetime         steps
+##   &lt;chr&gt;            &lt;dbl&gt;
+## 1 2026-12-30 14:55  3400
+## 2 2026-12-31 21:01  4812
+## 3 2027-01-01 08:22   512</code></pre>
+<p>The result is still text; chapter <a href="date-time.html#date-time">14</a> shows how to turn it into a real date-time.</p>
+</div>
+</div>
+<div id="tidyr-missing" class="section level2" number="11.5">
+<h2>
+<span class="header-section-number">11.5</span> Missing values<a class="anchor" aria-label="anchor" href="#tidyr-missing"><i class="fas fa-link"></i></a>
+</h2>
+<p>A value can be missing in two ways:</p>
+<ul>
+<li>
+<strong><em>explicitly</em></strong>: the cell is there, but holds <code>NA</code>;</li>
+<li>
+<strong><em>implicitly</em></strong>: the row is not there at all.</li>
+</ul>
+<div id="drop-replace-na" class="section level3" number="11.5.1">
+<h3>
+<span class="header-section-number">11.5.1</span> Explicit missing values: <code>drop_na()</code> and <code>replace_na()</code><a class="anchor" aria-label="anchor" href="#drop-replace-na"><i class="fas fa-link"></i></a>
+</h3>
+<p>In the measles data, an empty cell means that the country did not report that month: the number of cases is unknown,
+not zero. <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code> removes the rows with an <code>NA</code>; without column names it looks at all columns, with column names
+only at those:</p>
+<div class="sourceCode" id="cb699"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles_long</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 29064</code></pre>
+<div class="sourceCode" id="cb701"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measles_reported</span> <span class="op">&lt;-</span> <span class="va">measles_long</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na</a></span><span class="op">(</span><span class="va">Cases</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles_reported</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 23787</code></pre>
+<p><code><a href="https://tidyr.tidyverse.org/reference/replace_na.html">replace_na()</a></code> replaces <code>NA</code> by a value. Use it only when you know what the missing value means. Here it would be
+wrong to replace the unreported months by 0, but in this list of a lab’s orders an empty <code>amount</code> means that nothing
+was ordered:</p>
+<div class="sourceCode" id="cb703"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">orders</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>item <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"pipette tips"</span>, <span class="st">"gloves"</span>, <span class="st">"agar"</span><span class="op">)</span>, amount <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="cn">NA</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">orders</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>amount <span class="op">=</span> <span class="fu"><a href="https://tidyr.tidyverse.org/reference/replace_na.html">replace_na</a></span><span class="op">(</span><span class="va">amount</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+##   item         amount
+##   &lt;chr&gt;         &lt;dbl&gt;
+## 1 pipette tips     10
+## 2 gloves            0
+## 3 agar              2</code></pre>
+</div>
+<div id="fill" class="section level3" number="11.5.2">
+<h3>
+<span class="header-section-number">11.5.2</span> Values only in the first row: <code>fill()</code><a class="anchor" aria-label="anchor" href="#fill"><i class="fas fa-link"></i></a>
+</h3>
+<p>Spreadsheets often give a value only once, for a group of rows (with merged cells, for instance). After reading, the
+other rows of the group are <code>NA</code>. <code><a href="https://tidyr.tidyverse.org/reference/fill.html">fill()</a></code> copies the last value that is not missing downwards:</p>
+<div class="sourceCode" id="cb705"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">treatment</span>, <span class="op">~</span><span class="va">replicate</span>, <span class="op">~</span><span class="va">od</span>,</span>
+<span>  <span class="st">"control"</span>,           <span class="fl">1</span>, <span class="fl">0.12</span>,</span>
+<span>  <span class="cn">NA</span>,                  <span class="fl">2</span>, <span class="fl">0.15</span>,</span>
+<span>  <span class="cn">NA</span>,                  <span class="fl">3</span>, <span class="fl">0.11</span>,</span>
+<span>  <span class="st">"drug A"</span>,            <span class="fl">1</span>, <span class="fl">0.45</span>,</span>
+<span>  <span class="cn">NA</span>,                  <span class="fl">2</span>, <span class="fl">0.48</span>,</span>
+<span>  <span class="cn">NA</span>,                  <span class="fl">3</span>, <span class="fl">0.43</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">plate</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/fill.html">fill</a></span><span class="op">(</span><span class="va">treatment</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 6 × 3
+##   treatment replicate    od
+##   &lt;chr&gt;         &lt;dbl&gt; &lt;dbl&gt;
+## 1 control           1  0.12
+## 2 control           2  0.15
+## 3 control           3  0.11
+## 4 drug A            1  0.45
+## 5 drug A            2  0.48
+## 6 drug A            3  0.43</code></pre>
+</div>
+<div id="complete" class="section level3" number="11.5.3">
+<h3>
+<span class="header-section-number">11.5.3</span> Implicit missing values: <code>complete()</code><a class="anchor" aria-label="anchor" href="#complete"><i class="fas fa-link"></i></a>
+</h3>
+<p>Not every country reported in every year: some country-year rows are simply absent from the measles data.
+The data covers 14 years (2012-2025); this table shows how many countries (second row) have data for how many years
+(first row):</p>
+<div class="sourceCode" id="cb707"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">years_per_country</span> <span class="op">&lt;-</span> <span class="va">measles</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">Country</span>, name <span class="op">=</span> <span class="st">"years"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">years_per_country</span><span class="op">$</span><span class="va">years</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+##   2   3   4   5   6   7   9  10  11  12  13  14 
+##   1   1   3   4   2   6   1   5  23  11  17 119</code></pre>
+<p>Implicit missing values are easy to overlook: a mean or a plot does not show what is not there. <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code> adds the
+missing combinations of the columns you give it, with <code>NA</code> in the other columns:</p>
+<div class="sourceCode" id="cb709"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measles_years</span> <span class="op">&lt;-</span> <span class="va">measles</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">Country</span>, <span class="va">Year</span>, <span class="va">January</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles_years</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 2422</code></pre>
+<div class="sourceCode" id="cb711"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measles_complete</span> <span class="op">&lt;-</span> <span class="va">measles_years</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span><span class="va">Country</span>, <span class="va">Year</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">measles_complete</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 2702</code></pre>
+<div class="sourceCode" id="cb713"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">## Luxembourg did not report in 2021-2023: these rows are added, with NA</span></span>
+<span><span class="va">measles_complete</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">Country</span> <span class="op">==</span> <span class="st">"Luxembourg"</span>, <span class="va">Year</span> <span class="op">&gt;=</span> <span class="fl">2019</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 7 × 3
+##   Country     Year January
+##   &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;
+## 1 Luxembourg  2019      NA
+## 2 Luxembourg  2020       0
+## 3 Luxembourg  2021      NA
+## 4 Luxembourg  2022      NA
+## 5 Luxembourg  2023      NA
+## 6 Luxembourg  2024      NA
+## 7 Luxembourg  2025       1</code></pre>
+<p>Note that after <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code> you can no longer see the difference: the rows of 2019 and 2024 were in the file with an
+empty January cell (explicit), the rows of 2021-2023 were absent (implicit).</p>
+</div>
+</div>
+<div id="tidyr-case-study" class="section level2" number="11.6">
+<h2>
+<span class="header-section-number">11.6</span> Case study: measles and rubella<a class="anchor" aria-label="anchor" href="#tidyr-case-study"><i class="fas fa-link"></i></a>
+</h2>
+<p>The WHO data also has a file with rubella cases (<code>data/rubella_cases_by_month.csv</code>), with the same layout. Rubella
+(“rode hond” in Dutch) is prevented by the same vaccine as measles (MMR). How did the two diseases develop in
+Europe? This needs both files, tidied and combined into one table:</p>
+<div class="sourceCode" id="cb715"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rubella</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/rubella_cases_by_month.csv"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>The two tables have the same columns, so <code>bind_rows()</code> (section <a href="dplyr-advanced.html#bind-rows">10.5.3</a>) stacks them, with a column that
+says which disease each row is about. Then everything else is one pipeline:</p>
+<div class="sourceCode" id="cb716"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">europe</span> <span class="op">&lt;-</span> <span class="fu">bind_rows</span><span class="op">(</span>measles <span class="op">=</span> <span class="va">measles</span>, rubella <span class="op">=</span> <span class="va">rubella</span>, .id <span class="op">=</span> <span class="st">"disease"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">Region</span> <span class="op">==</span> <span class="st">"EUR"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="va">January</span><span class="op">:</span><span class="va">December</span>, names_to <span class="op">=</span> <span class="st">"month"</span>, values_to <span class="op">=</span> <span class="st">"cases"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na</a></span><span class="op">(</span><span class="va">cases</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>cases <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">cases</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">disease</span>, <span class="va">Year</span>, <span class="va">month</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">Year</span>, <span class="fu"><a href="https://rdrr.io/r/base/match.html">match</a></span><span class="op">(</span><span class="va">month</span>, <span class="va">month.name</span><span class="op">)</span>, <span class="fl">1</span>, sep <span class="op">=</span> <span class="st">"-"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">europe</span></span></code></pre></div>
+<pre><code>## # A tibble: 336 × 5
+##   disease  Year month    cases date      
+##   &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt;    &lt;dbl&gt; &lt;date&gt;    
+## 1 measles  2012 January   4392 2012-01-01
+## 2 measles  2012 February  3926 2012-02-01
+## 3 measles  2012 March     4225 2012-03-01
+## 4 measles  2012 April     3973 2012-04-01
+## 5 measles  2012 May       3277 2012-05-01
+## 6 measles  2012 June      2381 2012-06-01
+## # ℹ 330 more rows</code></pre>
+<p><code>match(month, month.name)</code> gives the month number (<code>month.name</code> is the built-in vector <code>"January"</code>, …,
+<code>"December"</code>), and <code><a href="https://rdrr.io/r/base/as.Date.html">as.Date()</a></code> makes a date of the first day of the month, so the months are plotted in time order.
+With a log scale both diseases fit in one plot:</p>
+<div class="sourceCode" id="cb718"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">europe</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">cases</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">date</span>, y <span class="op">=</span> <span class="va">cases</span>, color <span class="op">=</span> <span class="va">disease</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_log10</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Cases per month"</span>, color <span class="op">=</span> <span class="st">"Disease"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:tidyr-case-plot"></span>
+<img src="DAVuR_files/figure-html/tidyr-case-plot-1.png" alt="Reported measles and rubella cases per month in the WHO European Region (provisional data). Log scale; months with zero cases are not shown." width="90%"><p class="caption">
+Figure 11.1: Reported measles and rubella cases per month in the WHO European Region (provisional data). Log scale; months with zero cases are not shown.
+</p>
+</div>
+<p>Rubella has gone down more than a hundredfold since 2013. Measles came back in 2018-2019 and again in 2023-2024,
+after a low during the COVID-19 pandemic, when measles cases (and the reporting of them) dropped sharply. The data are provisional: the last months are
+not complete yet, which explains part of the drop at the end.</p>
+</div>
+<div id="tidyr-overview" class="section level2" number="11.7">
+<h2>
+<span class="header-section-number">11.7</span> Function overview<a class="anchor" aria-label="anchor" href="#tidyr-overview"><i class="fas fa-link"></i></a>
+</h2>
 <div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="35%">
+<col width="32%">
+<col width="32%">
+</colgroup>
 <thead><tr class="header">
-<th align="left">subject</th>
-<th align="right">T0_Control</th>
-<th align="right">T0_Treated</th>
-<th align="right">T1_Control</th>
-<th align="right">T1_Treated</th>
+<th>Function</th>
+<th>Purpose</th>
+<th>Example</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">a</td>
-<td align="right">8.79</td>
-<td align="right">10.11</td>
-<td align="right">10.28</td>
-<td align="right">15.8</td>
+<td><code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code></td>
+<td>columns → rows (make tidy)</td>
+<td><code>pivot_longer(df, cols = January:December, names_to = "month", values_to = "cases")</code></td>
 </tr>
 <tr class="even">
-<td align="left">b</td>
-<td align="right">10.28</td>
-<td align="right">8.81</td>
-<td align="right">9.50</td>
-<td align="right">15.0</td>
+<td></td>
+<td>two variables in the names</td>
+<td><code>pivot_longer(df, -id, names_to = c("time", "group"), names_sep = "_")</code></td>
 </tr>
 <tr class="odd">
-<td align="left">c</td>
-<td align="right">11.08</td>
-<td align="right">8.84</td>
-<td align="right">9.84</td>
-<td align="right">14.2</td>
+<td><code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code></td>
+<td>rows → columns (e.g. a report table)</td>
+<td><code>pivot_wider(df, names_from = year, values_from = cases)</code></td>
 </tr>
 <tr class="even">
-<td align="left">d</td>
-<td align="right">7.65</td>
-<td align="right">8.82</td>
-<td align="right">11.10</td>
-<td align="right">14.3</td>
+<td><code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code></td>
+<td>split a column at a separator</td>
+<td><code>separate_wider_delim(df, sample, delim = "_", names = c("strain", "rep"))</code></td>
 </tr>
 <tr class="odd">
-<td align="left">e</td>
-<td align="right">10.43</td>
-<td align="right">8.43</td>
-<td align="right">12.44</td>
-<td align="right">20.8</td>
+<td><code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_position()</a></code></td>
+<td>split at fixed positions</td>
+<td><code>separate_wider_position(df, well, widths = c(row = 1, col = 2))</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_regex()</a></code></td>
+<td>split with regular expressions</td>
+<td><code>separate_wider_regex(df, well, c(row = "[A-H]", col = "\\d+"))</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_delim()</a></code></td>
+<td>split a cell into rows</td>
+<td><code>separate_longer_delim(df, genes, delim = ";")</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://tidyr.tidyverse.org/reference/unite.html">unite()</a></code></td>
+<td>paste columns together</td>
+<td><code>unite(df, "datetime", date, time, sep = " ")</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code></td>
+<td>remove rows with <code>NA</code>
+</td>
+<td><code>drop_na(df, cases)</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://tidyr.tidyverse.org/reference/replace_na.html">replace_na()</a></code></td>
+<td>replace <code>NA</code> by a value</td>
+<td><code>mutate(df, n = replace_na(n, 0))</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://tidyr.tidyverse.org/reference/fill.html">fill()</a></code></td>
+<td>copy values down into <code>NA</code> cells</td>
+<td><code>fill(df, treatment)</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code></td>
+<td>add missing combinations (implicit <code>NA</code>)</td>
+<td><code>complete(df, country, year)</code></td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<div id="other-utility-functions" class="section level2" number="8.3">
+<div id="tidyr-key-points" class="section level2" number="11.8">
 <h2>
-<span class="header-section-number">8.3</span> Other utility functions<a class="anchor" aria-label="anchor" href="#other-utility-functions"><i class="fas fa-link"></i></a>
+<span class="header-section-number">11.8</span> Key points<a class="anchor" aria-label="anchor" href="#tidyr-key-points"><i class="fas fa-link"></i></a>
 </h2>
-<div id="split-columns-with-separate" class="section level3" number="8.3.1">
-<h3>
-<span class="header-section-number">8.3.1</span> Split columns with <code>separate()</code><a class="anchor" aria-label="anchor" href="#split-columns-with-separate"><i class="fas fa-link"></i></a>
-</h3>
-<p>The function <code>separate()</code> will split on the non-word character if no separator is specified. Here a separator is prided telling to split on an X with two other characters on either side.</p>
-<div class="sourceCode" id="cb426"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">10</span><span class="op">:</span><span class="fl">15</span>, a <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="st">"zXb"</span>, <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">tmp</span></span></code></pre></div>
-<pre><code>##    x     a
-## 1 10 1zXba
-## 2 11 2zXbb
-## 3 12 3zXbc
-## 4 13 4zXbd
-## 5 14 5zXbe
-## 6 15 6zXbf</code></pre>
-<div class="sourceCode" id="cb428"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">separate</span><span class="op">(</span>data <span class="op">=</span> <span class="va">tmp</span>, col <span class="op">=</span> <span class="va">a</span>, sep <span class="op">=</span> <span class="st">".X."</span>, into<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"b"</span>, <span class="st">"c"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>##    x b c
-## 1 10 1 a
-## 2 11 2 b
-## 3 12 3 c
-## 4 13 4 d
-## 5 14 5 e
-## 6 15 6 f</code></pre>
+<div class="definitions">
+<ul>
+<li>Tidy data: one variable per column, one observation per row, one value per cell.</li>
+<li>
+<code>pivot_longer(cols, names_to, values_to)</code> turns columns into rows; with two names in <code>names_to</code>, <code>names_sep</code> (or
+<code>names_pattern</code>) splits the column names.</li>
+<li>
+<code>pivot_wider(names_from, values_from)</code> turns rows into columns: not tidy, but good for tables that people read.</li>
+<li>
+<code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code> splits a column into columns, <code><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_delim()</a></code> into rows; <code><a href="https://tidyr.tidyverse.org/reference/unite.html">unite()</a></code> pastes
+columns together.</li>
+<li>Explicit missing values are <code>NA</code> cells; implicit missing values are absent rows. <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code>, <code><a href="https://tidyr.tidyverse.org/reference/replace_na.html">replace_na()</a></code> (only
+when you know what <code>NA</code> means), <code><a href="https://tidyr.tidyverse.org/reference/fill.html">fill()</a></code> and <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code> handle them.</li>
+<li>Real data needs tidyr and dplyr together: read, stack or join, pivot, filter, summarise, plot.</li>
+<li>Read the help page of a function for its other arguments.</li>
+</ul>
 </div>
-<div id="combine-columns-with-unite" class="section level3" number="8.3.2">
-<h3>
-<span class="header-section-number">8.3.2</span> Combine columns with <code>unite()</code><a class="anchor" aria-label="anchor" href="#combine-columns-with-unite"><i class="fas fa-link"></i></a>
-</h3>
-<p>When you have two columns that should be logically combined into one, use the <code>unite()</code> function.
-For instance, dates and times are often placed in separate columns but they are two aspects of a single measurement: time.
-Here is a small example. In a later presentation, working with dates and times will be extensively treated.</p>
-<div class="sourceCode" id="cb430"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">activity</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"30/12/2019"</span>, <span class="st">"31/12/2019"</span>, <span class="st">"01/01/2020"</span>, <span class="st">"02/01/2020"</span>, <span class="st">"02/01/2020"</span><span class="op">)</span>,</span>
-<span>                 time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"14:55"</span>, <span class="st">"21:01"</span>, <span class="st">"08:22"</span>, <span class="st">"11:56"</span>, <span class="st">"16:38"</span><span class="op">)</span>,</span>
-<span>                 activity <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">34</span>, <span class="fl">48</span>, <span class="fl">5</span>, <span class="fl">19</span>, <span class="fl">22</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">unite</span><span class="op">(</span><span class="va">activity</span>, <span class="st">"datetime"</span>, <span class="va">date</span>, <span class="va">time</span>, sep <span class="op">=</span> <span class="st">"T"</span><span class="op">)</span></span></code></pre></div>
-<pre><code>##           datetime activity
-## 1 30/12/2019T14:55       34
-## 2 31/12/2019T21:01       48
-## 3 01/01/2020T08:22        5
-## 4 02/01/2020T11:56       19
-## 5 02/01/2020T16:38       22</code></pre>
-</div>
-<div id="drop-rows-with-missing-values-drop_na" class="section level3" number="8.3.3">
-<h3>
-<span class="header-section-number">8.3.3</span> Drop rows with missing values: <code>drop_na()</code><a class="anchor" aria-label="anchor" href="#drop-rows-with-missing-values-drop_na"><i class="fas fa-link"></i></a>
-</h3>
-<p>This function is extremely simple and useful. It drops rows with missing from a dataframe and returns a cured copy:</p>
-<div class="sourceCode" id="cb432"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fu">drop_na</span><span class="op">(</span><span class="va">airquality</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>##   Ozone Solar.R Wind Temp Month Day bar
-## 1    41     190  7.4   67   May   1   1
-## 2    36     118  8.0   72   May   2   1
-## 3    12     149 12.6   74   May   3   0
-## 4    18     313 11.5   62   May   4   0
-## 5    23     299  8.6   65   May   7   0
-## 6    19      99 13.8   59   May   8   0</code></pre>
-<p>There is of course an equivalent in base R: <code><a href="https://rdrr.io/r/stats/na.fail.html">na.omit()</a></code>.</p>
 
 </div>
 </div>
-</div>
   <div class="chapter-nav">
-<div class="prev"><a href="flow-control-and-scripting.html"><span class="header-section-number">7</span> Flow control and scripting</a></div>
-<div class="next"><a href="mangling.html"><span class="header-section-number">9</span> Old school data mangling</a></div>
+<div class="prev"><a href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></div>
+<div class="next"><a href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#tidyr"><span class="header-section-number">8</span> Tidying dataframes using Package tidyr</a></li>
+<li><a class="nav-link" href="#tidyr"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="nav-link" href="#pivot-longer"><span class="header-section-number">11.1</span> Longer: pivot_longer()</a></li>
+<li><a class="nav-link" href="#pivot-two-variables"><span class="header-section-number">11.2</span> Two variables in the column names</a></li>
+<li><a class="nav-link" href="#pivot-wider"><span class="header-section-number">11.3</span> Wider: pivot_wider()</a></li>
 <li>
-<a class="nav-link" href="#the-pivot_longer-function"><span class="header-section-number">8.1</span> The pivot_longer() function</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#selecting-columns"><span class="header-section-number">8.1.1</span> Selecting columns</a></li>
-<li><a class="nav-link" href="#another-example"><span class="header-section-number">8.1.2</span> Another example</a></li>
-<li><a class="nav-link" href="#a-more-complex-problem-two-sets-of-columns"><span class="header-section-number">8.1.3</span> A more complex problem: two sets of columns</a></li>
+<a class="nav-link" href="#separate-unite"><span class="header-section-number">11.4</span> Splitting and combining columns</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#separate-wider"><span class="header-section-number">11.4.1</span> Split into columns: separate_wider_delim()</a></li>
+<li><a class="nav-link" href="#separate-longer"><span class="header-section-number">11.4.2</span> Split into rows: separate_longer_delim()</a></li>
+<li><a class="nav-link" href="#unite"><span class="header-section-number">11.4.3</span> Combine columns: unite()</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#widening-with-pivot_wider"><span class="header-section-number">8.2</span> Widening with pivot_wider()</a></li>
 <li>
-<a class="nav-link" href="#other-utility-functions"><span class="header-section-number">8.3</span> Other utility functions</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#split-columns-with-separate"><span class="header-section-number">8.3.1</span> Split columns with separate()</a></li>
-<li><a class="nav-link" href="#combine-columns-with-unite"><span class="header-section-number">8.3.2</span> Combine columns with unite()</a></li>
-<li><a class="nav-link" href="#drop-rows-with-missing-values-drop_na"><span class="header-section-number">8.3.3</span> Drop rows with missing values: drop_na()</a></li>
+<a class="nav-link" href="#tidyr-missing"><span class="header-section-number">11.5</span> Missing values</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#drop-replace-na"><span class="header-section-number">11.5.1</span> Explicit missing values: drop_na() and replace_na()</a></li>
+<li><a class="nav-link" href="#fill"><span class="header-section-number">11.5.2</span> Values only in the first row: fill()</a></li>
+<li><a class="nav-link" href="#complete"><span class="header-section-number">11.5.3</span> Implicit missing values: complete()</a></li>
 </ul>
 </li>
+<li><a class="nav-link" href="#tidyr-case-study"><span class="header-section-number">11.6</span> Case study: measles and rubella</a></li>
+<li><a class="nav-link" href="#tidyr-overview"><span class="header-section-number">11.7</span> Function overview</a></li>
+<li><a class="nav-link" href="#tidyr-key-points"><span class="header-section-number">11.8</span> Key points</a></li>
 </ul>
 
       <div class="book-extra">
         <ul class="list-unstyled">
-          
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/11-tidyr.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/11-tidyr.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
         </ul>
 </div>
     </nav>
@@ -907,7 +673,7 @@ Here is a small example. In a later presentation, working with dates and times w
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2024-03-25.</p>
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

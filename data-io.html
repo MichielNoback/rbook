@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 5 Reading and Writing Data | Data Analysis and Visualization using R</title>
+<meta name="author" content="Michiel Noback">
+<meta name="description" content="In this chapter you will learn how R finds files: the working directory, RStudio projects, relative paths and the here package; which questions to answer before you read a data file; how to read...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 5 Reading and Writing Data | Data Analysis and Visualization using R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="In this chapter you will learn how R finds files: the working directory, RStudio projects, relative paths and the here package; which questions to answer before you read a data file; how to read...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 5 Reading and Writing Data | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn how R finds files: the working directory, RStudio projects, relative paths and the here package; which questions to answer before you read a data file; how to read...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Data Analysis and Visualization using R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
+<li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
+<li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="active" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
+<li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="data-io" class="section level1" number="5">
+<h1>
+<span class="header-section-number">5</span> Reading and Writing Data<a class="anchor" aria-label="anchor" href="#data-io"><i class="fas fa-link"></i></a>
+</h1>
+<div class="info">
+<p><strong>In this chapter you will learn</strong></p>
+<ul>
+<li>how R finds files: the working directory, RStudio projects, relative paths and the <code>here</code> package;</li>
+<li>which questions to answer before you read a data file;</li>
+<li>how to read text files with the <code>readr</code> functions <code>read_csv()</code>, <code>read_delim()</code> and friends, and how to control
+separators, decimal marks, missing values, comment lines and column types;</li>
+<li>the base R equivalents: <code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code>, <code><a href="https://rdrr.io/r/utils/read.table.html">read.csv()</a></code> and <code><a href="https://rdrr.io/r/utils/read.table.html">read.delim()</a></code>;</li>
+<li>how to read Excel files with <code>readxl</code>;</li>
+<li>how to write data frames to file, save R objects, and save plots.</li>
+</ul>
+</div>
+<div id="files-paths" class="section level2" number="5.1">
+<h2>
+<span class="header-section-number">5.1</span> Files and paths<a class="anchor" aria-label="anchor" href="#files-paths"><i class="fas fa-link"></i></a>
+</h2>
+<div id="working-directory" class="section level3" number="5.1.1">
+<h3>
+<span class="header-section-number">5.1.1</span> The working directory<a class="anchor" aria-label="anchor" href="#working-directory"><i class="fas fa-link"></i></a>
+</h3>
+<p>When you give R a file name, it looks for it in the <strong><em>working directory</em></strong>, unless you give a full path.</p>
+<ul>
+<li>
+<code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> shows the current working directory.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/list.files.html">list.files()</a></code> (or <code><a href="https://rdrr.io/r/base/list.files.html">dir()</a></code>) lists the files in the working directory; <code>list.files("data")</code> those in the folder <code>data</code>.</li>
+<li>
+<code>file.exists("data/whale_selenium.txt")</code> checks whether a file is there.</li>
+</ul>
+<p>A path to a file is either</p>
+<ul>
+<li>
+<strong>absolute</strong>: from the root of the file system, like <code>"C:/Users/emile/davur/data/whales.txt"</code> (Windows) or
+<code>"/Users/emile/davur/data/whales.txt"</code> (Mac). It only works on that one computer.</li>
+<li>
+<strong>relative</strong>: from the working directory, like <code>"data/whales.txt"</code>. Works on every computer with the same folder
+layout.</li>
+</ul>
+<p>Always use relative paths, with forward slashes <code>/</code> (they also work on Windows).</p>
+</div>
+<div id="rstudio-projects" class="section level3" number="5.1.2">
+<h3>
+<span class="header-section-number">5.1.2</span> Work in an RStudio project<a class="anchor" aria-label="anchor" href="#rstudio-projects"><i class="fas fa-link"></i></a>
+</h3>
+<p>The easiest way to get the working directory right is an <strong><em>RStudio project</em></strong>: a folder with a <code>.Rproj</code> file
+(create one with File → New Project…). When you open the project, the working directory is set to the project folder.
+Put your data in a subfolder <code>data/</code>, and read it with paths like <code>"data/whales.txt"</code>.</p>
+<p>When you knit an R Markdown document, the working directory is the folder <em>of the document</em>.
+So keep your <code>.Rmd</code> files in the project folder, next to the <code>data/</code> folder.
+A project can also get its own package library with fixed package versions, with the package <code>renv</code>
+(section <a href="packages.html#renv">17.7</a>).</p>
+<div class="attention">
+<p>Don’t use <code>setwd("C:/Users/...")</code> in scripts or R Markdown documents: the path only exists on your own computer,
+so your code breaks for anyone else (including your teacher). Use an RStudio project and relative paths instead.</p>
+</div>
+</div>
+<div id="here-package" class="section level3" number="5.1.3">
+<h3>
+<span class="header-section-number">5.1.3</span> Paths from the project folder: <code>here</code><a class="anchor" aria-label="anchor" href="#here-package"><i class="fas fa-link"></i></a>
+</h3>
+<p>In a bigger project you may want your reports in a subfolder, e.g. <code>reports/analysis.Rmd</code>. When you knit that
+document, the working directory is <code>reports/</code>, so <code>"data/whales.txt"</code> is not found. The <code>here</code> package solves this:
+<code><a href="https://here.r-lib.org/reference/here.html">here::here()</a></code> finds the project folder (the folder with the <code>.Rproj</code> file) and builds the path from there,
+whether the code runs in the console, in a script or in an R Markdown document in any subfolder.</p>
+<div class="sourceCode" id="cb296"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="op">)</span>                                  <span class="co"># the project folder, e.g. "/Users/you/my_project"</span></span>
+<span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"whale_selenium.txt"</span><span class="op">)</span>      <span class="co"># "/Users/you/my_project/data/whale_selenium.txt"</span></span>
+<span><span class="va">whales</span> <span class="op">&lt;-</span> <span class="fu">read_delim</span><span class="op">(</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"whale_selenium.txt"</span><span class="op">)</span>, delim <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span></code></pre></div>
+<p>Give the folders and the file name as separate pieces; <code><a href="https://here.r-lib.org/reference/here.html">here()</a></code> glues them together with the right separator.
+For files in the same folder as your document, plain relative paths remain the simplest choice.</p>
+<p>Other solutions exist, but they are less robust:</p>
+<ul>
+<li>
+<code>"../data/whale_selenium.txt"</code> (<code>..</code> means “one folder up”) breaks as soon as the document moves to another folder.</li>
+<li>The RStudio setting Knit → Knit Directory → Project Directory works only in RStudio and does not show in the code,
+so the same document fails when someone else knits it.</li>
+<li>Quarto projects have the option <code>execute-dir: project</code> (see appendix <a href="quarto.html#quarto">B</a>).</li>
+</ul>
+</div>
+</div>
+<div id="before-reading" class="section level2" number="5.2">
+<h2>
+<span class="header-section-number">5.2</span> Before you read a data file<a class="anchor" aria-label="anchor" href="#before-reading"><i class="fas fa-link"></i></a>
+</h2>
+<p>Most data you will work with is stored in text files, with one row per line and the columns separated by a
+<strong><em>delimiter</em></strong>: a comma, semicolon, tab or space. Before you read such a file, open it in RStudio
+(click it in the Files pane, then “View File”) or look at the first lines with <code><a href="https://rdrr.io/r/base/readLines.html">readLines()</a></code>:</p>
+<div class="sourceCode" id="cb297"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html">readLines</a></span><span class="op">(</span><span class="st">"data/whale_selenium.txt"</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "whale liver.Se tooth.Se" "1 6.23 140.16"          
+## [3] "2 6.79 133.32"           "3 7.92 135.34"</code></pre>
+<p>Then answer these questions:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="27%">
+<col width="27%">
+<col width="44%">
+</colgroup>
+<thead><tr class="header">
+<th>Question</th>
+<th>Examples</th>
+<th>readr argument</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>What is the column separator?</td>
+<td>
+<code>,</code> <code>;</code> tab, space</td>
+<td>
+<code>delim =</code>, or choose the function</td>
+</tr>
+<tr class="even">
+<td>Is there a header line with column names?</td>
+<td></td>
+<td><code>col_names =</code></td>
+</tr>
+<tr class="odd">
+<td>Are there comment or other lines to skip at the top?</td>
+<td><code># exported by ...</code></td>
+<td>
+<code>comment =</code>, <code>skip =</code>
+</td>
+</tr>
+<tr class="even">
+<td>What is the decimal mark?</td>
+<td>
+<code>3.14</code> or <code>3,14</code>
+</td>
+<td><code>locale = locale(decimal_mark = ",")</code></td>
+</tr>
+<tr class="odd">
+<td>How are missing values written?</td>
+<td>empty, <code>NA</code>, <code>-</code>, <code>ND</code>, <code>-99</code>
+</td>
+<td><code>na =</code></td>
+</tr>
+<tr class="even">
+<td>Are text values between quotes?</td>
+<td><code>"brown, light"</code></td>
+<td><code>quote =</code></td>
+</tr>
+<tr class="odd">
+<td>What type should each column have?</td>
+<td>IDs like <code>001</code> must stay text</td>
+<td><code>col_types =</code></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="readr" class="section level2" number="5.3">
+<h2>
+<span class="header-section-number">5.3</span> Reading text files with readr<a class="anchor" aria-label="anchor" href="#readr"><i class="fas fa-link"></i></a>
+</h2>
+<p>The <code>readr</code> package (part of the tidyverse) has one function per common file format.
+They all return a tibble (section <a href="complex-datatypes.html#data-frame-creation">4.3.1</a>).</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="28%">
+<col width="31%">
+<col width="40%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Separator</th>
+<th>Decimal mark</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>read_csv()</code></td>
+<td>comma <code>,</code>
+</td>
+<td><code>.</code></td>
+</tr>
+<tr class="even">
+<td><code>read_csv2()</code></td>
+<td>semicolon <code>;</code>
+</td>
+<td>
+<code>,</code> (the European csv format)</td>
+</tr>
+<tr class="odd">
+<td><code>read_tsv()</code></td>
+<td>tab</td>
+<td><code>.</code></td>
+</tr>
+<tr class="even">
+<td><code>read_delim(delim = ...)</code></td>
+<td>anything you specify</td>
+<td>
+<code>.</code>, unless set with <code>locale =</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+<div id="readr-first" class="section level3" number="5.3.1">
+<h3>
+<span class="header-section-number">5.3.1</span> A first file<a class="anchor" aria-label="anchor" href="#readr-first"><i class="fas fa-link"></i></a>
+</h3>
+<p>The file <code>data/whale_selenium.txt</code> holds the selenium concentrations in the liver and teeth of 20 whales,
+separated by spaces:</p>
+<div class="sourceCode" id="cb299"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">whales</span> <span class="op">&lt;-</span> <span class="fu">read_delim</span><span class="op">(</span><span class="st">"data/whale_selenium.txt"</span>, delim <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 20 Columns: 3
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: " "
+## dbl (3): whale, liver.Se, tooth.Se
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+<div class="sourceCode" id="cb301"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">whales</span></span></code></pre></div>
+<pre><code>## # A tibble: 20 × 3
+##    whale liver.Se tooth.Se
+##    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+##  1     1     6.23     140.
+##  2     2     6.79     133.
+##  3     3     7.92     135.
+##  4     4     8.02     128.
+##  5     5     9.34     109.
+##  6     6    10        146.
+##  7     7    10.6      131.
+##  8     8    11.0      146.
+##  9     9    12.4      163.
+## 10    10    14.5      137.
+## 11    11    15.3      113.
+## 12    12    18.7      245.
+## 13    13    22.1      140.
+## 14    14    27.6      178.
+## 15    15    32.8      161.
+## 16    16    36.0      228.
+## 17    17    37.7      178.
+## 18    18    40        174.
+## 19    19    41.2      206.
+## 20    20    45.5      141.</code></pre>
+<p>readr reports the separator it used and the type it guessed for each column (<code>dbl</code> is a double, numeric; <code>chr</code> is
+character). Check them: are numbers numbers, and is text text? Add <code>show_col_types = FALSE</code> to hide this report once you
+are satisfied.</p>
+</div>
+<div id="col-types" class="section level3" number="5.3.2">
+<h3>
+<span class="header-section-number">5.3.2</span> Specifying column types<a class="anchor" aria-label="anchor" href="#col-types"><i class="fas fa-link"></i></a>
+</h3>
+<p>readr guesses the type of each column from its first 1000 rows. In <code>data/dose_response.txt</code>, the patient IDs are
+written as <code>001</code>, <code>002</code>, …:</p>
+<div class="sourceCode" id="cb303"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dose_response</span> <span class="op">&lt;-</span> <span class="fu">read_delim</span><span class="op">(</span><span class="st">"data/dose_response.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">dose_response</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 6
+##   patient sex     age dose10mg dose50mg dose100mg
+##   &lt;chr&gt;   &lt;chr&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 001     f        61       12       51        88
+## 2 002     f        23       11       36        54
+## 3 003     m        30       54       37        14</code></pre>
+<p>readr recognizes that values with leading zeros are codes, not numbers, and keeps them as text.
+(Base R’s <code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code>, section <a href="data-io.html#read-table">5.4</a>, would read them as the numbers 1, 2, 3.)
+But <code>sex</code> is read as character, while it is a categorical variable. Specify the type of a column with <code>col_types =</code>;
+the columns you don’t mention are still guessed:</p>
+<div class="sourceCode" id="cb305"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dose_response</span> <span class="op">&lt;-</span> <span class="fu">read_delim</span><span class="op">(</span><span class="st">"data/dose_response.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>,</span>
+<span>                            col_types <span class="op">=</span> <span class="fu">cols</span><span class="op">(</span>patient <span class="op">=</span> <span class="fu">col_character</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>                                             sex <span class="op">=</span> <span class="fu">col_factor</span><span class="op">(</span>levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="st">"m"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">dose_response</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 6
+##   patient sex     age dose10mg dose50mg dose100mg
+##   &lt;chr&gt;   &lt;fct&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+## 1 001     f        61       12       51        88
+## 2 002     f        23       11       36        54
+## 3 003     m        30       54       37        14</code></pre>
+<p>Specifying the types is also a check: when a value doesn’t fit the type, readr warns you (see <code>problems()</code>).</p>
+<p>The column functions are <code>col_character()</code>, <code>col_double()</code>, <code>col_integer()</code>, <code>col_logical()</code>, <code>col_factor()</code>,
+<code>col_date()</code> and <code>col_skip()</code> (leave the column out). As a short form, use one letter per column:
+<code>col_types = "cfiddd"</code> (character, factor, integer, double, double, double).</p>
+</div>
+<div id="decimal-comma" class="section level3" number="5.3.3">
+<h3>
+<span class="header-section-number">5.3.3</span> Decimal commas<a class="anchor" aria-label="anchor" href="#decimal-comma"><i class="fas fa-link"></i></a>
+</h3>
+<p>Files from software with Dutch, German or French settings often use a semicolon as separator and a comma as decimal
+mark. <code>read_csv2()</code> reads them:</p>
+<div class="sourceCode" id="cb307"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plants</span> <span class="op">&lt;-</span> <span class="fu">read_csv2</span><span class="op">(</span><span class="st">"data/untidy5.csv"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## ℹ Using "','" as decimal and "'.'" as grouping mark. Use `read_delim()` for more control.</code></pre>
+<div class="sourceCode" id="cb309"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plants</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   plant control_week1 control_week4 drought_week1 drought_week4
+##   &lt;chr&gt;         &lt;dbl&gt;         &lt;dbl&gt;         &lt;dbl&gt;         &lt;dbl&gt;
+## 1 P1              5            11.9           4.3           8.2
+## 2 P2              3.8           9.6           3.8           7.1
+## 3 P3              3            12             3.8           5.8
+## 4 P4              3.8          12.2           4.3           7.1
+## 5 P5              3.7          11.9           4             7.9</code></pre>
+<p>For other combinations, set the decimal mark explicitly, for example a tab-separated file with decimal commas:
+<code>read_tsv(file, locale = locale(decimal_mark = ","))</code>.</p>
+<div class="attention">
+<p><code>read_csv2()</code> assumes a decimal <em>comma</em>. When a semicolon-separated file uses decimal <em>points</em>, use
+<code>read_delim(file, delim = ";")</code> instead: <code>read_csv2()</code> would turn <code>75.1</code> into <code>751</code>!</p>
+</div>
+</div>
+<div id="readr-na" class="section level3" number="5.3.4">
+<h3>
+<span class="header-section-number">5.3.4</span> Missing values, comments and headers<a class="anchor" aria-label="anchor" href="#readr-na"><i class="fas fa-link"></i></a>
+</h3>
+<p>By default, readr treats empty fields and <code>NA</code> as missing. Other codes must be given with <code>na =</code>.
+The next examples read literal text instead of a file (wrapped in <code><a href="https://rdrr.io/r/base/AsIs.html">I()</a></code>), so you can see the file contents and the
+result together:</p>
+<div class="sourceCode" id="cb311"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">read_csv</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="st">"sample,od\nS1,0.31\nS2,-\nS3,ND\nS4,0.52"</span><span class="op">)</span>,</span>
+<span>         na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">""</span>, <span class="st">"NA"</span>, <span class="st">"-"</span>, <span class="st">"ND"</span><span class="op">)</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 2
+##   sample    od
+##   &lt;chr&gt;  &lt;dbl&gt;
+## 1 S1      0.31
+## 2 S2     NA   
+## 3 S3     NA   
+## 4 S4      0.52</code></pre>
+<p>Lines starting with a comment character are skipped with <code>comment =</code>; any fixed number of lines at the top with
+<code>skip =</code>. When the file has no header line, give the column names yourself:</p>
+<div class="sourceCode" id="cb313"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">read_csv</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="st">"# plate reader export, 2026-11-04\nS1,0.31\nS2,0.45"</span><span class="op">)</span>,</span>
+<span>         comment <span class="op">=</span> <span class="st">"#"</span>, col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"sample"</span>, <span class="st">"od"</span><span class="op">)</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 2
+##   sample    od
+##   &lt;chr&gt;  &lt;dbl&gt;
+## 1 S1      0.31
+## 2 S2      0.45</code></pre>
+<p>Some more useful arguments: <code>n_max =</code> reads only the first rows (for a quick look at a big file);
+<code>trim_ws = TRUE</code> removes spaces around values (the default in <code>read_csv()</code>, but not in <code>read_delim()</code>).</p>
+</div>
+<div id="check-import" class="section level3" number="5.3.5">
+<h3>
+<span class="header-section-number">5.3.5</span> Check the result<a class="anchor" aria-label="anchor" href="#check-import"><i class="fas fa-link"></i></a>
+</h3>
+<p>After reading a file, always check the result:</p>
+<ol style="list-style-type: decimal">
+<li>Are the number of rows and columns what you expected (<code><a href="https://rdrr.io/r/base/dim.html">dim()</a></code>)?</li>
+<li>Does every column have the right type (<code>glimpse()</code>, <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code>)? A numeric column read as character usually means an
+unrecognized missing-value code or a wrong decimal mark. <code>problems()</code> lists values readr could not parse.</li>
+<li>Do the values make sense (<code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>), and are the missing values recognized?</li>
+<li>A quick plot often reveals problems at once.</li>
+</ol>
+<p>Adjust the arguments and read again until everything is right.</p>
+<div class="sourceCode" id="cb315"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">whales</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 20
+## Columns: 3
+## $ whale    &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18…
+## $ liver.Se &lt;dbl&gt; 6.23, 6.79, 7.92, 8.02, 9.34, 10.00, 10.57, 11.04, 12.36, 14.…
+## $ tooth.Se &lt;dbl&gt; 140.16, 133.32, 135.34, 127.82, 108.67, 146.22, 131.18, 145.5…</code></pre>
+<div class="sourceCode" id="cb317"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">whales</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##      whale          liver.Se         tooth.Se    
+##  Min.   : 1.00   Min.   : 6.230   Min.   :108.7  
+##  1st Qu.: 5.75   1st Qu.: 9.835   1st Qu.:134.8  
+##  Median :10.50   Median :14.905   Median :143.4  
+##  Mean   :10.50   Mean   :20.685   Mean   :156.6  
+##  3rd Qu.:15.25   3rd Qu.:33.633   3rd Qu.:175.1  
+##  Max.   :20.00   Max.   :45.470   Max.   :245.1</code></pre>
+<div class="sourceCode" id="cb319"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">whales</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">liver.Se</span>, y <span class="op">=</span> <span class="va">tooth.Se</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Selenium in liver (µg/g)"</span>, y <span class="op">=</span> <span class="st">"Selenium in teeth (µg/g)"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:whales-plot"></span>
+<img src="DAVuR_files/figure-html/whales-plot-1.png" alt="Selenium in the teeth against selenium in the liver of whales." width="70%"><p class="caption">
+Figure 5.1: Selenium in the teeth against selenium in the liver of whales.
+</p>
+</div>
+</div>
+<div id="nonsyntactic-names" class="section level3" number="5.3.6">
+<h3>
+<span class="header-section-number">5.3.6</span> Column names with spaces<a class="anchor" aria-label="anchor" href="#nonsyntactic-names"><i class="fas fa-link"></i></a>
+</h3>
+<p>readr keeps column names exactly as they are in the file, even with spaces or other special characters
+(<code>fold induction</code>, <code>%GC</code>). Such names must be written between backticks in R code: <code>df$`fold induction`</code>.
+Rename them right after reading, for instance with <code>names(df) &lt;- c(...)</code> (or <code><a href="https://dplyr.tidyverse.org/reference/rename.html">dplyr::rename()</a></code>, chapter <a href="dplyr.html#dplyr">9</a>).</p>
+</div>
+</div>
+<div id="read-table" class="section level2" number="5.4">
+<h2>
+<span class="header-section-number">5.4</span> Reading text files with base R<a class="anchor" aria-label="anchor" href="#read-table"><i class="fas fa-link"></i></a>
+</h2>
+<p>Base R has its own family of reading functions, which return a plain data frame. You will see them in a lot of
+existing code. <code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code> is the general function; the others are <code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code> with different defaults:</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Function</th>
+<th>Separator</th>
+<th>Decimal</th>
+<th>Header</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code></td>
+<td>any white space</td>
+<td><code>.</code></td>
+<td><code>header = FALSE</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/utils/read.table.html">read.csv()</a></code></td>
+<td><code>,</code></td>
+<td><code>.</code></td>
+<td><code>header = TRUE</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/utils/read.table.html">read.csv2()</a></code></td>
+<td><code>;</code></td>
+<td><code>,</code></td>
+<td><code>header = TRUE</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/utils/read.table.html">read.delim()</a></code></td>
+<td>tab</td>
+<td><code>.</code></td>
+<td><code>header = TRUE</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb320"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">whales_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="st">"data/whale_selenium.txt"</span>, header <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">whales_df</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   whale liver.Se tooth.Se
+## 1     1     6.23   140.16
+## 2     2     6.79   133.32
+## 3     3     7.92   135.34</code></pre>
+<p>The arguments have different names than in readr:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="28%">
+<col width="33%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>What</th>
+<th>readr</th>
+<th>base R</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>separator</td>
+<td><code>delim = ";"</code></td>
+<td><code>sep = ";"</code></td>
+</tr>
+<tr class="even">
+<td>header line</td>
+<td>
+<code>col_names = TRUE</code> (default)</td>
+<td><code>header = TRUE</code></td>
+</tr>
+<tr class="odd">
+<td>decimal mark</td>
+<td><code>locale = locale(decimal_mark = ",")</code></td>
+<td><code>dec = ","</code></td>
+</tr>
+<tr class="even">
+<td>missing values</td>
+<td><code>na = c("", "NA", "-")</code></td>
+<td><code>na.strings = c("NA", "-")</code></td>
+</tr>
+<tr class="odd">
+<td>comment lines</td>
+<td><code>comment = "#"</code></td>
+<td><code>comment.char = "#"</code></td>
+</tr>
+<tr class="even">
+<td>lines to skip</td>
+<td><code>skip = 3</code></td>
+<td><code>skip = 3</code></td>
+</tr>
+<tr class="odd">
+<td>column types</td>
+<td><code>col_types = cols(id = col_character())</code></td>
+<td><code>colClasses = c(id = "character")</code></td>
+</tr>
+<tr class="even">
+<td>result</td>
+<td>tibble</td>
+<td>data frame</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two differences to be aware of:</p>
+<ul>
+<li>base R makes column names “syntactic”: <code>fold induction</code> becomes <code>fold.induction</code>;</li>
+<li>
+<code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code> uses <code>#</code> as comment character by default, which cuts off any value that contains a <code>#</code>.</li>
+</ul>
+<div class="info">
+<p>In R versions before 4.0, the base functions converted all text columns to factors (<code>stringsAsFactors = TRUE</code>).
+In older code you will often see <code>stringsAsFactors = FALSE</code> to prevent that; it is the default now.</p>
+</div>
+</div>
+<div id="readxl" class="section level2" number="5.5">
+<h2>
+<span class="header-section-number">5.5</span> Reading Excel files<a class="anchor" aria-label="anchor" href="#readxl"><i class="fas fa-link"></i></a>
+</h2>
+<p>The <code>readxl</code> package (installed with the tidyverse, but loaded separately with <code><a href="https://readxl.tidyverse.org">library(readxl)</a></code>) reads <code>.xlsx</code> and
+<code>.xls</code> files. <code>excel_sheets()</code> lists the sheets in a workbook, and <code>read_excel()</code> reads one of them.
+readxl comes with some example files; <code>readxl_example()</code> gives their location:</p>
+<div class="sourceCode" id="cb322"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">xl_file</span> <span class="op">&lt;-</span> <span class="fu">readxl_example</span><span class="op">(</span><span class="st">"datasets.xlsx"</span><span class="op">)</span></span>
+<span><span class="fu">excel_sheets</span><span class="op">(</span><span class="va">xl_file</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "mtcars"   "chickwts" "quakes"</code></pre>
+<div class="sourceCode" id="cb324"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">quakes_xl</span> <span class="op">&lt;-</span> <span class="fu">read_excel</span><span class="op">(</span><span class="va">xl_file</span>, sheet <span class="op">=</span> <span class="st">"quakes"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">quakes_xl</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 5
+##     lat  long depth   mag stations
+##   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+## 1 -20.4  182.   562   4.8       41
+## 2 -20.6  181.   650   4.2       15
+## 3 -26    184.    42   5.4       43</code></pre>
+<p>Useful arguments of <code>read_excel()</code>: <code>sheet =</code> (name or number), <code>range = "B3:F40"</code> (only part of the sheet),
+<code>skip =</code>, <code>na =</code> and <code>col_types =</code>.</p>
+<div class="attention">
+<p>Excel sheets made by people often contain merged cells, several tables on one sheet, colors that carry meaning,
+or notes in the cells next to the data. Check the imported data even more carefully than with text files,
+and use <code>range =</code> to read only the table you need.</p>
+</div>
+</div>
+<div id="write-data" class="section level2" number="5.6">
+<h2>
+<span class="header-section-number">5.6</span> Writing data to file<a class="anchor" aria-label="anchor" href="#write-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>To write a data frame to a text file, use <code>write_csv()</code> or <code>write_tsv()</code> from readr:</p>
+<div class="sourceCode" id="cb326"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">write_csv</span><span class="op">(</span><span class="va">whales</span>, <span class="st">"results/whales_clean.csv"</span><span class="op">)</span></span>
+<span><span class="fu">write_tsv</span><span class="op">(</span><span class="va">whales</span>, <span class="st">"results/whales_clean.txt"</span><span class="op">)</span></span></code></pre></div>
+<p>Missing values are written as <code>NA</code>; change that with <code>na = ""</code>. The folder (<code>results/</code> here) must exist;
+create it with <code>dir.create("results")</code>.</p>
+<p>The base R equivalents are <code><a href="https://rdrr.io/r/utils/write.table.html">write.csv()</a></code> and <code><a href="https://rdrr.io/r/utils/write.table.html">write.table()</a></code>. They also write the row names as an extra,
+nameless first column; you almost never want that, so add <code>row.names = FALSE</code>:</p>
+<div class="sourceCode" id="cb327"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html">write.csv</a></span><span class="op">(</span><span class="va">whales</span>, <span class="st">"results/whales_clean.csv"</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html">write.table</a></span><span class="op">(</span><span class="va">whales</span>, <span class="st">"results/whales_clean.txt"</span>, sep <span class="op">=</span> <span class="st">"\t"</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, quote <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>Note that <code><a href="https://rdrr.io/r/utils/write.table.html">write.table()</a></code> separates columns by a <em>space</em> unless you specify <code>sep =</code>.</p>
+</div>
+<div id="save-objects" class="section level2" number="5.7">
+<h2>
+<span class="header-section-number">5.7</span> Saving R objects<a class="anchor" aria-label="anchor" href="#save-objects"><i class="fas fa-link"></i></a>
+</h2>
+<p>Text files are the best format for sharing data. For your own intermediate results, for instance after a long
+calculation, you can also save the R object itself. It is restored exactly, including column types and factor levels.</p>
+<p><code><a href="https://rdrr.io/r/base/readRDS.html">saveRDS()</a></code> saves a single object; <code><a href="https://rdrr.io/r/base/readRDS.html">readRDS()</a></code> reads it back under any name you like:</p>
+<div class="sourceCode" id="cb328"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rds_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".rds"</span><span class="op">)</span> <span class="co"># in a real project: "results/whales.rds"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">saveRDS</a></span><span class="op">(</span><span class="va">whales</span>, <span class="va">rds_file</span><span class="op">)</span></span>
+<span><span class="va">whales_copy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="va">rds_file</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/identical.html">identical</a></span><span class="op">(</span><span class="va">whales</span>, <span class="va">whales_copy</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] FALSE</code></pre>
+<p><code><a href="https://rdrr.io/r/base/save.html">save()</a></code> writes several objects to an <code>.RData</code> file, and <code><a href="https://rdrr.io/r/base/load.html">load()</a></code> restores them under their original names:
+<code>save(whales, dose_response, file = "results/data.RData")</code>. Because <code><a href="https://rdrr.io/r/base/load.html">load()</a></code> silently overwrites existing variables
+with the same names, <code><a href="https://rdrr.io/r/base/readRDS.html">saveRDS()</a></code> is usually the better choice.</p>
+</div>
+<div id="save-plots" class="section level2" number="5.8">
+<h2>
+<span class="header-section-number">5.8</span> Saving plots<a class="anchor" aria-label="anchor" href="#save-plots"><i class="fas fa-link"></i></a>
+</h2>
+<p>In R Markdown, plots end up in the output document. To save a plot as a separate file, use <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code>.
+Without a plot argument, it saves the last plot you made; the file type follows from the extension
+(<code>.png</code>, <code>.pdf</code>, <code>.svg</code>, <code>.jpg</code>, <code>.tiff</code>):</p>
+<div class="sourceCode" id="cb330"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">whale_plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">whales</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">liver.Se</span>, y <span class="op">=</span> <span class="va">tooth.Se</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave</a></span><span class="op">(</span><span class="st">"results/whales.png"</span>, plot <span class="op">=</span> <span class="va">whale_plot</span>, width <span class="op">=</span> <span class="fl">15</span>, height <span class="op">=</span> <span class="fl">10</span>, units <span class="op">=</span> <span class="st">"cm"</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span></code></pre></div>
+<p>Specify the size (<code>width</code>, <code>height</code> and <code>units</code>) explicitly, so the text in the plot has the same size every time.
+Use <code>dpi = 300</code> or higher for print, or a vector format (<code>.pdf</code>, <code>.svg</code>) that stays sharp at any size.</p>
+<p>Base R plots are saved by opening a file “device”, drawing the plot and closing the device again:</p>
+<div class="sourceCode" id="cb331"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/png.html">png</a></span><span class="op">(</span><span class="st">"results/whales_base.png"</span>, width <span class="op">=</span> <span class="fl">15</span>, height <span class="op">=</span> <span class="fl">10</span>, units <span class="op">=</span> <span class="st">"cm"</span>, res <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">whales</span><span class="op">$</span><span class="va">liver.Se</span>, <span class="va">whales</span><span class="op">$</span><span class="va">tooth.Se</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html">dev.off</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># closes the file; don't forget it</span></span></code></pre></div>
+</div>
+<div id="data-io-key-points" class="section level2" number="5.9">
+<h2>
+<span class="header-section-number">5.9</span> Key points<a class="anchor" aria-label="anchor" href="#data-io-key-points"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<ul>
+<li>Work in an RStudio project and use relative paths like <code>"data/file.csv"</code>; never use <code><a href="https://rdrr.io/r/base/getwd.html">setwd()</a></code> in your code.</li>
+<li>Documents in a subfolder: build paths from the project folder with <code>here::here("data", "file.csv")</code>.</li>
+<li>Look at a file before reading it: separator, header, comment lines, decimal mark, missing-value codes, column types.</li>
+<li>readr: <code>read_csv()</code> (<code>,</code>), <code>read_csv2()</code> (<code>;</code> and decimal comma), <code>read_tsv()</code> (tab), <code>read_delim(delim = )</code>.
+Key arguments: <code>na =</code>, <code>comment =</code>, <code>skip =</code>, <code>col_names =</code>, <code>col_types =</code>, <code>locale = locale(decimal_mark = ",")</code>.</li>
+<li>Base R: <code><a href="https://rdrr.io/r/utils/read.table.html">read.table()</a></code>, <code><a href="https://rdrr.io/r/utils/read.table.html">read.csv()</a></code>, <code><a href="https://rdrr.io/r/utils/read.table.html">read.csv2()</a></code>, <code><a href="https://rdrr.io/r/utils/read.table.html">read.delim()</a></code> with <code>sep =</code>, <code>header =</code>, <code>dec =</code>, <code>na.strings =</code>.</li>
+<li>Excel: <code>readxl::read_excel(file, sheet = , range = )</code>; list the sheets with <code>excel_sheets()</code>.</li>
+<li>Always check the result with <code>glimpse()</code>/<code><a href="https://rdrr.io/r/utils/str.html">str()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> and a plot.</li>
+<li>Write with <code>write_csv()</code> (base: <code>write.csv(..., row.names = FALSE)</code>); save objects with <code><a href="https://rdrr.io/r/base/readRDS.html">saveRDS()</a></code>/<code><a href="https://rdrr.io/r/base/readRDS.html">readRDS()</a></code>;
+save plots with <code>ggsave(file, width = , height = , units = )</code>.</li>
+</ul>
+</div>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></div>
+<div class="next"><a href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#data-io"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li>
+<a class="nav-link" href="#files-paths"><span class="header-section-number">5.1</span> Files and paths</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#working-directory"><span class="header-section-number">5.1.1</span> The working directory</a></li>
+<li><a class="nav-link" href="#rstudio-projects"><span class="header-section-number">5.1.2</span> Work in an RStudio project</a></li>
+<li><a class="nav-link" href="#here-package"><span class="header-section-number">5.1.3</span> Paths from the project folder: here</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#before-reading"><span class="header-section-number">5.2</span> Before you read a data file</a></li>
+<li>
+<a class="nav-link" href="#readr"><span class="header-section-number">5.3</span> Reading text files with readr</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#readr-first"><span class="header-section-number">5.3.1</span> A first file</a></li>
+<li><a class="nav-link" href="#col-types"><span class="header-section-number">5.3.2</span> Specifying column types</a></li>
+<li><a class="nav-link" href="#decimal-comma"><span class="header-section-number">5.3.3</span> Decimal commas</a></li>
+<li><a class="nav-link" href="#readr-na"><span class="header-section-number">5.3.4</span> Missing values, comments and headers</a></li>
+<li><a class="nav-link" href="#check-import"><span class="header-section-number">5.3.5</span> Check the result</a></li>
+<li><a class="nav-link" href="#nonsyntactic-names"><span class="header-section-number">5.3.6</span> Column names with spaces</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#read-table"><span class="header-section-number">5.4</span> Reading text files with base R</a></li>
+<li><a class="nav-link" href="#readxl"><span class="header-section-number">5.5</span> Reading Excel files</a></li>
+<li><a class="nav-link" href="#write-data"><span class="header-section-number">5.6</span> Writing data to file</a></li>
+<li><a class="nav-link" href="#save-objects"><span class="header-section-number">5.7</span> Saving R objects</a></li>
+<li><a class="nav-link" href="#save-plots"><span class="header-section-number">5.8</span> Saving plots</a></li>
+<li><a class="nav-link" href="#data-io-key-points"><span class="header-section-number">5.9</span> Key points</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/05-reading-writing-data.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/05-reading-writing-data.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

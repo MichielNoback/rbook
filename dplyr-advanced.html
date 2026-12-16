@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 10 Combining data and advanced dplyr | Data Analysis and Visualization using R</title>
+<meta name="author" content="Michiel Noback">
+<meta name="description" content="In this chapter you will learn how to create values that depend on conditions, with if_else() and case_when(); how to apply the same function to many columns at once with across(), and filter on...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 10 Combining data and advanced dplyr | Data Analysis and Visualization using R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="In this chapter you will learn how to create values that depend on conditions, with if_else() and case_when(); how to apply the same function to many columns at once with across(), and filter on...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 10 Combining data and advanced dplyr | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn how to create values that depend on conditions, with if_else() and case_when(); how to apply the same function to many columns at once with across(), and filter on...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Data Analysis and Visualization using R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
+<li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
+<li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="active" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
+<li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="dplyr-advanced" class="section level1" number="10">
+<h1>
+<span class="header-section-number">10</span> Combining data and advanced dplyr<a class="anchor" aria-label="anchor" href="#dplyr-advanced"><i class="fas fa-link"></i></a>
+</h1>
+<div class="info">
+<p><strong>In this chapter you will learn</strong></p>
+<ul>
+<li>how to create values that depend on conditions, with <code>if_else()</code> and <code>case_when()</code>;</li>
+<li>how to apply the same function to many columns at once with <code>across()</code>, and filter on many columns with
+<code>if_any()</code> and <code>if_all()</code>;</li>
+<li>how to calculate per row over several columns;</li>
+<li>how to create several summary rows per group with <code>reframe()</code>;</li>
+<li>how to combine tables with joins (<code>left_join()</code>, <code>inner_join()</code>, <code>full_join()</code>, <code>semi_join()</code>, <code>anti_join()</code>) and
+<code>bind_rows()</code>.</li>
+</ul>
+</div>
+<p>This chapter builds on chapter <a href="dplyr.html#dplyr">9</a> and uses the same data: <code>penguins_tbl</code> (the built-in <code>penguins</code> as a
+tibble) and the dose-response data.</p>
+<div class="sourceCode" id="cb631"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">)</span></span></code></pre></div>
+<div id="conditional-values" class="section level2" number="10.1">
+<h2>
+<span class="header-section-number">10.1</span> Conditional values<a class="anchor" aria-label="anchor" href="#conditional-values"><i class="fas fa-link"></i></a>
+</h2>
+<div id="if-else-dplyr" class="section level3" number="10.1.1">
+<h3>
+<span class="header-section-number">10.1.1</span> Two options: <code>if_else()</code><a class="anchor" aria-label="anchor" href="#if-else-dplyr"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>if_else(condition, true, false)</code> gives, for every element, the <code>true</code> value where the condition is <code>TRUE</code> and the
+<code>false</code> value where it is <code>FALSE</code>. Use it in <code>mutate()</code> to create a column from a condition:</p>
+<div class="sourceCode" id="cb632"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>size <span class="op">=</span> <span class="fu">if_else</span><span class="op">(</span><span class="va">body_mass</span> <span class="op">&gt;=</span> <span class="fl">4500</span>, <span class="st">"large"</span>, <span class="st">"small"</span>, missing <span class="op">=</span> <span class="st">"unknown"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">species</span>, <span class="va">size</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 8 × 3
+##   species   size        n
+##   &lt;fct&gt;     &lt;chr&gt;   &lt;int&gt;
+## 1 Adelie    large       8
+## 2 Adelie    small     143
+## 3 Adelie    unknown     1
+## 4 Chinstrap large       3
+## 5 Chinstrap small      65
+## 6 Gentoo    large     107
+## 7 Gentoo    small      16
+## 8 Gentoo    unknown     1</code></pre>
+<p>Where the condition is <code>NA</code> the result is <code>NA</code>, unless you give a <code>missing =</code> value, as here.
+<code>if_else()</code> is the tidyverse version of base R’s <code><a href="https://rdrr.io/r/base/ifelse.html">ifelse()</a></code> (section <a href="flow-control.html#ifelse">8.1.5</a>). It is stricter: <code>true</code> and
+<code>false</code> must be of the same type, so you cannot accidentally mix numbers and text, and it keeps factors and dates
+intact.</p>
+</div>
+<div id="case-when" class="section level3" number="10.1.2">
+<h3>
+<span class="header-section-number">10.1.2</span> More options: <code>case_when()</code><a class="anchor" aria-label="anchor" href="#case-when"><i class="fas fa-link"></i></a>
+</h3>
+<p>For more than two outcomes, use <code>case_when()</code>. Each argument has the form <code>condition ~ value</code>. The conditions are
+tested from top to bottom, and each row gets the value of the <em>first</em> condition that is <code>TRUE</code>; <code>.default</code> is used
+when none is <code>TRUE</code> (including when the conditions are <code>NA</code>):</p>
+<div class="sourceCode" id="cb634"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>size_class <span class="op">=</span> <span class="fu">case_when</span><span class="op">(</span></span>
+<span>    <span class="va">body_mass</span> <span class="op">&lt;</span> <span class="fl">3500</span> <span class="op">~</span> <span class="st">"small"</span>,</span>
+<span>    <span class="va">body_mass</span> <span class="op">&lt;</span> <span class="fl">4500</span> <span class="op">~</span> <span class="st">"medium"</span>,</span>
+<span>    <span class="va">body_mass</span> <span class="op">&gt;=</span> <span class="fl">4500</span> <span class="op">~</span> <span class="st">"large"</span>,</span>
+<span>    .default <span class="op">=</span> <span class="st">"unknown"</span></span>
+<span>  <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">species</span>, <span class="va">size_class</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 10 × 3
+##    species   size_class     n
+##    &lt;fct&gt;     &lt;chr&gt;      &lt;int&gt;
+##  1 Adelie    large          8
+##  2 Adelie    medium        89
+##  3 Adelie    small         54
+##  4 Adelie    unknown        1
+##  5 Chinstrap large          3
+##  6 Chinstrap medium        48
+##  7 Chinstrap small         17
+##  8 Gentoo    large        107
+##  9 Gentoo    medium        16
+## 10 Gentoo    unknown        1</code></pre>
+<p>Because the first match wins, <code>body_mass &lt; 4500</code> only gets the rows that were not already “small”: you don’t have to
+write <code>body_mass &gt;= 3500 &amp; body_mass &lt; 4500</code>. So put the most specific conditions first. Conditions may use several
+columns:</p>
+<div class="sourceCode" id="cb636"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>group <span class="op">=</span> <span class="fu">case_when</span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span> <span class="op">~</span> <span class="st">"sex unknown"</span>,</span>
+<span>    <span class="va">species</span> <span class="op">==</span> <span class="st">"Gentoo"</span> <span class="op">&amp;</span> <span class="va">sex</span> <span class="op">==</span> <span class="st">"male"</span> <span class="op">~</span> <span class="st">"large species, male"</span>,</span>
+<span>    <span class="va">species</span> <span class="op">==</span> <span class="st">"Gentoo"</span> <span class="op">~</span> <span class="st">"large species, female"</span>,</span>
+<span>    .default <span class="op">=</span> <span class="st">"other"</span></span>
+<span>  <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">group</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 2
+##   group                     n
+##   &lt;chr&gt;                 &lt;int&gt;
+## 1 large species, female    58
+## 2 large species, male      61
+## 3 other                   214
+## 4 sex unknown              11</code></pre>
+<p>To replace specific values by others (e.g. the codes <code>"f"</code> and <code>"m"</code> by <code>"female"</code> and <code>"male"</code>), you can use
+<code>case_when(sex == "f" ~ "female", sex == "m" ~ "male")</code>. In dplyr 1.2 and later, the functions <code>recode_values()</code> and
+<code>replace_values()</code> do this more compactly. In older code you will see <code>recode()</code> for this; it is superseded.</p>
+</div>
+</div>
+<div id="across" class="section level2" number="10.2">
+<h2>
+<span class="header-section-number">10.2</span> Many columns at once: <code>across()</code><a class="anchor" aria-label="anchor" href="#across"><i class="fas fa-link"></i></a>
+</h2>
+<p>Calculating the mean of four columns per species would take four almost identical lines in <code>summarise()</code>.
+<code>across()</code> applies a function to a selection of columns. It has two main arguments:</p>
+<div class="sourceCode" id="cb638"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">across</span><span class="op">(</span><span class="va">.cols</span>, <span class="va">.fns</span>, .names <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<ul>
+<li>
+<code>.cols</code>: the columns, selected as in <code>select()</code>, so also with the tidyselect helpers (section <a href="dplyr.html#select">9.4.1</a>);</li>
+<li>
+<code>.fns</code>: a function, an anonymous function (section <a href="flow-control.html#anonymous-functions">8.3.6</a>), or a named list of functions;</li>
+<li>
+<code>.names</code>: how to name the new columns (optional).</li>
+</ul>
+<div class="sourceCode" id="cb639"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="va">bill_len</span><span class="op">:</span><span class="va">body_mass</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            .by <span class="op">=</span> <span class="va">species</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 5
+##   species   bill_len bill_dep flipper_len body_mass
+##   &lt;fct&gt;        &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;
+## 1 Adelie        38.8     18.3        190.     3701.
+## 2 Gentoo        47.5     15.0        217.     5076.
+## 3 Chinstrap     48.8     18.4        196.     3733.</code></pre>
+<p>The anonymous function <code>\(x) mean(x, na.rm = TRUE)</code> is needed to pass the extra argument <code>na.rm = TRUE</code>.
+Without extra arguments, the function name is enough, e.g. <code>across(where(is.factor), as.character)</code>.</p>
+<div class="attention">
+<p>In older code you will see <code>across(cols, mean, na.rm = TRUE)</code> (deprecated: extra arguments must now go in an anonymous
+function) and the formula form <code>~ mean(.x, na.rm = TRUE)</code> (works, but <code>\(x)</code> is now preferred). The functions
+<code>summarise_if()</code>, <code>summarise_at()</code>, <code>summarise_all()</code> and <code>mutate_if()</code> etc. are superseded by <code>across()</code>.</p>
+</div>
+<p>With a <strong>named list</strong> of functions you get one column per combination of column and function. The names are
+<code>{column}_{function}</code> by default; change them with <code>.names</code>:</p>
+<div class="sourceCode" id="cb641"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">bill_len</span>, <span class="va">body_mass</span><span class="op">)</span>,</span>
+<span>                   <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mean <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                        sd <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            .by <span class="op">=</span> <span class="va">species</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 5
+##   species   bill_len_mean bill_len_sd body_mass_mean body_mass_sd
+##   &lt;fct&gt;             &lt;dbl&gt;       &lt;dbl&gt;          &lt;dbl&gt;        &lt;dbl&gt;
+## 1 Adelie             38.8        2.66          3701.         459.
+## 2 Gentoo             47.5        3.08          5076.         504.
+## 3 Chinstrap          48.8        3.34          3733.         384.</code></pre>
+<p>In <code>mutate()</code>, <code>across()</code> changes the selected columns in place (or creates new ones when you use <code>.names</code>).
+For example, to convert the lengths from mm to cm:</p>
+<div class="sourceCode" id="cb643"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">bill_len</span>, <span class="va">bill_dep</span>, <span class="va">flipper_len</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span> <span class="op">/</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 344 × 8
+##   species island    bill_len bill_dep flipper_len body_mass sex     year
+##   &lt;fct&gt;   &lt;fct&gt;        &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;     &lt;int&gt; &lt;fct&gt;  &lt;int&gt;
+## 1 Adelie  Torgersen     3.91     1.87        18.1      3750 male    2007
+## 2 Adelie  Torgersen     3.95     1.74        18.6      3800 female  2007
+## 3 Adelie  Torgersen     4.03     1.8         19.5      3250 female  2007
+## 4 Adelie  Torgersen    NA       NA           NA          NA &lt;NA&gt;    2007
+## 5 Adelie  Torgersen     3.67     1.93        19.3      3450 female  2007
+## 6 Adelie  Torgersen     3.93     2.06        19        3650 male    2007
+## # ℹ 338 more rows</code></pre>
+<div id="if-any" class="section level3" number="10.2.1">
+<h3>
+<span class="header-section-number">10.2.1</span> Filtering on many columns: <code>if_any()</code> and <code>if_all()</code><a class="anchor" aria-label="anchor" href="#if-any"><i class="fas fa-link"></i></a>
+</h3>
+<p>In <code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code>, use <code>if_any()</code> (at least one column meets the condition) or <code>if_all()</code> (all columns do). They take the
+same arguments as <code>across()</code>. Which penguins have at least one missing measurement?</p>
+<div class="sourceCode" id="cb645"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu">if_any</span><span class="op">(</span><span class="va">bill_len</span><span class="op">:</span><span class="va">body_mass</span>, <span class="va">is.na</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 8
+##   species island    bill_len bill_dep flipper_len body_mass sex    year
+##   &lt;fct&gt;   &lt;fct&gt;        &lt;dbl&gt;    &lt;dbl&gt;       &lt;int&gt;     &lt;int&gt; &lt;fct&gt; &lt;int&gt;
+## 1 Adelie  Torgersen       NA       NA          NA        NA &lt;NA&gt;   2007
+## 2 Gentoo  Biscoe          NA       NA          NA        NA &lt;NA&gt;   2009</code></pre>
+<p>And which penguins are in the top 25% for both bill length and flipper length?</p>
+<div class="sourceCode" id="cb647"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu">if_all</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">bill_len</span>, <span class="va">flipper_len</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span> <span class="op">&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">0.75</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>         .by <span class="op">=</span> <span class="va">species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">species</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+##   species       n
+##   &lt;fct&gt;     &lt;int&gt;
+## 1 Adelie       16
+## 2 Chinstrap     5
+## 3 Gentoo       21</code></pre>
+<p>(With <code>.by = species</code>, the quantiles are those of the penguin’s own species.)</p>
+</div>
+</div>
+<div id="rowwise" class="section level2" number="10.3">
+<h2>
+<span class="header-section-number">10.3</span> Calculations per row<a class="anchor" aria-label="anchor" href="#rowwise"><i class="fas fa-link"></i></a>
+</h2>
+<p>dplyr works column by column: <code>mean(x)</code> in <code>mutate()</code> is the mean of a whole column. Sometimes you need a calculation
+per row over several columns, e.g. the mean response of every patient over the three doses in the <em>wide</em> version
+of the dose-response data (one row per patient):</p>
+<div class="sourceCode" id="cb649"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dose_response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/dose_response.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, col_types <span class="op">=</span> <span class="st">"cfiiii"</span><span class="op">)</span></span>
+<span><span class="va">dose_response</span></span></code></pre></div>
+<pre><code>## # A tibble: 40 × 6
+##   patient sex     age dose10mg dose50mg dose100mg
+##   &lt;chr&gt;   &lt;fct&gt; &lt;int&gt;    &lt;int&gt;    &lt;int&gt;     &lt;int&gt;
+## 1 001     f        61       12       51        88
+## 2 002     f        23       11       36        54
+## 3 003     m        30       54       37        14
+## 4 004     m        61       71       40        21
+## 5 005     f        70       19       55        89
+## 6 006     f        19       22       60        99
+## # ℹ 34 more rows</code></pre>
+<p>For a few columns, simply write the calculation; it is vectorised:</p>
+<div class="sourceCode" id="cb651"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dose_response</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>mean_response <span class="op">=</span> <span class="op">(</span><span class="va">dose10mg</span> <span class="op">+</span> <span class="va">dose50mg</span> <span class="op">+</span> <span class="va">dose100mg</span><span class="op">)</span> <span class="op">/</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 40 × 7
+##   patient sex     age dose10mg dose50mg dose100mg mean_response
+##   &lt;chr&gt;   &lt;fct&gt; &lt;int&gt;    &lt;int&gt;    &lt;int&gt;     &lt;int&gt;         &lt;dbl&gt;
+## 1 001     f        61       12       51        88          50.3
+## 2 002     f        23       11       36        54          33.7
+## 3 003     m        30       54       37        14          35  
+## 4 004     m        61       71       40        21          44  
+## 5 005     f        70       19       55        89          54.3
+## 6 006     f        19       22       60        99          60.3
+## # ℹ 34 more rows</code></pre>
+<p>For many columns, use <code><a href="https://rdrr.io/r/base/colSums.html">rowMeans()</a></code> or <code><a href="https://rdrr.io/r/base/colSums.html">rowSums()</a></code> on a selection of columns made with <code>pick()</code>. <code>pick()</code> selects
+columns like <code>select()</code>, but inside another verb:</p>
+<div class="sourceCode" id="cb653"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dose_response</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>mean_response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowMeans</a></span><span class="op">(</span><span class="fu">pick</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"dose"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>         max_response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="va">dose10mg</span>, <span class="va">dose50mg</span>, <span class="va">dose100mg</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 40 × 8
+##   patient sex     age dose10mg dose50mg dose100mg mean_response max_response
+##   &lt;chr&gt;   &lt;fct&gt; &lt;int&gt;    &lt;int&gt;    &lt;int&gt;     &lt;int&gt;         &lt;dbl&gt;        &lt;int&gt;
+## 1 001     f        61       12       51        88          50.3           88
+## 2 002     f        23       11       36        54          33.7           54
+## 3 003     m        30       54       37        14          35             54
+## 4 004     m        61       71       40        21          44             71
+## 5 005     f        70       19       55        89          54.3           89
+## 6 006     f        19       22       60        99          60.3           99
+## # ℹ 34 more rows</code></pre>
+<p>For other functions there is <code>rowwise()</code>, which makes every row a group of its own, with <code>c_across()</code> to collect the
+values of a row. It is much slower on large data, so use it only when there is no vectorised alternative:</p>
+<div class="sourceCode" id="cb655"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dose_response</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">rowwise</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>sd_response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="fu">c_across</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"dose"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 40 × 7
+##   patient sex     age dose10mg dose50mg dose100mg sd_response
+##   &lt;chr&gt;   &lt;fct&gt; &lt;int&gt;    &lt;int&gt;    &lt;int&gt;     &lt;int&gt;       &lt;dbl&gt;
+## 1 001     f        61       12       51        88        38.0
+## 2 002     f        23       11       36        54        21.6
+## 3 003     m        30       54       37        14        20.1
+## 4 004     m        61       71       40        21        25.2
+## 5 005     f        70       19       55        89        35.0
+## 6 006     f        19       22       60        99        38.5
+## # ℹ 34 more rows</code></pre>
+<p>Often the better solution is to make the data tidy first (one row per patient per dose, section
+<a href="ggplot2.html#ggplot-tidy-data">6.2.2</a>) and then summarise with <code>.by = patient</code>.</p>
+</div>
+<div id="reframe" class="section level2" number="10.4">
+<h2>
+<span class="header-section-number">10.4</span> Several rows per group: <code>reframe()</code><a class="anchor" aria-label="anchor" href="#reframe"><i class="fas fa-link"></i></a>
+</h2>
+<p><code>summarise()</code> must return exactly one row per group. When a function returns several values, such as <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code>
+or <code><a href="https://rdrr.io/r/base/range.html">range()</a></code>, use <code>reframe()</code>:</p>
+<div class="sourceCode" id="cb657"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">reframe</span><span class="op">(</span>probability <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span><span class="op">)</span>,</span>
+<span>          body_mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">body_mass</span>, <span class="va">probability</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>          .by <span class="op">=</span> <span class="va">species</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 9 × 3
+##   species   probability body_mass
+##   &lt;fct&gt;           &lt;dbl&gt;     &lt;dbl&gt;
+## 1 Adelie           0.25     3350 
+## 2 Adelie           0.5      3700 
+## 3 Adelie           0.75     4000 
+## 4 Gentoo           0.25     4700 
+## 5 Gentoo           0.5      5000 
+## 6 Gentoo           0.75     5500 
+## 7 Chinstrap        0.25     3488.
+## 8 Chinstrap        0.5      3700 
+## 9 Chinstrap        0.75     3950</code></pre>
+</div>
+<div id="joins" class="section level2" number="10.5">
+<h2>
+<span class="header-section-number">10.5</span> Combining tables<a class="anchor" aria-label="anchor" href="#joins"><i class="fas fa-link"></i></a>
+</h2>
+<p>Data often come in several tables: measurements in one, patient information in another. A <strong>join</strong> combines two
+tables on a <strong>key</strong>: one or more columns that identify which rows belong together.</p>
+<p>As an example, here is a small table with information on penguin species. It has no row for Chinstrap penguins, but
+it does have one for Emperor penguins, which are not in <code>penguins</code>:</p>
+<div class="sourceCode" id="cb659"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">species_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">species</span>,  <span class="op">~</span><span class="va">scientific_name</span>,</span>
+<span>  <span class="st">"Adelie"</span>,  <span class="st">"Pygoscelis adeliae"</span>,</span>
+<span>  <span class="st">"Gentoo"</span>,  <span class="st">"Pygoscelis papua"</span>,</span>
+<span>  <span class="st">"Emperor"</span>, <span class="st">"Aptenodytes forsteri"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">species_counts</span> <span class="op">&lt;-</span> <span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>species <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">species_counts</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+##   species       n
+##   &lt;chr&gt;     &lt;int&gt;
+## 1 Adelie      152
+## 2 Chinstrap    68
+## 3 Gentoo      124</code></pre>
+<p>(<code><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble()</a></code> creates a small tibble row by row, which is easy to read in code. The species are converted from factor
+to text, so both key columns are of the same type.)</p>
+<div id="mutating-joins" class="section level3" number="10.5.1">
+<h3>
+<span class="header-section-number">10.5.1</span> Mutating joins: adding columns<a class="anchor" aria-label="anchor" href="#mutating-joins"><i class="fas fa-link"></i></a>
+</h3>
+<p>The four <strong>mutating joins</strong> add the columns of table <code>y</code> to table <code>x</code>. They differ in which rows they keep when a key
+is present in only one of the tables:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="20%">
+<col width="24%">
+<col width="55%">
+</colgroup>
+<thead><tr class="header">
+<th>Join</th>
+<th>Keeps</th>
+<th>Example result</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>left_join(x, y)</code></td>
+<td>all rows of <code>x</code>; <code>NA</code> where <code>y</code> has no match</td>
+<td>Adelie, Chinstrap (<code>NA</code>), Gentoo</td>
+</tr>
+<tr class="even">
+<td><code>inner_join(x, y)</code></td>
+<td>only rows with a match in both</td>
+<td>Adelie, Gentoo</td>
+</tr>
+<tr class="odd">
+<td><code>full_join(x, y)</code></td>
+<td>all rows of both</td>
+<td>Adelie, Chinstrap, Gentoo, Emperor</td>
+</tr>
+<tr class="even">
+<td><code>right_join(x, y)</code></td>
+<td>all rows of <code>y</code>
+</td>
+<td>Adelie, Gentoo, Emperor</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb661"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">species_counts</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">left_join</span><span class="op">(</span><span class="va">species_info</span>, by <span class="op">=</span> <span class="fu">join_by</span><span class="op">(</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 3
+##   species       n scientific_name   
+##   &lt;chr&gt;     &lt;int&gt; &lt;chr&gt;             
+## 1 Adelie      152 Pygoscelis adeliae
+## 2 Chinstrap    68 &lt;NA&gt;              
+## 3 Gentoo      124 Pygoscelis papua</code></pre>
+<div class="sourceCode" id="cb663"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">species_counts</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">inner_join</span><span class="op">(</span><span class="va">species_info</span>, by <span class="op">=</span> <span class="fu">join_by</span><span class="op">(</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 3
+##   species     n scientific_name   
+##   &lt;chr&gt;   &lt;int&gt; &lt;chr&gt;             
+## 1 Adelie    152 Pygoscelis adeliae
+## 2 Gentoo    124 Pygoscelis papua</code></pre>
+<div class="sourceCode" id="cb665"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">species_counts</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">full_join</span><span class="op">(</span><span class="va">species_info</span>, by <span class="op">=</span> <span class="fu">join_by</span><span class="op">(</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 3
+##   species       n scientific_name     
+##   &lt;chr&gt;     &lt;int&gt; &lt;chr&gt;               
+## 1 Adelie      152 Pygoscelis adeliae  
+## 2 Chinstrap    68 &lt;NA&gt;                
+## 3 Gentoo      124 Pygoscelis papua    
+## 4 Emperor      NA Aptenodytes forsteri</code></pre>
+<p><code>left_join()</code> is used most: you have a main table and look up extra information for its rows. Always give the key
+with <code>by = join_by(...)</code>. Without <code>by</code>, dplyr joins on all columns with the same name and tells you so in a message;
+that is fine for exploring, but not in a script.</p>
+<p>When the key columns have different names in the two tables, write <code>join_by(name_in_x == name_in_y)</code>. A key can
+also consist of several columns: <code>join_by(patient, visit)</code>.</p>
+<div class="sourceCode" id="cb667"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">patients</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">patient_id</span>, <span class="op">~</span><span class="va">sex</span>, <span class="op">~</span><span class="va">age</span>,</span>
+<span>  <span class="st">"P1"</span>,        <span class="st">"f"</span>,  <span class="fl">34</span>,</span>
+<span>  <span class="st">"P2"</span>,        <span class="st">"m"</span>,  <span class="fl">51</span>,</span>
+<span>  <span class="st">"P3"</span>,        <span class="st">"f"</span>,  <span class="fl">29</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">glucose</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">id</span>,  <span class="op">~</span><span class="va">visit</span>, <span class="op">~</span><span class="va">glucose</span>,</span>
+<span>  <span class="st">"P1"</span>, <span class="fl">1</span>,      <span class="fl">5.1</span>,</span>
+<span>  <span class="st">"P1"</span>, <span class="fl">2</span>,      <span class="fl">5.4</span>,</span>
+<span>  <span class="st">"P2"</span>, <span class="fl">1</span>,      <span class="fl">7.2</span>,</span>
+<span>  <span class="st">"P4"</span>, <span class="fl">1</span>,      <span class="fl">6.0</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">glucose</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">left_join</span><span class="op">(</span><span class="va">patients</span>, by <span class="op">=</span> <span class="fu">join_by</span><span class="op">(</span><span class="va">id</span> <span class="op">==</span> <span class="va">patient_id</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 5
+##   id    visit glucose sex     age
+##   &lt;chr&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;
+## 1 P1        1     5.1 f        34
+## 2 P1        2     5.4 f        34
+## 3 P2        1     7.2 m        51
+## 4 P4        1     6   &lt;NA&gt;     NA</code></pre>
+<p>Every glucose value gets the information of its patient. Patient P1 has two visits, so the information of P1
+appears twice; P4 is unknown in <code>patients</code> and gets <code>NA</code>.</p>
+<div class="attention">
+<p><strong>Check your keys.</strong> A join matches <em>every</em> row of <code>x</code> with <em>every</em> matching row of <code>y</code>. When a key occurs several
+times in both tables, the number of rows explodes. dplyr warns about such an “unexpected many-to-many relationship”;
+it almost always means that the key is not what you think it is (for instance, <code>patient</code> where it should have been
+<code>patient</code> and <code>visit</code>). Check that a key identifies the rows uniquely with <code>count(df, key) |&gt; filter(n &gt; 1)</code>, and
+check the number of rows before and after a join.</p>
+</div>
+</div>
+<div id="filtering-joins" class="section level3" number="10.5.2">
+<h3>
+<span class="header-section-number">10.5.2</span> Filtering joins: keeping rows<a class="anchor" aria-label="anchor" href="#filtering-joins"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>semi_join(x, y)</code> keeps the rows of <code>x</code> that have a match in <code>y</code>, and <code>anti_join(x, y)</code> the rows that have <em>no</em>
+match. They add no columns. <code>anti_join()</code> is very useful for finding problems in your data:</p>
+<div class="sourceCode" id="cb669"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># glucose values of unknown patients</span></span>
+<span><span class="va">glucose</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">anti_join</span><span class="op">(</span><span class="va">patients</span>, by <span class="op">=</span> <span class="fu">join_by</span><span class="op">(</span><span class="va">id</span> <span class="op">==</span> <span class="va">patient_id</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   id    visit glucose
+##   &lt;chr&gt; &lt;dbl&gt;   &lt;dbl&gt;
+## 1 P4        1       6</code></pre>
+<div class="sourceCode" id="cb671"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># patients without any glucose value</span></span>
+<span><span class="va">patients</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">anti_join</span><span class="op">(</span><span class="va">glucose</span>, by <span class="op">=</span> <span class="fu">join_by</span><span class="op">(</span><span class="va">patient_id</span> <span class="op">==</span> <span class="va">id</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   patient_id sex     age
+##   &lt;chr&gt;      &lt;chr&gt; &lt;dbl&gt;
+## 1 P3         f        29</code></pre>
+</div>
+<div id="bind-rows" class="section level3" number="10.5.3">
+<h3>
+<span class="header-section-number">10.5.3</span> Stacking tables: <code>bind_rows()</code><a class="anchor" aria-label="anchor" href="#bind-rows"><i class="fas fa-link"></i></a>
+</h3>
+<p>Tables with the same columns, e.g. the same measurements from two experiments, are stacked with <code>bind_rows()</code>.
+Columns are matched by name; a column that is missing in one table is filled with <code>NA</code>. With <code>.id</code> you add a column
+that tells where each row came from:</p>
+<div class="sourceCode" id="cb673"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">batch_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"S1"</span>, <span class="st">"S2"</span><span class="op">)</span>, od <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.41</span>, <span class="fl">0.38</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">batch_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"S3"</span>, <span class="st">"S4"</span><span class="op">)</span>, od <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.52</span>, <span class="fl">0.47</span><span class="op">)</span>, remark <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">""</span>, <span class="st">"bubble"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">bind_rows</span><span class="op">(</span>first <span class="op">=</span> <span class="va">batch_1</span>, second <span class="op">=</span> <span class="va">batch_2</span>, .id <span class="op">=</span> <span class="st">"batch"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 4
+##   batch  sample    od remark  
+##   &lt;chr&gt;  &lt;chr&gt;  &lt;dbl&gt; &lt;chr&gt;   
+## 1 first  S1      0.41  &lt;NA&gt;   
+## 2 first  S2      0.38  &lt;NA&gt;   
+## 3 second S3      0.52 ""      
+## 4 second S4      0.47 "bubble"</code></pre>
+<p><code>bind_cols()</code> puts tables side by side, but only by position: a join on a key is almost always safer.</p>
+</div>
+</div>
+<div id="dplyr-advanced-key-points" class="section level2" number="10.6">
+<h2>
+<span class="header-section-number">10.6</span> Key points<a class="anchor" aria-label="anchor" href="#dplyr-advanced-key-points"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<ul>
+<li>
+<code>if_else(cond, true, false, missing = )</code> for two outcomes; <code>case_when(cond ~ value, ..., .default = )</code> for more:
+the first <code>TRUE</code> condition wins.</li>
+<li>
+<code>across(.cols, .fns, .names)</code> applies functions to many columns in <code>summarise()</code> and <code>mutate()</code>; pass extra arguments
+with an anonymous function: <code>\(x) mean(x, na.rm = TRUE)</code>; several functions with a named list.</li>
+<li>
+<code>filter(if_any(cols, fn))</code> / <code>filter(if_all(cols, fn))</code> filter on several columns.</li>
+<li>Per row: write the calculation, or use <code>rowMeans(pick(...))</code>, <code><a href="https://rdrr.io/r/base/Extremes.html">pmax()</a></code>; <code>rowwise()</code> + <code>c_across()</code> as a last resort.</li>
+<li>
+<code>reframe()</code> when a summary gives several rows per group.</li>
+<li>Joins combine tables on a key: <code>left_join(x, y, by = join_by(key))</code> (keep all of <code>x</code>), <code>inner_join()</code>,
+<code>full_join()</code>; different names: <code>join_by(a == b)</code>. Check that keys are unique.</li>
+<li>
+<code>anti_join()</code> finds rows without a match; <code>semi_join()</code> keeps rows with a match.</li>
+<li>
+<code>bind_rows()</code> stacks tables with the same columns.</li>
+</ul>
+</div>
+<div id="dplyr-advanced-reference" class="section level3" number="10.6.1">
+<h3>
+<span class="header-section-number">10.6.1</span> Function reference<a class="anchor" aria-label="anchor" href="#dplyr-advanced-reference"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="35%">
+<col width="32%">
+<col width="32%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>if_else()</code></td>
+<td>value by a condition</td>
+<td><code>if_else(x &gt; 0, "pos", "neg")</code></td>
+</tr>
+<tr class="even">
+<td><code>case_when()</code></td>
+<td>value by several conditions</td>
+<td><code>case_when(x &lt; 0 ~ "neg", x == 0 ~ "zero", .default = "pos")</code></td>
+</tr>
+<tr class="odd">
+<td><code>across()</code></td>
+<td>function(s) on many columns</td>
+<td><code>summarise(df, across(where(is.numeric), \(x) mean(x, na.rm = TRUE)))</code></td>
+</tr>
+<tr class="even">
+<td>
+<code>if_any()</code>, <code>if_all()</code>
+</td>
+<td>condition on many columns</td>
+<td><code>filter(df, if_any(a:d, is.na))</code></td>
+</tr>
+<tr class="odd">
+<td><code>pick()</code></td>
+<td>select columns inside a verb</td>
+<td><code>mutate(df, total = rowSums(pick(starts_with("dose"))))</code></td>
+</tr>
+<tr class="even">
+<td>
+<code>rowwise()</code>, <code>c_across()</code>
+</td>
+<td>calculations per row</td>
+<td><code>rowwise(df) |&gt; mutate(s = sd(c_across(a:c)))</code></td>
+</tr>
+<tr class="odd">
+<td><code>reframe()</code></td>
+<td>several rows per group</td>
+<td><code>reframe(df, q = quantile(x, c(0.25, 0.75)), .by = g)</code></td>
+</tr>
+<tr class="even">
+<td>
+<code>left_join()</code>, <code>inner_join()</code>, <code>full_join()</code>, <code>right_join()</code>
+</td>
+<td>add columns from another table</td>
+<td><code>left_join(x, y, by = join_by(id))</code></td>
+</tr>
+<tr class="odd">
+<td><code>join_by()</code></td>
+<td>specify the key</td>
+<td>
+<code>join_by(id == patient_id)</code>, <code>join_by(patient, visit)</code>
+</td>
+</tr>
+<tr class="even">
+<td>
+<code>semi_join()</code>, <code>anti_join()</code>
+</td>
+<td>keep rows with / without a match</td>
+<td><code>anti_join(x, y, by = join_by(id))</code></td>
+</tr>
+<tr class="odd">
+<td><code>bind_rows()</code></td>
+<td>stack tables</td>
+<td><code>bind_rows(a = df1, b = df2, .id = "source")</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble()</a></code></td>
+<td>type a small table</td>
+<td><code>tribble(~x, ~y, 1, "a", 2, "b")</code></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></div>
+<div class="next"><a href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#dplyr-advanced"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li>
+<a class="nav-link" href="#conditional-values"><span class="header-section-number">10.1</span> Conditional values</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#if-else-dplyr"><span class="header-section-number">10.1.1</span> Two options: if_else()</a></li>
+<li><a class="nav-link" href="#case-when"><span class="header-section-number">10.1.2</span> More options: case_when()</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#across"><span class="header-section-number">10.2</span> Many columns at once: across()</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#if-any"><span class="header-section-number">10.2.1</span> Filtering on many columns: if_any() and if_all()</a></li></ul>
+</li>
+<li><a class="nav-link" href="#rowwise"><span class="header-section-number">10.3</span> Calculations per row</a></li>
+<li><a class="nav-link" href="#reframe"><span class="header-section-number">10.4</span> Several rows per group: reframe()</a></li>
+<li>
+<a class="nav-link" href="#joins"><span class="header-section-number">10.5</span> Combining tables</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#mutating-joins"><span class="header-section-number">10.5.1</span> Mutating joins: adding columns</a></li>
+<li><a class="nav-link" href="#filtering-joins"><span class="header-section-number">10.5.2</span> Filtering joins: keeping rows</a></li>
+<li><a class="nav-link" href="#bind-rows"><span class="header-section-number">10.5.3</span> Stacking tables: bind_rows()</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#dplyr-advanced-key-points"><span class="header-section-number">10.6</span> Key points</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#dplyr-advanced-reference"><span class="header-section-number">10.6.1</span> Function reference</a></li></ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/10-dplyr-advanced.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/10-dplyr-advanced.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

@@ -6,25 +6,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Chapter 1 Getting started | Data Analysis and Visualization using R</title>
 <meta name="author" content="Michiel Noback">
-<meta name="description" content="This gitbook accompanies some courses in Data Analysis &amp; Visualization using R (DAVuR) of the Institute of Life Science and Technolog at the Hanze University of Applied Science (Groningen, The Netherlands.">
-<meta name="generator" content="bookdown 0.29 with bs4_book()">
+<meta name="description" content="This gitbook accompanies the courses in Data Analysis &amp; Visualization using R (DAVuR) of the Institute of Life Science and Technology at the Hanze University of Applied Sciences (Groningen, The Netherlands).">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
 <meta property="og:title" content="Chapter 1 Getting started | Data Analysis and Visualization using R">
 <meta property="og:type" content="book">
-<meta property="og:description" content="This gitbook accompanies some courses in Data Analysis &amp; Visualization using R (DAVuR) of the Institute of Life Science and Technolog at the Hanze University of Applied Science (Groningen, The Netherlands.">
+<meta property="og:description" content="This gitbook accompanies the courses in Data Analysis &amp; Visualization using R (DAVuR) of the Institute of Life Science and Technology at the Hanze University of Applied Sciences (Groningen, The Netherlands).">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Chapter 1 Getting started | Data Analysis and Visualization using R">
-<meta name="twitter:description" content="This gitbook accompanies some courses in Data Analysis &amp; Visualization using R (DAVuR) of the Institute of Life Science and Technolog at the Hanze University of Applied Science (Groningen, The Netherlands.">
+<meta name="twitter:description" content="This gitbook accompanies the courses in Data Analysis &amp; Visualization using R (DAVuR) of the Institute of Life Science and Technology at the Hanze University of Applied Sciences (Groningen, The Netherlands).">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.4.2/transition.js"></script><script src="libs/bs3compat-0.4.2/tabs.js"></script><script src="libs/bs3compat-0.4.2/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.1/htmlwidgets.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
-<script src="libs/datatables-binding-0.27/datatables.js"></script><link href="libs/dt-core-1.12.1/css/jquery.dataTables.min.css" rel="stylesheet">
-<link href="libs/dt-core-1.12.1/css/jquery.dataTables.extra.css" rel="stylesheet">
-<script src="libs/dt-core-1.12.1/js/jquery.dataTables.min.js"></script><link href="libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
-<script src="libs/crosstalk-1.2.0/js/crosstalk.min.js"></script><script src="libs/plotly-binding-4.10.4/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
-<script src="libs/plotly-main-2.11.1/plotly-latest.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
   </style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -51,26 +80,31 @@
 <li><a class="active" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
 <li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
 <li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
-<li><a class="" href="complex-datatypes-and-file-reading.html"><span class="header-section-number">4</span> Complex Datatypes and File Reading</a></li>
-<li><a class="" href="ggplot2.html"><span class="header-section-number">5</span> Basics of the ggplot2 package</a></li>
-<li><a class="" href="built-in-functions.html"><span class="header-section-number">6</span> Built-in Functions</a></li>
-<li><a class="" href="flow-control-and-scripting.html"><span class="header-section-number">7</span> Flow control and scripting</a></li>
-<li><a class="" href="tidyr.html"><span class="header-section-number">8</span> Tidying dataframes using Package tidyr</a></li>
-<li><a class="" href="mangling.html"><span class="header-section-number">9</span> Old school data mangling</a></li>
-<li><a class="" href="dplyr.html"><span class="header-section-number">10</span> Data mangling with dplyr</a></li>
-<li><a class="" href="regex.html"><span class="header-section-number">11</span> Text processing with regex</a></li>
-<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">12</span> Package ggplot2 revisited</a></li>
-<li><a class="" href="date-time.html"><span class="header-section-number">13</span> Working with date-time data</a></li>
-<li><a class="" href="eda-1.html"><span class="header-section-number">14</span> Exploratory Data Analysis I</a></li>
-<li><a class="" href="eda-2.html"><span class="header-section-number">15</span> Exploratory Data Analysis II</a></li>
-<li><a class="" href="adding-interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
-<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
 <li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
 <li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
 </ul>
 
         <div class="book-extra">
-          
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
         </div>
       </nav>
 </div>
@@ -78,36 +112,77 @@
 <h1>
 <span class="header-section-number">1</span> Getting started<a class="anchor" aria-label="anchor" href="#getting-started"><i class="fas fa-link"></i></a>
 </h1>
-<div id="introduction" class="section level2" number="1.1">
+<div id="about-this-book" class="section level2" number="1.1">
 <h2>
-<span class="header-section-number">1.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction"><i class="fas fa-link"></i></a>
+<span class="header-section-number">1.1</span> About this book<a class="anchor" aria-label="anchor" href="#about-this-book"><i class="fas fa-link"></i></a>
 </h2>
-<p>Welcome, you have landed at the ebook accompanying my R courses for Life Science students.</p>
-<p>Before reading on, you should check whether you are ready to work with R on your own computer.
-You should have installed R, RStudio and optionally Tinytech or some other Latex alternative for your OS if you would like to create pdf documents from RMarkdown.</p>
-<p>Copyright © Michiel Noback, Hanze University of Applied Science, Groningen, The Netherlands</p>
-</div>
-<div id="shortcuts" class="section level2" number="1.2">
-<h2>
-<span class="header-section-number">1.2</span> RStudio Shortcuts<a class="anchor" aria-label="anchor" href="#shortcuts"><i class="fas fa-link"></i></a>
-</h2>
-<p>Here are the best keyboard shortcuts for RStudio:</p>
+<p>Welcome! This is the ebook that accompanies the R courses for Life Science students at the
+Hanze University of Applied Sciences. It teaches you to analyse and visualize data with R and the
+<em>tidyverse</em> collection of packages, and to report your work reproducibly with R Markdown.</p>
+<p>You can use the book in two ways:</p>
 <ul>
 <li>
-<code>ctr + 1</code> go to code editor</li>
+<strong>as a course text</strong>: read the chapters in order and do the exercises at the end of the book;</li>
 <li>
-<code>ctr + 2</code> go to console</li>
-<li>
-<code>ctr + alt + i</code> insert code chunk (RMarkdown)</li>
-<li>
-<code>ctr + enter</code> run current line</li>
-<li>
-<code>ctr + shift + k</code> knit current document</li>
-<li>
-<code>ctr + alt + c</code> run current code chunk</li>
-<li>
-<code>ctr + shift + o</code> source the current document</li>
+<strong>as a reference</strong>: the book is also available during the (offline) computer exam.
+Use the search function (the magnifying glass at the top left), the table of contents and the appendices
+to find what you need quickly. Everything the book needs, including the data files and the cheat sheets, works without an internet connection.</li>
 </ul>
+<p>The book consists of</p>
+<ul>
+<li>the <strong>chapters</strong>, from the basics of R to data wrangling, visualization and exploratory data analysis;</li>
+<li>the <strong>exercises</strong> (chapter <a href="exercises.html#exercises">18</a>) and their <strong>solutions</strong> (chapter <a href="exercise-solutions.html#exercise-solutions">19</a>), with the same numbering as the chapters;</li>
+<li>the <strong>appendices</strong>, among which an overview of all datasets (appendix <a href="datasets.html#datasets">A</a>).</li>
+</ul>
+</div>
+<div id="installing" class="section level2" number="1.2">
+<h2>
+<span class="header-section-number">1.2</span> Installing the tools<a class="anchor" aria-label="anchor" href="#installing"><i class="fas fa-link"></i></a>
+</h2>
+<p>To work with this book you need R and RStudio on your own computer.
+Install them in this order:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>R</strong>, the programming language: download the latest release for your operating system from <a href="https://cran.r-project.org/">CRAN</a>.</p></li>
+<li><p><strong>RStudio Desktop</strong>, the program you work in: download it from <a href="https://posit.co/download/rstudio-desktop/">Posit</a>.</p></li>
+<li>
+<p><strong>The tidyverse packages</strong>: start RStudio and type in the console (the lower left pane)</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"tidyverse"</span><span class="op">)</span></span></code></pre></div>
+<p>Other packages are installed in the same way when a chapter needs them.</p>
+</li>
+<li>
+<p><em>Optional</em>: to knit R Markdown documents to <strong>PDF</strong>, you also need LaTeX. The easiest way is the TinyTeX distribution:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"tinytex"</span><span class="op">)</span></span>
+<span><span class="fu">tinytex</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tinytex/man/install_tinytex.html">install_tinytex</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</li>
+</ol>
+<p>Keep R and your packages up to date: install a new R release once a year, and update packages with
+<code><a href="https://rdrr.io/r/utils/update.packages.html">update.packages()</a></code> (or the <em>Update</em> button in the <em>Packages</em> pane).
+How to fix the package versions of a project, so your analysis keeps working, is discussed in chapter <a href="packages.html#packages">17</a>.</p>
+</div>
+<div id="conventions" class="section level2" number="1.3">
+<h2>
+<span class="header-section-number">1.3</span> Conventions in this book<a class="anchor" aria-label="anchor" href="#conventions"><i class="fas fa-link"></i></a>
+</h2>
+<p>R code is shown in grey boxes. Its output follows in a box below it, with each line starting with <code>##</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+<p>You can copy the code with the copy button at the top right of a code box, and run it yourself.
+The output is not part of the code: do not copy the <code>##</code> lines.</p>
+<p>Function names are written with parentheses, like <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>, and package names in code font, like <code>ggplot2</code>.
+The notation <code><a href="https://dplyr.tidyverse.org/reference/filter.html">dplyr::filter()</a></code> means “function <code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code> from package <code>dplyr</code>”.</p>
+<p>Some text is placed in boxes:</p>
+<div class="info">
+<p><strong>Information</strong>: background, tips and pointers to more details.</p>
+</div>
+<div class="attention">
+<p><strong>Attention</strong>: something that is important to remember, or a common mistake.</p>
+</div>
+<hr>
+<p>Copyright © Michiel Noback, Hanze University of Applied Sciences, Groningen, The Netherlands</p>
+
 </div>
 </div>
   <div class="chapter-nav">
@@ -117,13 +192,15 @@ You should have installed R, RStudio and optionally Tinytech or some other Latex
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
 <li><a class="nav-link" href="#getting-started"><span class="header-section-number">1</span> Getting started</a></li>
-<li><a class="nav-link" href="#introduction"><span class="header-section-number">1.1</span> Introduction</a></li>
-<li><a class="nav-link" href="#shortcuts"><span class="header-section-number">1.2</span> RStudio Shortcuts</a></li>
+<li><a class="nav-link" href="#about-this-book"><span class="header-section-number">1.1</span> About this book</a></li>
+<li><a class="nav-link" href="#installing"><span class="header-section-number">1.2</span> Installing the tools</a></li>
+<li><a class="nav-link" href="#conventions"><span class="header-section-number">1.3</span> Conventions in this book</a></li>
 </ul>
 
       <div class="book-extra">
         <ul class="list-unstyled">
-          
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/index.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/index.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
         </ul>
 </div>
     </nav>
@@ -135,7 +212,7 @@ You should have installed R, RStudio and optionally Tinytech or some other Latex
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2024-03-25.</p>
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

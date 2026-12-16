@@ -3,6 +3,13 @@ p.caption {
   margin-top: 10px;
 }
 
+/* Images never wider than the text column (bs4_book/Bootstrap does not limit plain images).
+   Screenshots are made at double resolution, so they stay sharp when scaled down. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 p code {
   white-space: inherit;
 }
@@ -63,3 +70,21 @@ div.definitions {
     background-color: rgb(223,240,216);
     color: rgb(70,136,71);
 }
+
+/* Keep bs4_book's floating menus. bs4_book makes the book TOC (.sidebar-book, left) and "On this page"
+   (.sidebar-chapter, right) sticky, but widget dependencies loaded after bs4_book.css can switch that off: a
+   Bootstrap 3 grid (crosstalk's bscols()) sets `.col-md-3 { position: relative }`. style.css loads last. */
+@media (min-width: 768px) {
+  .sidebar-chapter {
+    position: sticky;
+  }
+}
+@media (min-width: 992px) {
+  .sidebar-book {
+    position: sticky;
+  }
+}
+
+/* Body text size: bs4_book sets body to 18px on screens >= 992 px, which looks large next to the 14.4px menus.
+   The middle part (text, tables, code) gets the browser default (16px); the menus keep their own (rem-based) sizes. */
+main { font-size: 1rem; }

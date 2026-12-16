@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>A Datasets | Data Analysis and Visualization using R</title>
+<meta name="author" content="Michiel Noback">
+<meta name="description" content="All data files used in this book, in its exercises and in the lectures are in the folder data/ of the book’s repository; the lecture-only files are in data/lectures/. The chapters read them from...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="A Datasets | Data Analysis and Visualization using R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="All data files used in this book, in its exercises and in the lectures are in the folder data/ of the book’s repository; the lecture-only files are in data/lectures/. The chapters read them from...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Datasets | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="All data files used in this book, in its exercises and in the lectures are in the folder data/ of the book’s repository; the lecture-only files are in data/lectures/. The chapters read them from...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Data Analysis and Visualization using R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
+<li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
+<li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
+<li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="active" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="datasets" class="section level1" number="20">
+<h1>
+<span class="header-section-number">A</span> Datasets<a class="anchor" aria-label="anchor" href="#datasets"><i class="fas fa-link"></i></a>
+</h1>
+<p>All data files used in this book, in its exercises and in the lectures are in the folder <code>data/</code> of the
+<a href="https://github.com/MichielNoback/davur_ebook">book’s repository</a>; the lecture-only files are in <code>data/lectures/</code>.
+The chapters read them from there, e.g. <code>read_delim("data/whale_selenium.txt", delim = " ")</code>, so the code also works without an internet connection.</p>
+<p><strong>To use a file in your own project</strong>, create a folder <code>data/</code> in your RStudio project and download the file into it:
+right-click the file name in the tables below and choose “Save Link As…” (or open it and save the page).
+The file names link to the copy that comes with this book, so this also works offline, e.g. during the exam.
+The <em>Online</em> links point to the same file on GitHub; in R you can download it with <code>download.file(url, destfile = "data/&lt;file name&gt;")</code>.</p>
+<p>The column <em>Kind</em> says whether the data are real measurements, fictitious (made up for teaching), or a reference table used to print a table in the book.</p>
+<div id="datasets-book" class="section level2" number="20.1">
+<h2>
+<span class="header-section-number">A.1</span> Data used in the book<a class="anchor" aria-label="anchor" href="#datasets-book"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:datasets-book-table">Table A.1: </span>Data files used in the chapters and exercises (folder data/)</caption>
+<colgroup>
+<col width="10%">
+<col width="63%">
+<col width="2%">
+<col width="22%">
+<col width="1%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">File</th>
+<th align="left">Description</th>
+<th align="left">Kind</th>
+<th align="left">Used in</th>
+<th align="left">Online</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><a href="data/whale_selenium.txt">whale_​selenium.txt</a></td>
+<td align="left">
+<strong>Whale selenium.</strong> Selenium concentration in liver and teeth of 20 whales (space-separated). <em>Source:</em> Classic teaching dataset</td>
+<td align="left">real</td>
+<td align="left">Reading and writing data; Base R wrangling appendix (exercise Whale selenium)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/whale_selenium.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/dose_response.txt">dose_​response.txt</a></td>
+<td align="left">
+<strong>Dose-response.</strong> Response of 40 patients to three doses (10, 50, 100 mg) of a drug, with sex and age; one column per dose. <em>Source:</em> data-raw/generate_book_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Reading and writing data; ggplot2 basics; tidyr; dplyr; advanced dplyr; exercise Round trip</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/dose_response.txt">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/measles_cases_by_month.csv">measles_​cases_​by_​month.csv</a></td>
+<td align="left">
+<strong>Measles cases.</strong> Monthly measles cases per country, 2012-2025; one row per country and year, one column per month. <em>Source:</em> WHO Immunization Data portal, provisional data (downloaded 2026-12); data-raw/measles_rubella.R</td>
+<td align="left">real</td>
+<td align="left">The toolbox; tidyr; regex (strings in data frames)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/measles_cases_by_month.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/rubella_cases_by_month.csv">rubella_​cases_​by_​month.csv</a></td>
+<td align="left">
+<strong>Rubella cases.</strong> Monthly rubella cases per country, 2012-2025; same layout as the measles file. <em>Source:</em> WHO Immunization Data portal, provisional data (downloaded 2026-12); data-raw/measles_rubella.R</td>
+<td align="left">real</td>
+<td align="left">tidyr (case study)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/rubella_cases_by_month.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/time_series_drug_test.txt">time_​series_​drug_​test.txt</a></td>
+<td align="left">
+<strong>Drug test time series.</strong> Response of 12 subjects (4 controls) measured 4 times a day for 4 days around the end of summer time (Oct 2025); one missing value. <em>Source:</em> data-raw/generate_book_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Date-time; exercise Drug test</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/time_series_drug_test.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/hit_proteins.txt">hit_​proteins.txt</a></td>
+<td align="left">
+<strong>Hit proteins.</strong> Ten protein sequences in multi-line FASTA format; some contain the Prosite HIT motif. <em>Source:</em> data-raw/generate_book_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Regex: exercise The HIT motif</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/hit_proteins.txt">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/fasta_headers.txt">fasta_​headers.txt</a></td>
+<td align="left">
+<strong>FASTA headers.</strong> Headers of FHIT/HIT family proteins in UniProt and NCBI RefSeq format. <em>Source:</em> UniProt and NCBI (downloaded 2026-12); data-raw/fasta_headers.R</td>
+<td align="left">real</td>
+<td align="left">Regex: exercise Fasta headers</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/fasta_headers.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/global_temp_annual.csv">global_​temp_​annual.csv</a></td>
+<td align="left">
+<strong>Global temperature, annual.</strong> Yearly global temperature anomaly (°C) 1880-2025 from two sources (NASA GISTEMP, NOAA GCAG), long format. <em>Source:</em> NASA GISTEMP v4 and NOAA Climate at a Glance (downloaded 2026-12); data-raw/global_temperature.R</td>
+<td align="left">real</td>
+<td align="left">Exercise Global temperature</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/global_temp_annual.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/global_temp_monthly.csv">global_​temp_​monthly.csv</a></td>
+<td align="left">
+<strong>Global temperature, monthly.</strong> Monthly global temperature anomaly (°C) 1880-2025 from the same two sources, long format. <em>Source:</em> as above</td>
+<td align="left">real</td>
+<td align="left">Exercise Global temperature (extra)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/global_temp_monthly.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/global_temp_gistemp.csv">global_​temp_​gistemp.csv</a></td>
+<td align="left">
+<strong>Global temperature, GISTEMP table.</strong> NASA’s table of monthly, seasonal and annual anomalies 1880-2025, one row per year; missing values written as ***. <em>Source:</em> NASA GISTEMP v4 (downloaded 2026-12); data-raw/global_temperature.R</td>
+<td align="left">real</td>
+<td align="left">Exercises Global temperature revisited; Global temperature per decade</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/global_temp_gistemp.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/wdi_population.csv">wdi_​population.csv</a></td>
+<td align="left">
+<strong>World population (World Bank).</strong> Population per country and region 2000-2025, by sex and age group (0-14, 15-64, 65+); untidy World Bank DataBank export. <em>Source:</em> World Bank, World Development Indicators, CC BY 4.0 (downloaded 2026-12); data-raw/wdi_population.R</td>
+<td align="left">real</td>
+<td align="left">Exercise Population numbers</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/wdi_population.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/wdi_countries.csv">wdi_​countries.csv</a></td>
+<td align="left">
+<strong>World Bank countries.</strong> Region and income group of each economy in the World Bank data; region Aggregates marks groups of countries. <em>Source:</em> World Bank API (downloaded 2026-12); data-raw/wdi_population.R</td>
+<td align="left">real</td>
+<td align="left">Exercise Population numbers</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/wdi_countries.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/monod_diauxic_growth.csv">monod_​diauxic_​growth.csv</a></td>
+<td align="left">
+<strong>Diauxic growth (Monod).</strong> Growth (OD, Klett units) of E. coli on four sugar mixtures over time, digitised from Monod’s 1941 figure. <em>Source:</em> Monod (1941), digitised; data-raw/from_datasets_repo.R</td>
+<td align="left">real</td>
+<td align="left">Exercise Diauxic growth</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/monod_diauxic_growth.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/urine.csv">urine.csv</a></td>
+<td align="left">
+<strong>Urine analysis.</strong> Physical characteristics of 79 urine specimens and the presence of calcium oxalate crystals. <em>Source:</em> Andrews &amp; Herzberg (1985); R package boot</td>
+<td align="left">real</td>
+<td align="left">Base R wrangling appendix (exercise Urine properties)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/urine.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/dietox.csv">dietox.csv</a></td>
+<td align="left">
+<strong>Pig growth (dietox).</strong> Weekly weights of pigs in a 3x3 factorial vitamin E and copper feeding experiment. <em>Source:</em> Lauridsen et al. (1999) J. Anim. Sci. 77:906-916; R package geepack</td>
+<td align="left">real</td>
+<td align="left">Exercises Pigs; Pigs (wide)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/dietox.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/yeast.data">yeast.data</a></td>
+<td align="left">
+<strong>Yeast protein localisation.</strong> Protein localisation sites in yeast with 8 predictive features. <em>Source:</em> UCI Machine Learning Repository</td>
+<td align="left">real</td>
+<td align="left">EDA</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/yeast.data">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/yeast_attribute_info.txt">yeast_​attribute_​info.txt</a></td>
+<td align="left">
+<strong>Yeast attributes.</strong> Column descriptions of yeast.data. <em>Source:</em> UCI Machine Learning Repository</td>
+<td align="left">real</td>
+<td align="left">EDA</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/yeast_attribute_info.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/risk_factors_cervical_cancer.csv">risk_​factors_​cervical_​cancer.csv</a></td>
+<td align="left">
+<strong>Cervical cancer risk factors.</strong> Risk factors of 858 patients; missing values written as ?. <em>Source:</em> UCI Machine Learning Repository</td>
+<td align="left">real</td>
+<td align="left">EDA</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/risk_factors_cervical_cancer.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/risk_factors_cervical_cancer_codebook.csv">risk_​factors_​cervical_​cancer_​codebook.csv</a></td>
+<td align="left">
+<strong>Cervical cancer codebook.</strong> Column descriptions of the cervical cancer dataset. <em>Source:</em> UCI Machine Learning Repository</td>
+<td align="left">real</td>
+<td align="left">EDA</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/risk_factors_cervical_cancer_codebook.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/distress_score_timeseries.txt">distress_​score_​timeseries.txt</a></td>
+<td align="left">
+<strong>Distress scores.</strong> Distress scores of 33 clients at three time points; decimal commas.</td>
+<td align="left">unknown</td>
+<td align="left">ggplot2 revisited</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/distress_score_timeseries.txt">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/eyecolor_data.csv">eyecolor_​data.csv</a></td>
+<td align="left">
+<strong>Eye colors.</strong> Left and right eye colors (in Dutch) of 119 subjects, each determined by four student observers. <em>Source:</em> First-year student project, Hanze UAS</td>
+<td align="left">real</td>
+<td align="left">Exercise Eye colors</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/eyecolor_data.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/growth-exp-data.csv">growth-exp-data.csv</a></td>
+<td align="left">
+<strong>Bacterial growth over two days.</strong> OD600 and glucose concentration measured hourly in one culture; date and time in separate columns.</td>
+<td align="left">fictitious</td>
+<td align="left">Date-time: exercise Bacterial growth</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/growth-exp-data.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/untidy1.csv">untidy1.csv</a></td>
+<td align="left">
+<strong>Untidy 1.</strong> Creatine and calcium values of 4 patients in one value column.</td>
+<td align="left">fictitious</td>
+<td align="left">Exercise Small examples (tidyr)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/untidy1.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/untidy2.csv">untidy2.csv</a></td>
+<td align="left">
+<strong>Untidy 2.</strong> Creatine at two time points in separate columns.</td>
+<td align="left">fictitious</td>
+<td align="left">Exercise Small examples (tidyr)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/untidy2.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/untidy3.csv">untidy3.csv</a></td>
+<td align="left">
+<strong>Untidy 3.</strong> Well-being scores of three ape species under four conditions; two variables in the column names; a comment line.</td>
+<td align="left">fictitious</td>
+<td align="left">Exercise Small examples (tidyr)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/untidy3.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/untidy4.csv">untidy4.csv</a></td>
+<td align="left">
+<strong>Untidy 4.</strong> Lab values of 6 patients: sex and age in one column, units inside the values. <em>Source:</em> data-raw/generate_book_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Exercise Small examples (tidyr)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/untidy4.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/untidy5.csv">untidy5.csv</a></td>
+<td align="left">
+<strong>Untidy 5.</strong> Plant heights per treatment and week in column names; decimal commas. <em>Source:</em> data-raw/generate_book_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Reading and writing data; exercise Small examples (tidyr)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/untidy5.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/file_reading/file01.txt">file_​reading/file01.txt</a></td>
+<td align="left">
+<strong>File reading practice (15 files).</strong> Simulated gene-array data in 15 differently formatted files: file01.txt to file15.txt in folder file_reading.</td>
+<td align="left">fictitious</td>
+<td align="left">Exercise File reading practice (Reading and writing data)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/file_reading/file01.txt">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/operators.txt">operators.txt</a></td>
+<td align="left">
+<strong>R operators.</strong> Table of R operators and their purpose (used to print a table).</td>
+<td align="left">reference</td>
+<td align="left">Basic R</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/operators.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/geom_functions.txt">geom_​functions.txt</a></td>
+<td align="left">
+<strong>ggplot2 geoms.</strong> Table of some geom functions (used to print a table).</td>
+<td align="left">reference</td>
+<td align="left">ggplot2 basics</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/geom_functions.txt">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/ggplot2_elements.txt">ggplot2_​elements.txt</a></td>
+<td align="left">
+<strong>ggplot2 elements.</strong> Table of the building blocks of a ggplot (used to print a table).</td>
+<td align="left">reference</td>
+<td align="left">ggplot2 basics</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/ggplot2_elements.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/ambiguity-codes.html">ambiguity-codes.html</a></td>
+<td align="left">
+<strong>Ambiguity codes.</strong> Nucleotide and amino acid ambiguity codes (web page; source in ambiguity-codes.Rmd).</td>
+<td align="left">reference</td>
+<td align="left">Regex</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/ambiguity-codes.html">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/source_demo.R">source_​demo.R</a></td>
+<td align="left">
+<strong>Source demo.</strong> Small R script to demonstrate source().</td>
+<td align="left">reference</td>
+<td align="left">Flow control &amp; scripting</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/source_demo.R">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/food_constituents.txt">food_​constituents.txt</a></td>
+<td align="left">
+<strong>Food constituents.</strong> Energy and nutrient content per 100 g of 256 food products in 15 types (tab-separated).</td>
+<td align="left">real</td>
+<td align="left">(not used yet)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/food_constituents.txt">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/gene_expression_data.txt">gene_​expression_​data.txt</a></td>
+<td align="left">
+<strong>Gene expression.</strong> Fold change, protein family and location of 1000 transcripts.</td>
+<td align="left">fictitious</td>
+<td align="left">(not used yet)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/gene_expression_data.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/ChickWeight_weight_gain.Rdata">ChickWeight_​weight_​gain.Rdata</a></td>
+<td align="left">
+<strong>Chick weight gain.</strong> Weight gain per chick derived from R’s ChickWeight data (R data file). <em>Source:</em> R package datasets</td>
+<td align="left">real</td>
+<td align="left">(not used yet)</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/ChickWeight_weight_gain.Rdata">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/conversions.R">conversions.R</a></td>
+<td align="left">
+<strong>Conversion functions.</strong> Small R script with two conversion functions (temperature, blood glucose); solution of a script exercise.</td>
+<td align="left">reference</td>
+<td align="left">Solution of exercise A script of your own</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/conversions.R">GitHub</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="datasets-lectures" class="section level2" number="20.2">
+<h2>
+<span class="header-section-number">A.2</span> Data for the lectures<a class="anchor" aria-label="anchor" href="#datasets-lectures"><i class="fas fa-link"></i></a>
+</h2>
+<p>These files are not used in the book chapters; they are used in the lectures and are available for extra practice.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:datasets-lectures-table">Table A.2: </span>Data files for the lectures (folder data/lectures/)</caption>
+<colgroup>
+<col width="8%">
+<col width="71%">
+<col width="3%">
+<col width="13%">
+<col width="2%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">File</th>
+<th align="left">Description</th>
+<th align="left">Kind</th>
+<th align="left">Used in</th>
+<th align="left">Online</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><a href="data/lectures/plate_reader_export.txt">plate_​reader_​export.txt</a></td>
+<td align="left">
+<strong>Plate reader export.</strong> Raw 96-well OD600 export of an ampicillin susceptibility test: metadata header, one plate grid per hourly cycle, an OVER value and an outlier. <em>Source:</em> data-raw/generate_lecture_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: reading messy files, tidyr</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/plate_reader_export.txt">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/plate_layout.csv">plate_​layout.csv</a></td>
+<td align="left">
+<strong>Plate layout.</strong> Content of each well of the plate reader experiment: strain, ampicillin concentration, blanks. <em>Source:</em> data-raw/generate_lecture_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: joins</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/plate_layout.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/growth_curves.csv">growth_​curves.csv</a></td>
+<td align="left">
+<strong>Growth curves.</strong> OD600 every 30 min for 24 h of 4 E. coli strains in 2 media, replicates in separate columns; one replicate stopped early. <em>Source:</em> data-raw/generate_lecture_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: tidyr, dplyr, ggplot2</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/growth_curves.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/qpcr_ct_values.txt">qpcr_​ct_​values.txt</a></td>
+<td align="left">
+<strong>qPCR Ct values.</strong> qPCR export (tab-separated, header lines starting with *): Ct of 5 genes in triplicate for 12 samples and 2 no-template controls; Undetermined values. <em>Source:</em> data-raw/generate_lecture_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: dplyr (delta-delta Ct), joins</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/qpcr_ct_values.txt">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/qpcr_sample_sheet.csv">qpcr_​sample_​sheet.csv</a></td>
+<td align="left">
+<strong>qPCR sample sheet.</strong> Donor, treatment (control/LPS) and time of each qPCR sample. <em>Source:</em> data-raw/generate_lecture_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: joins</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/qpcr_sample_sheet.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/trial_patients.csv">trial_​patients.csv</a></td>
+<td align="left">
+<strong>Clinical trial: patients.</strong> 60 trial patients: site, sex, arm, birth date (dd-mm-yyyy), enrollment date, height, weight in kg or lb. <em>Source:</em> data-raw/generate_lecture_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: cleaning, date-time, joins</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/trial_patients.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/trial_visits.csv">trial_​visits.csv</a></td>
+<td align="left">
+<strong>Clinical trial: visits.</strong> Visits at weeks 0, 4, 8, 12: LDL, blood pressure as sys/dia, adverse events; drop-outs, missed visits and two unknown patient ids. <em>Source:</em> data-raw/generate_lecture_data.R</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: joins, separate, date-time</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/trial_visits.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/Broodbeleg.csv">Broodbeleg.csv</a></td>
+<td align="left">
+<strong>Sandwich spreads (Dutch).</strong> Energy and nutrients of 60 Dutch sandwich spreads; Dutch column names.</td>
+<td align="left">real</td>
+<td align="left">Lectures</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/Broodbeleg.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/eyecolors.csv">eyecolors.csv</a></td>
+<td align="left">
+<strong>Eye colors (small).</strong> Eye colors of 6 subjects by 4 observers, left and right; one row has an extra field.</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: file reading</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/eyecolors.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/happyscore_income.csv">happyscore_​income.csv</a></td>
+<td align="left">
+<strong>Happiness and income.</strong> Life satisfaction, income, inequality and happiness score of 111 countries.</td>
+<td align="left">real</td>
+<td align="left">Lectures</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/happyscore_income.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/od_metingen.csv">od_​metingen.csv</a></td>
+<td align="left">
+<strong>OD measurements (csv).</strong> OD in triplicate at 5 concentrations (standard curve); UTF-8 with BOM, Windows line endings.</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: file reading</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/od_metingen.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/od_metingen.xlsx">od_​metingen.xlsx</a></td>
+<td align="left">
+<strong>OD measurements (Excel).</strong> The same data as an Excel file.</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: readxl</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/od_metingen.xlsx">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/patient_data.csv">patient_​data.csv</a></td>
+<td align="left">
+<strong>Before/after measurements.</strong> Paired measurements of 18 patients before and after treatment; a missing value written as -.</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: paired data</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/patient_data.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/placebo_drug_test.csv">placebo_​drug_​test.csv</a></td>
+<td align="left">
+<strong>Placebo vs valproate.</strong> Paired counts of 20 patients under placebo and valproate.</td>
+<td align="left">unknown</td>
+<td align="left">Lectures: paired data</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/placebo_drug_test.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/smoking_and_happiness.csv">smoking_​and_​happiness.csv</a></td>
+<td align="left">
+<strong>Smoking and happiness.</strong> Age, sex, weight, length, smoking and happiness of 21 subjects; missing values written as -.</td>
+<td align="left">fictitious</td>
+<td align="left">Lectures: factors, ggplot2</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/smoking_and_happiness.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/whale_selenium.csv">whale_​selenium.csv</a></td>
+<td align="left">
+<strong>Whale selenium, variant 1.</strong> Whale selenium data with a comment line starting with @.</td>
+<td align="left">real</td>
+<td align="left">Lectures: file reading</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/whale_selenium.csv">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td align="left"><a href="data/lectures/whale_selenium_2.csv">whale_​selenium_​2.csv</a></td>
+<td align="left">
+<strong>Whale selenium, variant 2.</strong> Whale selenium data with semicolons and decimal commas.</td>
+<td align="left">real</td>
+<td align="left">Lectures: file reading</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/whale_selenium_2.csv">GitHub</a></td>
+</tr>
+<tr class="even">
+<td align="left"><a href="data/lectures/whale_selenium_3.csv">whale_​selenium_​3.csv</a></td>
+<td align="left">
+<strong>Whale selenium, variant 3.</strong> Whale selenium data, tab-separated, with missing values written as -, -9999 and empty.</td>
+<td align="left">real</td>
+<td align="left">Lectures: file reading</td>
+<td align="left"><a href="https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/lectures/whale_selenium_3.csv">GitHub</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="datasets-scripts" class="section level2" number="20.3">
+<h2>
+<span class="header-section-number">A.3</span> Where the data come from<a class="anchor" aria-label="anchor" href="#datasets-scripts"><i class="fas fa-link"></i></a>
+</h2>
+<p>Files that were downloaded from public sources or generated for this book are made by the R scripts in
+folder <code>data-raw/</code> of the repository. Each script states its source and the settings it used, so any file can be rebuilt:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="53%">
+<col width="46%">
+</colgroup>
+<thead><tr class="header">
+<th>Script</th>
+<th>Makes</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>global_temperature.R</code></td>
+<td>
+<code>global_temp_annual.csv</code>, <code>global_temp_monthly.csv</code>, <code>global_temp_gistemp.csv</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>measles_rubella.R</code></td>
+<td>
+<code>measles_cases_by_month.csv</code>, <code>rubella_cases_by_month.csv</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>wdi_population.R</code></td>
+<td>
+<code>wdi_population.csv</code>, <code>wdi_countries.csv</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>fasta_headers.R</code></td>
+<td><code>fasta_headers.txt</code></td>
+</tr>
+<tr class="odd">
+<td><code>from_datasets_repo.R</code></td>
+<td>
+<code>urine.csv</code>, <code>dietox.csv</code>, <code>monod_diauxic_growth.csv</code>, <code>yeast.data</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>generate_book_data.R</code></td>
+<td>
+<code>dose_response.txt</code>, <code>time_series_drug_test.txt</code>, <code>hit_proteins.txt</code>, <code>untidy4.csv</code>, <code>untidy5.csv</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>generate_lecture_data.R</code></td>
+<td>the plate reader, growth curve, qPCR and clinical trial files in <code>data/lectures/</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></div>
+<div class="next"><a href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#datasets"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="nav-link" href="#datasets-book"><span class="header-section-number">A.1</span> Data used in the book</a></li>
+<li><a class="nav-link" href="#datasets-lectures"><span class="header-section-number">A.2</span> Data for the lectures</a></li>
+<li><a class="nav-link" href="#datasets-scripts"><span class="header-section-number">A.3</span> Where the data come from</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/90-appendix-datasets.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/90-appendix-datasets.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

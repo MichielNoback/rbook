@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 8 Flow control and scripting | Data Analysis and Visualization using R</title>
+<meta name="author" content="Michiel Noback">
+<meta name="description" content="In this chapter you will learn how to run code only when a condition is met, with if, else, switch() and ifelse(); how to repeat code with for and while loops, and how to leave or skip a round...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 8 Flow control and scripting | Data Analysis and Visualization using R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="In this chapter you will learn how to run code only when a condition is met, with if, else, switch() and ifelse(); how to repeat code with for and while loops, and how to leave or skip a round...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 8 Flow control and scripting | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn how to run code only when a condition is met, with if, else, switch() and ifelse(); how to repeat code with for and while loops, and how to leave or skip a round...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Data Analysis and Visualization using R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
+<li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
+<li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="active" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
+<li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="flow-control" class="section level1" number="8">
+<h1>
+<span class="header-section-number">8</span> Flow control and scripting<a class="anchor" aria-label="anchor" href="#flow-control"><i class="fas fa-link"></i></a>
+</h1>
+<div class="info">
+<p><strong>In this chapter you will learn</strong></p>
+<ul>
+<li>how to run code only when a condition is met, with <code>if</code>, <code>else</code>, <code><a href="https://rdrr.io/r/base/switch.html">switch()</a></code> and <code><a href="https://rdrr.io/r/base/ifelse.html">ifelse()</a></code>;</li>
+<li>how to repeat code with <code>for</code> and <code>while</code> loops, and how to leave or skip a round with <code><a href="https://rdrr.io/r/base/Control.html">break</a></code> and <code><a href="https://rdrr.io/r/base/Control.html">next</a></code>;</li>
+<li>why vectorised code is usually better than a loop;</li>
+<li>how to write your own functions: arguments, default values, return values, local variables and <code>...</code>;</li>
+<li>how to write anonymous functions with <code>function(x)</code> and <code>\(x)</code>;</li>
+<li>how to check the input of a function and report problems with <code><a href="https://rdrr.io/r/base/message.html">message()</a></code>, <code><a href="https://rdrr.io/r/base/warning.html">warning()</a></code> and <code><a href="https://rdrr.io/r/base/stop.html">stop()</a></code>;</li>
+<li>how to put code in a script, load it with <code><a href="https://rdrr.io/r/base/source.html">source()</a></code>, and keep it readable with a consistent style.</li>
+</ul>
+</div>
+<p>So far, your code has been a series of statements that run from top to bottom, exactly once, using functions that
+come with R or with a package such as ggplot2. This chapter adds three things: code that runs only under a certain
+condition, code that is repeated, and code that you package as your own reusable function or script.</p>
+<div id="conditionals" class="section level2" number="8.1">
+<h2>
+<span class="header-section-number">8.1</span> Conditional execution<a class="anchor" aria-label="anchor" href="#conditionals"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<p><strong>Flow control</strong> is the set of language elements that decide <em>whether</em> a block of code is executed, and <em>how many
+times</em>.</p>
+</div>
+<p>R has these elements for flow control:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="64%">
+<col width="35%">
+</colgroup>
+<thead><tr class="header">
+<th>Element</th>
+<th>Use</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>if () {} else if () {} else {}</code></td>
+<td>run a block only when a condition is <code>TRUE</code>
+</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/base/switch.html">switch()</a></code></td>
+<td>choose one of several values or actions by name</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/ifelse.html">ifelse()</a></code></td>
+<td>choose a value per element of a vector</td>
+</tr>
+<tr class="even">
+<td><code>for () {}</code></td>
+<td>repeat a block for every value in a vector</td>
+</tr>
+<tr class="odd">
+<td><code>while () {}</code></td>
+<td>repeat a block as long as a condition is <code>TRUE</code>
+</td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/base/Control.html">break</a></code>, <code><a href="https://rdrr.io/r/base/Control.html">next</a></code>
+</td>
+<td>leave a loop, or skip to its next round</td>
+</tr>
+</tbody>
+</table></div>
+<div id="if-else" class="section level3" number="8.1.1">
+<h3>
+<span class="header-section-number">8.1.1</span> <code>if</code> and <code>else</code><a class="anchor" aria-label="anchor" href="#if-else"><i class="fas fa-link"></i></a>
+</h3>
+<p>The simplest form is <code>if (condition) { ... }</code>. The condition is an expression that gives a single <code>TRUE</code> or
+<code>FALSE</code>; the code between the curly braces runs only when it is <code>TRUE</code>.</p>
+<div class="sourceCode" id="cb476"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fl">43</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">age</span> <span class="op">&gt;=</span> <span class="fl">18</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Adult"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>## [1] "Adult"</code></pre>
+<p>When there is an alternative for the <code>FALSE</code> case, add an <code>else</code> block:</p>
+<div class="sourceCode" id="cb478"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fl">15</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">age</span> <span class="op">&gt;=</span> <span class="fl">18</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Adult"</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Junior"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>## [1] "Junior"</code></pre>
+<p>With more than two possibilities, add <code>else if ()</code> blocks, each with its own condition. R tests the conditions from
+top to bottom and runs only the first block whose condition is <code>TRUE</code>:</p>
+<div class="sourceCode" id="cb480"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fl">25</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">age</span> <span class="op">&lt;</span> <span class="fl">18</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Minor"</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span><span class="va">age</span> <span class="op">&gt;=</span> <span class="fl">65</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Senior"</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span><span class="va">age</span> <span class="op">&lt;=</span> <span class="fl">30</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Young adult"</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Adult"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>## [1] "Young adult"</code></pre>
+<p>To combine conditions, use <code>&amp;&amp;</code> (and) and <code>||</code> (or); <code>!</code> negates a condition. These double operators work on single
+values, which is exactly what <code>if ()</code> needs (see section <a href="basic-r.html#boolean-operators">3.7.2</a>).</p>
+<div class="sourceCode" id="cb482"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">temperature</span> <span class="op">&lt;-</span> <span class="fl">37.9</span></span>
+<span><span class="va">heart_rate</span> <span class="op">&lt;-</span> <span class="fl">105</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">temperature</span> <span class="op">&gt;</span> <span class="fl">37.5</span> <span class="op">&amp;&amp;</span> <span class="va">heart_rate</span> <span class="op">&gt;</span> <span class="fl">100</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Check this patient"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>## [1] "Check this patient"</code></pre>
+<p><strong>Curly braces and <code>else</code>.</strong> When a block has only one statement you may leave out the curly braces:
+<code>if (age &gt;= 18) print("Adult")</code>. Be careful with <code>else</code>, though. In the console (and in a chunk) R runs a statement
+as soon as it is complete, so an <code>else</code> at the start of a new line comes as a surprise:</p>
+<div class="sourceCode" id="cb484"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb484-1"><a href="flow-control.html#cb484-1" aria-hidden="true" tabindex="-1"></a>age <span class="ot">&lt;-</span> <span class="dv">43</span></span>
+<span id="cb484-2"><a href="flow-control.html#cb484-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (age <span class="sc">&gt;=</span> <span class="dv">18</span>) <span class="fu">print</span>(<span class="st">"Adult"</span>)</span>
+<span id="cb484-3"><a href="flow-control.html#cb484-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="fu">print</span>(<span class="st">"Junior"</span>)</span></code></pre></div>
+<pre><code>## Error in parse(text = input): &lt;text&gt;:3:1: unexpected 'else'
+## 2: if (age &gt;= 18) print("Adult")
+## 3: else
+##    ^</code></pre>
+<p>The first line is already a complete <code>if</code> statement. Keep <code>else</code> on the same line as the closing <code>}</code> of the <code>if</code>
+block, as in the examples above, and this cannot happen.</p>
+</div>
+<div id="if-condition" class="section level3" number="8.1.2">
+<h3>
+<span class="header-section-number">8.1.2</span> The condition must be a single <code>TRUE</code> or <code>FALSE</code><a class="anchor" aria-label="anchor" href="#if-condition"><i class="fas fa-link"></i></a>
+</h3>
+<p>The two most common errors with <code>if</code> both have to do with the condition. A missing value is neither <code>TRUE</code> nor
+<code>FALSE</code>:</p>
+<div class="sourceCode" id="cb486"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">weight</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">weight</span> <span class="op">&gt;</span> <span class="fl">80</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"heavy"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Error in `if (weight &gt; 80) ...`:
+## ! missing value where TRUE/FALSE needed</code></pre>
+<p>Use <code><a href="https://rdrr.io/r/base/NA.html">is.na()</a></code> to handle missing values first, e.g. <code>if (!is.na(weight) &amp;&amp; weight &gt; 80)</code>.
+The second error is a condition with more than one value:</p>
+<div class="sourceCode" id="cb488"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">weights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">65</span>, <span class="fl">92</span>, <span class="fl">78</span><span class="op">)</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">weights</span> <span class="op">&gt;</span> <span class="fl">80</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"heavy"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Error in `if (weights &gt; 80) ...`:
+## ! the condition has length &gt; 1</code></pre>
+<p><code>if</code> decides about <em>one</em> thing. To test every element of a vector, use <code><a href="https://rdrr.io/r/base/ifelse.html">ifelse()</a></code> (below), or summarise the vector
+into one value first with <code><a href="https://rdrr.io/r/base/any.html">any()</a></code> or <code><a href="https://rdrr.io/r/base/all.html">all()</a></code>:</p>
+<div class="sourceCode" id="cb490"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/any.html">any</a></span><span class="op">(</span><span class="va">weights</span> <span class="op">&gt;</span> <span class="fl">80</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"at least one heavy subject"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "at least one heavy subject"</code></pre>
+</div>
+<div id="if-value" class="section level3" number="8.1.3">
+<h3>
+<span class="header-section-number">8.1.3</span> <code>if</code> gives a value<a class="anchor" aria-label="anchor" href="#if-value"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>if ... else</code> is an expression: it returns the value of the block that was run. So you can assign its result
+directly. This short form is often used for simple choices:</p>
+<div class="sourceCode" id="cb492"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">7</span></span>
+<span><span class="va">parity</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">n</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%%</a></span> <span class="fl">2</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="st">"even"</span> <span class="kw">else</span> <span class="st">"odd"</span></span>
+<span><span class="va">parity</span></span></code></pre></div>
+<pre><code>## [1] "odd"</code></pre>
+</div>
+<div id="switch" class="section level3" number="8.1.4">
+<h3>
+<span class="header-section-number">8.1.4</span> Choosing by name: <code>switch()</code><a class="anchor" aria-label="anchor" href="#switch"><i class="fas fa-link"></i></a>
+</h3>
+<p>When you choose between several options based on one value, a long chain of <code>else if</code> blocks is hard to read.
+<code><a href="https://rdrr.io/r/base/switch.html">switch()</a></code> takes a value and returns the argument whose name matches it. An unnamed last argument is the default,
+used when nothing matches:</p>
+<div class="sourceCode" id="cb494"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dose_level</span> <span class="op">&lt;-</span> <span class="st">"medium"</span></span>
+<span><span class="va">dose_mg</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/switch.html">switch</a></span><span class="op">(</span><span class="va">dose_level</span>,</span>
+<span>  low <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>  medium <span class="op">=</span> <span class="fl">50</span>,</span>
+<span>  high <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  <span class="kw"><a href="https://rdrr.io/r/base/stop.html">stop</a></span><span class="op">(</span><span class="st">"Unknown dose level: "</span>, <span class="va">dose_level</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">dose_mg</span></span></code></pre></div>
+<pre><code>## [1] 50</code></pre>
+<p>Here the default stops with an error (more on <code><a href="https://rdrr.io/r/base/stop.html">stop()</a></code> in section <a href="flow-control.html#checks-messages">8.4</a>). Without a default,
+<code><a href="https://rdrr.io/r/base/switch.html">switch()</a></code> returns <code>NULL</code> (invisibly) when nothing matches.</p>
+</div>
+<div id="ifelse" class="section level3" number="8.1.5">
+<h3>
+<span class="header-section-number">8.1.5</span> A value per element: <code>ifelse()</code><a class="anchor" aria-label="anchor" href="#ifelse"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>ifelse(test, yes, no)</code> works on a whole vector: for every element it takes the <code>yes</code> value where <code>test</code> is <code>TRUE</code>
+and the <code>no</code> value where it is <code>FALSE</code>. Use it to create a new column from an existing one:</p>
+<div class="sourceCode" id="cb496"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">aq</span> <span class="op">&lt;-</span> <span class="va">airquality</span></span>
+<span><span class="va">aq</span><span class="op">$</span><span class="va">ozone_level</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">aq</span><span class="op">$</span><span class="va">Ozone</span> <span class="op">&lt;</span> <span class="fl">30</span>, <span class="st">"low"</span>, <span class="st">"high"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">aq</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   Ozone Solar.R Wind Temp Month Day ozone_level
+## 1    41     190  7.4   67     5   1        high
+## 2    36     118  8.0   72     5   2        high
+## 3    12     149 12.6   74     5   3         low
+## 4    18     313 11.5   62     5   4         low
+## 5    NA      NA 14.3   56     5   5        &lt;NA&gt;
+## 6    28      NA 14.9   66     5   6         low</code></pre>
+<p>Where the test is <code>NA</code> the result is <code>NA</code> as well (row 5). An <code>if</code> statement cannot do this; it would give the error
+shown in section <a href="flow-control.html#if-condition">8.1.2</a>. The dplyr package has a stricter <code>if_else()</code>, and <code>case_when()</code> for more than
+two outcomes (section <a href="dplyr-advanced.html#conditional-values">10.1</a>).</p>
+</div>
+</div>
+<div id="loops" class="section level2" number="8.2">
+<h2>
+<span class="header-section-number">8.2</span> Loops<a class="anchor" aria-label="anchor" href="#loops"><i class="fas fa-link"></i></a>
+</h2>
+<div id="for-loop" class="section level3" number="8.2.1">
+<h3>
+<span class="header-section-number">8.2.1</span> Repeating with <code>for</code><a class="anchor" aria-label="anchor" href="#for-loop"><i class="fas fa-link"></i></a>
+</h3>
+<p>A <code>for</code> loop runs a block of code once for every element of a vector. In every round, the loop variable
+(<code>greeting</code> below) holds the next element:</p>
+<div class="sourceCode" id="cb498"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">greeting</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Hello"</span>, <span class="st">"'Allo"</span>, <span class="st">"Moi"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">greeting</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>## [1] "Hello"
+## [1] "'Allo"
+## [1] "Moi"</code></pre>
+<p>Often you need the position (index) as well. Use <code><a href="https://rdrr.io/r/base/seq.html">seq_along()</a></code> to create the indices:</p>
+<div class="sourceCode" id="cb500"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">greetings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Hello"</span>, <span class="st">"'Allo"</span>, <span class="st">"Moi"</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">greetings</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">i</span>, <span class="va">greetings</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>## [1] "1 Hello"
+## [1] "2 'Allo"
+## [1] "3 Moi"</code></pre>
+<p>You will often see <code>1:length(greetings)</code> instead. That goes wrong when the vector is empty: <code>1:0</code> is the vector
+<code>c(1, 0)</code>, so the loop runs twice when it should not run at all. <code><a href="https://rdrr.io/r/base/seq.html">seq_along()</a></code> gives an empty vector, and the loop
+is skipped:</p>
+<div class="sourceCode" id="cb502"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">greetings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">greetings</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 1 0</code></pre>
+<div class="sourceCode" id="cb504"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">greetings</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## integer(0)</code></pre>
+<div class="sourceCode" id="cb506"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">greetings</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">i</span>, <span class="va">greetings</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span><span class="op">)</span> <span class="co"># never runs</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
+<div id="break-next" class="section level3" number="8.2.2">
+<h3>
+<span class="header-section-number">8.2.2</span> Leaving or skipping a round: <code>break</code> and <code>next</code><a class="anchor" aria-label="anchor" href="#break-next"><i class="fas fa-link"></i></a>
+</h3>
+<p><code><a href="https://rdrr.io/r/base/Control.html">next</a></code> skips the rest of the current round and continues with the next element. <code><a href="https://rdrr.io/r/base/Control.html">break</a></code> stops the loop completely.</p>
+<div class="sourceCode" id="cb507"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measurements</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4.2</span>, <span class="cn">NA</span>, <span class="fl">5.1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">6.3</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">m</span> <span class="kw">in</span> <span class="va">measurements</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="kw">next</span> <span class="co"># skip missing values</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="va">m</span> <span class="op">&lt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="st">"Negative value found; stopping"</span><span class="op">)</span></span>
+<span>    <span class="kw">break</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>## [1] 4.2
+## [1] 5.1
+## [1] "Negative value found; stopping"</code></pre>
+</div>
+<div id="while-loop" class="section level3" number="8.2.3">
+<h3>
+<span class="header-section-number">8.2.3</span> Repeating while a condition holds: <code>while</code><a class="anchor" aria-label="anchor" href="#while-loop"><i class="fas fa-link"></i></a>
+</h3>
+<p>A <code>while</code> loop repeats its block as long as its condition is <code>TRUE</code>. Use it when you do not know in advance how many
+rounds are needed. How many hours does a culture of 100 bacteria, dividing once per hour, need to pass one million
+cells?</p>
+<div class="sourceCode" id="cb509"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cells</span> <span class="op">&lt;-</span> <span class="fl">100</span></span>
+<span><span class="va">hours</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
+<span><span class="kw">while</span> <span class="op">(</span><span class="va">cells</span> <span class="op">&lt;</span> <span class="fl">1e6</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">cells</span> <span class="op">&lt;-</span> <span class="va">cells</span> <span class="op">*</span> <span class="fl">2</span></span>
+<span>  <span class="va">hours</span> <span class="op">&lt;-</span> <span class="va">hours</span> <span class="op">+</span> <span class="fl">1</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">hours</span></span></code></pre></div>
+<pre><code>## [1] 14</code></pre>
+<div class="sourceCode" id="cb511"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cells</span></span></code></pre></div>
+<pre><code>## [1] 1638400</code></pre>
+<p>Make sure the code in the block eventually makes the condition <code>FALSE</code>; otherwise the loop never ends. In RStudio,
+press Esc (or the red stop sign in the console) to interrupt it.</p>
+</div>
+<div id="vectorised" class="section level3" number="8.2.4">
+<h3>
+<span class="header-section-number">8.2.4</span> Loops versus vectorised code<a class="anchor" aria-label="anchor" href="#vectorised"><i class="fas fa-link"></i></a>
+</h3>
+<p>In many languages, loops are the standard way to process data. In R they are needed much less, because most
+functions and operators already work on whole vectors (section <a href="basic-r.html#recycling">3.6.5</a>). Compare three ways to compute
+the squares of 1 to 5:</p>
+<div class="sourceCode" id="cb513"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># 1. growing a vector inside a loop: slow for long vectors</span></span>
+<span><span class="va">squares</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">x</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">squares</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">squares</span>, <span class="va">x</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">squares</span></span></code></pre></div>
+<pre><code>## [1]  1  4  9 16 25</code></pre>
+<div class="sourceCode" id="cb515"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># 2. creating the result vector first, then filling it: fine</span></span>
+<span><span class="va">squares</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">squares</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">i</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">squares</span></span></code></pre></div>
+<pre><code>## [1]  1  4  9 16 25</code></pre>
+<div class="sourceCode" id="cb517"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># 3. vectorised: short, clear and fast</span></span>
+<span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span></span></code></pre></div>
+<pre><code>## [1]  1  4  9 16 25</code></pre>
+<p>Version 1 copies the whole vector in every round, which becomes very slow for long vectors. If you need a loop,
+create the result vector first with the right length (version 2). But first ask yourself whether you need a loop at
+all: vectorised code (version 3) and functions such as <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code>, <code><a href="https://rdrr.io/r/base/ifelse.html">ifelse()</a></code> and <code><a href="https://rdrr.io/r/base/cumsum.html">cumsum()</a></code> are almost always shorter
+and faster. To apply a function to every column of a data frame, you will use <code>across()</code> in dplyr
+(section <a href="dplyr-advanced.html#across">10.2</a>), or the <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> family of base R (appendix <a href="base-wrangling.html#base-wrangling">D</a>).</p>
+</div>
+</div>
+<div id="writing-functions" class="section level2" number="8.3">
+<h2>
+<span class="header-section-number">8.3</span> Writing functions<a class="anchor" aria-label="anchor" href="#writing-functions"><i class="fas fa-link"></i></a>
+</h2>
+<p>You have used many functions already (section <a href="basic-r.html#functions-intro">3.3</a>). Writing your own is the next step.
+A function packs a piece of code with <strong>one well-defined purpose</strong> under a name, so you can reuse it, test it,
+and keep the rest of your code short and readable. If you find yourself copying a block of code and changing only a
+few values, that block should probably be a function.</p>
+<div id="function-anatomy" class="section level3" number="8.3.1">
+<h3>
+<span class="header-section-number">8.3.1</span> Anatomy of a function<a class="anchor" aria-label="anchor" href="#function-anatomy"><i class="fas fa-link"></i></a>
+</h3>
+<p>A function is created with the keyword <code>function</code> and assigned to a name, just like any other object:</p>
+<div class="sourceCode" id="cb519"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">function_name</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">arg1</span>, <span class="va">arg2</span> <span class="op">=</span> <span class="va">default_value</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="co"># the function body: the code that does the work</span></span>
+<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="va">...</span></span>
+<span>  <span class="va">result</span> <span class="co"># the last value is returned</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<ul>
+<li>The <strong>arguments</strong> (between the parentheses) are the input. There may be none, or many. An argument can have a
+<strong>default value</strong>.</li>
+<li>The <strong>body</strong> (between the curly braces) is the code that runs every time the function is called.</li>
+<li>The <strong>return value</strong> is the value of the last expression in the body, or the value given to <code><a href="https://rdrr.io/r/base/function.html">return()</a></code>.</li>
+</ul>
+<p>To see the code of an existing function, type its name without parentheses:</p>
+<div class="sourceCode" id="cb520"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sd</span></span></code></pre></div>
+<pre><code>## function (x, na.rm = FALSE) 
+## sqrt(var(if (is.vector(x) || is.factor(x)) x else as.double(x), 
+##     na.rm = na.rm))
+## &lt;bytecode: 0xc9848da10&gt;
+## &lt;environment: namespace:stats&gt;</code></pre>
+<p>(Some basic functions such as <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code> are written in C; for them you see only <code>.Primitive("sum")</code>.)</p>
+</div>
+<div id="first-function" class="section level3" number="8.3.2">
+<h3>
+<span class="header-section-number">8.3.2</span> A first function<a class="anchor" aria-label="anchor" href="#first-function"><i class="fas fa-link"></i></a>
+</h3>
+<p>This function tests which numbers are even:</p>
+<div class="sourceCode" id="cb522"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">is_even</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">x</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%%</a></span> <span class="fl">2</span> <span class="op">==</span> <span class="fl">0</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">is_even</span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] FALSE  TRUE FALSE  TRUE FALSE</code></pre>
+<p>Because <code>%%</code> and <code>==</code> are vectorised, so is <code>is_even()</code>. The value of the last expression, <code>x %% 2 == 0</code>, is the
+return value. You may write <code>return(x %% 2 == 0)</code> instead, but the tidyverse style guide keeps <code><a href="https://rdrr.io/r/base/function.html">return()</a></code> for
+returning <em>early</em>, for instance in an <code>if</code> block:</p>
+<div class="sourceCode" id="cb524"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">drink_advice</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">age</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="va">age</span> <span class="op">&lt;</span> <span class="fl">18</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="kw"><a href="https://rdrr.io/r/base/function.html">return</a></span><span class="op">(</span><span class="st">"Have a lemonade!"</span><span class="op">)</span> <span class="co"># leave the function here</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="st">"Have a beer!"</span> <span class="co"># the last value: returned in all other cases</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">drink_advice</span><span class="op">(</span><span class="fl">15</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "Have a lemonade!"</code></pre>
+<div class="sourceCode" id="cb526"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">drink_advice</span><span class="op">(</span><span class="fl">20</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "Have a beer!"</code></pre>
+<p>A function returns one object. To return several results, put them in a (named) list or vector:</p>
+<div class="sourceCode" id="cb528"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">describe</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">describe</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4.1</span>, <span class="fl">5.3</span>, <span class="fl">4.8</span>, <span class="fl">5.0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">result</span><span class="op">$</span><span class="va">mean</span></span></code></pre></div>
+<pre><code>## [1] 4.8</code></pre>
+<p>Not every function is called for its return value. Functions such as <code><a href="https://rdrr.io/r/base/print.html">print()</a></code>, <code><a href="https://rdrr.io/r/base/message.html">message()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave()</a></code> are
+called for their <em>side effect</em>: output on screen or a file on disk.</p>
+</div>
+<div id="default-args" class="section level3" number="8.3.3">
+<h3>
+<span class="header-section-number">8.3.3</span> Default values and argument order<a class="anchor" aria-label="anchor" href="#default-args"><i class="fas fa-link"></i></a>
+</h3>
+<p>A <strong>default value</strong> is used when the caller does not pass that argument. Most R functions have many arguments with
+defaults; it makes them easy to use. Give your own functions sensible defaults as well:</p>
+<div class="sourceCode" id="cb530"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">raise_to</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">power</span> <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">x</span><span class="op">^</span><span class="va">power</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">raise_to</span><span class="op">(</span><span class="fl">10</span><span class="op">)</span>    <span class="co"># power defaults to 2</span></span></code></pre></div>
+<pre><code>## [1] 100</code></pre>
+<div class="sourceCode" id="cb532"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">raise_to</span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span><span class="op">)</span> <span class="co"># custom power</span></span></code></pre></div>
+<pre><code>## [1] 1000</code></pre>
+<p>When calling a function:</p>
+<ul>
+<li>arguments without a default value are required;</li>
+<li>unnamed arguments are matched by position, in the order in which they are declared;</li>
+<li>named arguments may be given in any order: <code>raise_to(power = 4, x = 2)</code>.</li>
+</ul>
+<p>A common style is to pass the first one or two (data) arguments by position, and the rest by name:
+<code>mean(x, na.rm = TRUE)</code>.</p>
+</div>
+<div id="scope" class="section level3" number="8.3.4">
+<h3>
+<span class="header-section-number">8.3.4</span> Variables inside a function are local<a class="anchor" aria-label="anchor" href="#scope"><i class="fas fa-link"></i></a>
+</h3>
+<p>Arguments and variables created inside a function exist only while the function runs. They do not change, or
+even see, variables with the same name outside it:</p>
+<div class="sourceCode" id="cb534"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">100</span></span>
+<span><span class="va">add_tax</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">tax_rate</span> <span class="op">&lt;-</span> <span class="fl">0.21</span></span>
+<span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">tax_rate</span><span class="op">)</span> <span class="co"># changes the local x only</span></span>
+<span>  <span class="va">x</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">add_tax</span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 12.1</code></pre>
+<div class="sourceCode" id="cb536"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span>                    <span class="co"># unchanged</span></span></code></pre></div>
+<pre><code>## [1] 100</code></pre>
+<div class="sourceCode" id="cb538"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/exists.html">exists</a></span><span class="op">(</span><span class="st">"tax_rate"</span><span class="op">)</span>   <span class="co"># only existed inside the function</span></span></code></pre></div>
+<pre><code>## [1] FALSE</code></pre>
+<p>The opposite direction does work: a function <em>can</em> read a variable from the global environment when it has no local
+variable with that name. Do not rely on this. A function that uses a global variable gives different results
+depending on what happens to be in your environment. Pass everything a function needs as an argument.</p>
+</div>
+<div id="dots" class="section level3" number="8.3.5">
+<h3>
+<span class="header-section-number">8.3.5</span> Passing on extra arguments with <code>...</code><a class="anchor" aria-label="anchor" href="#dots"><i class="fas fa-link"></i></a>
+</h3>
+<p>You have seen <code>...</code> in the help of many functions, e.g. <code>paste(..., sep = " ")</code>. It catches any number of extra
+arguments. In your own function you can pass them on to another function:</p>
+<div class="sourceCode" id="cb540"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mean_sd</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span>, sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">mean_sd</span><span class="op">(</span><span class="va">airquality</span><span class="op">$</span><span class="va">Ozone</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># na.rm = TRUE is passed to mean() and sd()</span></span></code></pre></div>
+<pre><code>## mean   sd 
+## 42.1 33.0</code></pre>
+</div>
+<div id="anonymous-functions" class="section level3" number="8.3.6">
+<h3>
+<span class="header-section-number">8.3.6</span> Anonymous functions<a class="anchor" aria-label="anchor" href="#anonymous-functions"><i class="fas fa-link"></i></a>
+</h3>
+<p>A function does not need a name. When you need a small function only once, as argument of another function, you
+can write it where it is used. Such an <strong>anonymous function</strong> can be written in two ways:</p>
+<div class="sourceCode" id="cb542"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="fl">1</span> <span class="co"># the full form</span></span>
+<span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="fl">1</span>         <span class="co"># shorthand, R &gt;= 4.1</span></span></code></pre></div>
+<p>For example, <code><a href="https://ggplot2.tidyverse.org/reference/geom_function.html">geom_function()</a></code> draws any function of <code>x</code> (you used it with <code>dnorm</code> in
+chapter <a href="builtin-functions.html#builtin-functions">7</a>). Here it draws the growth curve of the bacteria from the <code>while</code> example:</p>
+<div class="sourceCode" id="cb543"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_function.html">geom_function</a></span><span class="op">(</span>fun <span class="op">=</span> \<span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="fl">100</span> <span class="op">*</span> <span class="fl">2</span><span class="op">^</span><span class="va">t</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">14</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (h)"</span>, y <span class="op">=</span> <span class="st">"Number of cells"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:fc-anonymous-2"></span>
+<img src="DAVuR_files/figure-html/fc-anonymous-2-1.png" alt="Exponential growth of the bacteria, drawn with an anonymous function in `geom_function()`." width="70%"><p class="caption">
+Figure 8.1: Exponential growth of the bacteria, drawn with an anonymous function in <code><a href="https://ggplot2.tidyverse.org/reference/geom_function.html">geom_function()</a></code>.
+</p>
+</div>
+<p>You will see anonymous functions often in the coming chapters, for instance with <code>across()</code> in dplyr. In older
+tidyverse code you may also meet the formula form <code>~ .x^2 + 1</code>, which means the same as <code>\(x) x^2 + 1</code>.</p>
+</div>
+</div>
+<div id="checks-messages" class="section level2" number="8.4">
+<h2>
+<span class="header-section-number">8.4</span> Checks, messages and errors<a class="anchor" aria-label="anchor" href="#checks-messages"><i class="fas fa-link"></i></a>
+</h2>
+<p>A function that gets the wrong input should say so clearly, instead of returning nonsense or failing with a cryptic
+error. R has four ways to communicate:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="43%">
+<col width="21%">
+<col width="34%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Use</th>
+<th>Effect</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/print.html">print()</a></code></td>
+<td>show a value (the result)</td>
+<td>output</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/base/message.html">message()</a></code></td>
+<td>inform the user (progress, what was done)</td>
+<td>output marked as a message; code continues</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/warning.html">warning()</a></code></td>
+<td>something is suspicious, but the result can still be used</td>
+<td>a warning; code continues</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/base/stop.html">stop()</a></code></td>
+<td>something is wrong; continuing makes no sense</td>
+<td>an error; the code stops</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb544"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">convert_temp</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">celsius</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">is.numeric</a></span><span class="op">(</span><span class="va">celsius</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="kw"><a href="https://rdrr.io/r/base/stop.html">stop</a></span><span class="op">(</span><span class="st">"celsius must be numeric, not "</span>, <span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">celsius</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/any.html">any</a></span><span class="op">(</span><span class="va">celsius</span> <span class="op">&lt;</span> <span class="op">-</span><span class="fl">273.15</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="kw"><a href="https://rdrr.io/r/base/warning.html">warning</a></span><span class="op">(</span><span class="st">"Values below absolute zero found"</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html">message</a></span><span class="op">(</span><span class="st">"Converting "</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">celsius</span><span class="op">)</span>, <span class="st">" values"</span><span class="op">)</span></span>
+<span>  <span class="va">celsius</span> <span class="op">*</span> <span class="fl">9</span> <span class="op">/</span> <span class="fl">5</span> <span class="op">+</span> <span class="fl">32</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">convert_temp</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">37</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Converting 2 values</code></pre>
+<pre><code>## [1] 68.0 98.6</code></pre>
+<div class="sourceCode" id="cb547"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">convert_temp</span><span class="op">(</span><span class="op">-</span><span class="fl">300</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Warning in convert_temp(-300): Values below absolute zero found</code></pre>
+<pre><code>## Converting 1 values</code></pre>
+<pre><code>## [1] -508</code></pre>
+<div class="sourceCode" id="cb551"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fahrenheit</span> <span class="op">&lt;-</span> <span class="fu">convert_temp</span><span class="op">(</span><span class="st">"37"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Error in `convert_temp()`:
+## ! celsius must be numeric, not character</code></pre>
+<p>After the error, <code>fahrenheit</code> has not been created: <code><a href="https://rdrr.io/r/base/stop.html">stop()</a></code> ends the function immediately, without a return value.</p>
+<p>For simple input checks, <code><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot()</a></code> is shorter. It stops with an error when one of its conditions is not <code>TRUE</code>;
+you can name each condition with the error message to show:</p>
+<div class="sourceCode" id="cb553"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bmi</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">weight_kg</span>, <span class="va">height_m</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span></span>
+<span>    <span class="st">"weight must be numeric"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">is.numeric</a></span><span class="op">(</span><span class="va">weight_kg</span><span class="op">)</span>,</span>
+<span>    <span class="st">"height must be in meters, not centimeters"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/all.html">all</a></span><span class="op">(</span><span class="va">height_m</span> <span class="op">&lt;</span> <span class="fl">3</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span>  <span class="va">weight_kg</span> <span class="op">/</span> <span class="va">height_m</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu">bmi</span><span class="op">(</span><span class="fl">70</span>, <span class="fl">1.80</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 21.6</code></pre>
+<div class="sourceCode" id="cb555"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">bmi</span><span class="op">(</span><span class="fl">70</span>, <span class="fl">180</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Error in `bmi()`:
+## ! height must be in meters, not centimeters</code></pre>
+<p>Use <code><a href="https://rdrr.io/r/base/message.html">message()</a></code> rather than <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> for information about what your function is doing: messages can be switched
+off with <code><a href="https://rdrr.io/r/base/message.html">suppressMessages()</a></code>, and in R Markdown with the chunk option <code>message = FALSE</code>.</p>
+</div>
+<div id="scripts" class="section level2" number="8.5">
+<h2>
+<span class="header-section-number">8.5</span> Scripts<a class="anchor" aria-label="anchor" href="#scripts"><i class="fas fa-link"></i></a>
+</h2>
+<p>An R <strong>script</strong> is a text file with the extension <code>.R</code> that contains R code. In RStudio you create one with
+File &gt; New File &gt; R Script. You can run lines from it with Ctrl+Enter (Cmd+Enter on a Mac), or the whole file at
+once by <strong>sourcing</strong> it: <code>source("path/to/script.R")</code>, or the “Source” button at the top right of the editor.</p>
+<p>Sourcing runs all the code in the file. Variables it creates end up in your global environment; functions are
+<em>defined</em>, but not <em>called</em>. Here is the content of <code>data/source_demo.R</code>:</p>
+<pre><code># A small script to demonstrate source()
+
+x &lt;- 42
+x                      # not shown when the script is sourced
+print(paste0("x = ", x)) # shown: explicit print()
+
+# a function: defined when the script is sourced, but not called
+demo_function &lt;- function(message) {
+  print(paste("you said", message))
+}</code></pre>
+<div class="sourceCode" id="cb558"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="st">"data/source_demo.R"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "x = 42"</code></pre>
+<div class="sourceCode" id="cb560"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span></span></code></pre></div>
+<pre><code>## [1] 42</code></pre>
+<div class="sourceCode" id="cb562"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">demo_function</span><span class="op">(</span><span class="st">"hi!"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "you said hi!"</code></pre>
+<p>Note that the line <code>x</code> in the script printed nothing: when sourcing, values are only shown when you <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> them
+(or use <code>source(..., echo = TRUE)</code>).</p>
+<p><strong>Why scripts?</strong></p>
+<ul>
+<li>To keep functions you want to reuse, e.g. in several R Markdown documents: <code><a href="https://rdrr.io/r/base/source.html">source()</a></code> the script in a setup chunk.</li>
+<li>To store a complete analysis workflow outside R Markdown.</li>
+<li>To run R code without RStudio, from the terminal: <code>Rscript my_script.R</code>.</li>
+<li>As the first step towards a package (chapter <a href="packages.html#packages">17</a>).</li>
+</ul>
+<div id="coding-style" class="section level3" number="8.5.1">
+<h3>
+<span class="header-section-number">8.5.1</span> Coding style<a class="anchor" aria-label="anchor" href="#coding-style"><i class="fas fa-link"></i></a>
+</h3>
+<p>Code is read much more often than it is written, also by yourself. This book follows the
+<a href="https://style.tidyverse.org">tidyverse style guide</a>. The main rules:</p>
+<ul>
+<li>Names in <code>snake_case</code>: lower case, words separated by underscores (<code>max_weight</code>, <code>read_samples</code>).</li>
+<li>Descriptive names; functions are verbs (<code>convert_temp()</code>), variables are nouns (<code>patient_ages</code>).</li>
+<li>Assign with <code>&lt;-</code>, not <code>=</code>. Write <code>TRUE</code> and <code>FALSE</code> in full, never <code>T</code> and <code>F</code>.</li>
+<li>Spaces around operators (<code>x &lt;- y * 2</code>, <code>a == b</code>) and after commas (<code>df[1, 2]</code>); none inside parentheses.
+Exceptions: no spaces around <code>:</code>, <code>^</code>, <code>$</code> and <code>[</code> (<code>1:10</code>, <code>x^2</code>, <code>df$col</code>).</li>
+<li>Indent blocks between <code><a href="https://rdrr.io/r/base/Paren.html">{}</a></code> with 2 spaces; <code>}</code> on its own line, <code>else</code> on the same line as <code>}</code>.</li>
+<li>One statement per line; keep lines shorter than about 80 characters.</li>
+<li>Code and comments in English. Comments explain <em>why</em>, the code shows <em>what</em>.</li>
+</ul>
+<p>RStudio can fix most of the layout for you: select the code and choose Code &gt; Reformat Code (Ctrl+Shift+A).</p>
+</div>
+</div>
+<div id="flow-control-key-points" class="section level2" number="8.6">
+<h2>
+<span class="header-section-number">8.6</span> Key points<a class="anchor" aria-label="anchor" href="#flow-control-key-points"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<ul>
+<li>
+<code>if (cond) {} else if (cond) {} else {}</code>: the condition must be a single <code>TRUE</code> or <code>FALSE</code> (not <code>NA</code>, not a
+vector); combine conditions with <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>; put <code>else</code> on the line of the closing <code>}</code>.</li>
+<li>
+<code>if</code> returns a value: <code>x &lt;- if (cond) "a" else "b"</code>. <code>switch(value, name1 = ..., name2 = ..., default)</code> chooses by
+name. <code>ifelse(test, yes, no)</code> works per element of a vector.</li>
+<li>
+<code>for (x in vector) {}</code> repeats for every element; use <code>seq_along(v)</code> for indices, not <code>1:length(v)</code>.
+<code>while (cond) {}</code> repeats while a condition holds. <code><a href="https://rdrr.io/r/base/Control.html">next</a></code> skips a round, <code><a href="https://rdrr.io/r/base/Control.html">break</a></code> leaves the loop.</li>
+<li>Prefer vectorised code to loops; in a loop, create the result vector first instead of growing it.</li>
+<li>
+<code>name &lt;- function(arg, arg2 = default) { body }</code>; the last value is returned, <code><a href="https://rdrr.io/r/base/function.html">return()</a></code> returns early.
+Return several results in a list.</li>
+<li>Variables inside a function are local. Pass everything a function needs as an argument. <code>...</code> passes extra
+arguments on.</li>
+<li>Anonymous functions: <code>function(x) x + 1</code> or <code>\(x) x + 1</code>.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/message.html">message()</a></code> informs, <code><a href="https://rdrr.io/r/base/warning.html">warning()</a></code> warns, <code><a href="https://rdrr.io/r/base/stop.html">stop()</a></code> and <code><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot()</a></code> stop with an error.</li>
+<li>A script is a <code>.R</code> file; <code><a href="https://rdrr.io/r/base/source.html">source()</a></code> runs it. Follow the tidyverse style guide.</li>
+</ul>
+</div>
+<div id="flow-control-reference" class="section level3" number="8.6.1">
+<h3>
+<span class="header-section-number">8.6.1</span> Function reference<a class="anchor" aria-label="anchor" href="#flow-control-reference"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table style="width:100%;" class="table table-sm">
+<colgroup>
+<col width="52%">
+<col width="23%">
+<col width="23%">
+</colgroup>
+<thead><tr class="header">
+<th>Function / keyword</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>if</code>, <code>else</code>
+</td>
+<td>conditional execution</td>
+<td><code>if (x &gt; 0) { ... } else { ... }</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/base/switch.html">switch()</a></code></td>
+<td>choose by name</td>
+<td><code>switch(level, low = 10, high = 100)</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/ifelse.html">ifelse()</a></code></td>
+<td>choose per element</td>
+<td><code>ifelse(x &lt; 30, "low", "high")</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/base/any.html">any()</a></code>, <code><a href="https://rdrr.io/r/base/all.html">all()</a></code>
+</td>
+<td>is any / are all <code>TRUE</code>?</td>
+<td><code>if (any(is.na(x))) ...</code></td>
+</tr>
+<tr class="odd">
+<td>
+<code>for</code>, <code><a href="https://rdrr.io/r/base/seq.html">seq_along()</a></code>
+</td>
+<td>repeat for every element</td>
+<td><code>for (i in seq_along(v)) ...</code></td>
+</tr>
+<tr class="even">
+<td><code>while</code></td>
+<td>repeat while a condition holds</td>
+<td><code>while (n &lt; 100) n &lt;- n * 2</code></td>
+</tr>
+<tr class="odd">
+<td>
+<code><a href="https://rdrr.io/r/base/Control.html">break</a></code>, <code><a href="https://rdrr.io/r/base/Control.html">next</a></code>
+</td>
+<td>leave the loop / skip a round</td>
+<td><code>if (is.na(x)) next</code></td>
+</tr>
+<tr class="even">
+<td>
+<code>function</code>, <code>\(x)</code>
+</td>
+<td>create a function</td>
+<td><code>square &lt;- function(x) x^2</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/function.html">return()</a></code></td>
+<td>return early from a function</td>
+<td><code>if (n == 0) return(NA)</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/base/message.html">message()</a></code>, <code><a href="https://rdrr.io/r/base/warning.html">warning()</a></code>, <code><a href="https://rdrr.io/r/base/stop.html">stop()</a></code>
+</td>
+<td>inform, warn, stop with an error</td>
+<td><code>stop("x must be numeric")</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot()</a></code></td>
+<td>check conditions</td>
+<td><code>stopifnot(is.numeric(x))</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/base/source.html">source()</a></code></td>
+<td>run an R script</td>
+<td><code>source("scripts/utils.R")</code></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></div>
+<div class="next"><a href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#flow-control"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li>
+<a class="nav-link" href="#conditionals"><span class="header-section-number">8.1</span> Conditional execution</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#if-else"><span class="header-section-number">8.1.1</span> if and else</a></li>
+<li><a class="nav-link" href="#if-condition"><span class="header-section-number">8.1.2</span> The condition must be a single TRUE or FALSE</a></li>
+<li><a class="nav-link" href="#if-value"><span class="header-section-number">8.1.3</span> if gives a value</a></li>
+<li><a class="nav-link" href="#switch"><span class="header-section-number">8.1.4</span> Choosing by name: switch()</a></li>
+<li><a class="nav-link" href="#ifelse"><span class="header-section-number">8.1.5</span> A value per element: ifelse()</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#loops"><span class="header-section-number">8.2</span> Loops</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#for-loop"><span class="header-section-number">8.2.1</span> Repeating with for</a></li>
+<li><a class="nav-link" href="#break-next"><span class="header-section-number">8.2.2</span> Leaving or skipping a round: break and next</a></li>
+<li><a class="nav-link" href="#while-loop"><span class="header-section-number">8.2.3</span> Repeating while a condition holds: while</a></li>
+<li><a class="nav-link" href="#vectorised"><span class="header-section-number">8.2.4</span> Loops versus vectorised code</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#writing-functions"><span class="header-section-number">8.3</span> Writing functions</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#function-anatomy"><span class="header-section-number">8.3.1</span> Anatomy of a function</a></li>
+<li><a class="nav-link" href="#first-function"><span class="header-section-number">8.3.2</span> A first function</a></li>
+<li><a class="nav-link" href="#default-args"><span class="header-section-number">8.3.3</span> Default values and argument order</a></li>
+<li><a class="nav-link" href="#scope"><span class="header-section-number">8.3.4</span> Variables inside a function are local</a></li>
+<li><a class="nav-link" href="#dots"><span class="header-section-number">8.3.5</span> Passing on extra arguments with ...</a></li>
+<li><a class="nav-link" href="#anonymous-functions"><span class="header-section-number">8.3.6</span> Anonymous functions</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#checks-messages"><span class="header-section-number">8.4</span> Checks, messages and errors</a></li>
+<li>
+<a class="nav-link" href="#scripts"><span class="header-section-number">8.5</span> Scripts</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#coding-style"><span class="header-section-number">8.5.1</span> Coding style</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#flow-control-key-points"><span class="header-section-number">8.6</span> Key points</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#flow-control-reference"><span class="header-section-number">8.6.1</span> Function reference</a></li></ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/08-flow-control.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/08-flow-control.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

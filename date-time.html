@@ -4,27 +4,56 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 13 Working with date-time data | Data Analysis and Visualization using R</title>
+<title>Chapter 14 Working with date-time data | Data Analysis and Visualization using R</title>
 <meta name="author" content="Michiel Noback">
-<meta name="description" content="13.1 The lubridate package  13.1.1 Parsing character data When working in a lab you will often encounter time-measured data. For instance, growth curves, animal behavior observations etc. The...">
-<meta name="generator" content="bookdown 0.29 with bs4_book()">
-<meta property="og:title" content="Chapter 13 Working with date-time data | Data Analysis and Visualization using R">
+<meta name="description" content="In this chapter you will learn the difference between a date and a date-time in R; how to turn text into dates and date-times with lubridate (dmy(), ymd_hm(), parse_date_time()), how to build them...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 14 Working with date-time data | Data Analysis and Visualization using R">
 <meta property="og:type" content="book">
-<meta property="og:description" content="13.1 The lubridate package  13.1.1 Parsing character data When working in a lab you will often encounter time-measured data. For instance, growth curves, animal behavior observations etc. The...">
+<meta property="og:description" content="In this chapter you will learn the difference between a date and a date-time in R; how to turn text into dates and date-times with lubridate (dmy(), ymd_hm(), parse_date_time()), how to build them...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 13 Working with date-time data | Data Analysis and Visualization using R">
-<meta name="twitter:description" content="13.1 The lubridate package  13.1.1 Parsing character data When working in a lab you will often encounter time-measured data. For instance, growth curves, animal behavior observations etc. The...">
+<meta name="twitter:title" content="Chapter 14 Working with date-time data | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn the difference between a date and a date-time in R; how to turn text into dates and date-times with lubridate (dmy(), ymd_hm(), parse_date_time()), how to build them...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.4.2/transition.js"></script><script src="libs/bs3compat-0.4.2/tabs.js"></script><script src="libs/bs3compat-0.4.2/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.1/htmlwidgets.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
-<script src="libs/datatables-binding-0.27/datatables.js"></script><link href="libs/dt-core-1.12.1/css/jquery.dataTables.min.css" rel="stylesheet">
-<link href="libs/dt-core-1.12.1/css/jquery.dataTables.extra.css" rel="stylesheet">
-<script src="libs/dt-core-1.12.1/js/jquery.dataTables.min.js"></script><link href="libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
-<script src="libs/crosstalk-1.2.0/js/crosstalk.min.js"></script><script src="libs/plotly-binding-4.10.4/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
-<script src="libs/plotly-main-2.11.1/plotly-latest.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
   </style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -51,318 +80,621 @@
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
 <li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
 <li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
-<li><a class="" href="complex-datatypes-and-file-reading.html"><span class="header-section-number">4</span> Complex Datatypes and File Reading</a></li>
-<li><a class="" href="ggplot2.html"><span class="header-section-number">5</span> Basics of the ggplot2 package</a></li>
-<li><a class="" href="built-in-functions.html"><span class="header-section-number">6</span> Built-in Functions</a></li>
-<li><a class="" href="flow-control-and-scripting.html"><span class="header-section-number">7</span> Flow control and scripting</a></li>
-<li><a class="" href="tidyr.html"><span class="header-section-number">8</span> Tidying dataframes using Package tidyr</a></li>
-<li><a class="" href="mangling.html"><span class="header-section-number">9</span> Old school data mangling</a></li>
-<li><a class="" href="dplyr.html"><span class="header-section-number">10</span> Data mangling with dplyr</a></li>
-<li><a class="" href="regex.html"><span class="header-section-number">11</span> Text processing with regex</a></li>
-<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">12</span> Package ggplot2 revisited</a></li>
-<li><a class="active" href="date-time.html"><span class="header-section-number">13</span> Working with date-time data</a></li>
-<li><a class="" href="eda-1.html"><span class="header-section-number">14</span> Exploratory Data Analysis I</a></li>
-<li><a class="" href="eda-2.html"><span class="header-section-number">15</span> Exploratory Data Analysis II</a></li>
-<li><a class="" href="adding-interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
-<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="active" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
 <li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
 <li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
 </ul>
 
         <div class="book-extra">
-          
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
         </div>
       </nav>
 </div>
-  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="date-time" class="section level1" number="13">
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="date-time" class="section level1" number="14">
 <h1>
-<span class="header-section-number">13</span> Working with date-time data<a class="anchor" aria-label="anchor" href="#date-time"><i class="fas fa-link"></i></a>
+<span class="header-section-number">14</span> Working with date-time data<a class="anchor" aria-label="anchor" href="#date-time"><i class="fas fa-link"></i></a>
 </h1>
-<div id="the-lubridate-package" class="section level2" number="13.1">
+<div class="info">
+<p><strong>In this chapter you will learn</strong></p>
+<ul>
+<li>the difference between a date and a date-time in R;</li>
+<li>how to turn text into dates and date-times with <code>lubridate</code> (<code>dmy()</code>, <code>ymd_hm()</code>, <code>parse_date_time()</code>), how to
+build them from separate columns (<code>make_date()</code>), and how to parse dates while reading with readr;</li>
+<li>why time zones and summer time matter, and how to handle them (<code>tz =</code>, <code>with_tz()</code>, <code>force_tz()</code>);</li>
+<li>how to extract parts of a date-time (<code>year()</code>, <code>month()</code>, <code>wday()</code>, <code>hour()</code>, …);</li>
+<li>how to calculate time spans, and the difference between durations and periods;</li>
+<li>the base R equivalents: <code><a href="https://rdrr.io/r/base/as.Date.html">as.Date()</a></code>, <code><a href="https://rdrr.io/r/base/as.POSIXlt.html">as.POSIXct()</a></code>, <code><a href="https://rdrr.io/r/base/format.html">format()</a></code> and <code><a href="https://rdrr.io/r/base/difftime.html">difftime()</a></code>.</li>
+</ul>
+</div>
+<p>Many lab data have a time component: growth curves, time series of measurements, sampling dates. Text such as
+<code>"24/10/2025"</code> or <code>"07:22"</code> is not enough for calculations: you can’t subtract two strings, and a plot would treat them as
+categories. The tidyverse package <code>lubridate</code> turns such text into real dates and date-times, and makes calculating with
+them easy. It is installed with the tidyverse, but has to be loaded separately: <code><a href="https://lubridate.tidyverse.org">library(lubridate)</a></code>.</p>
+<div id="date-types" class="section level2" number="14.1">
 <h2>
-<span class="header-section-number">13.1</span> The <code>lubridate</code> package<a class="anchor" aria-label="anchor" href="#the-lubridate-package"><i class="fas fa-link"></i></a>
+<span class="header-section-number">14.1</span> Dates and date-times<a class="anchor" aria-label="anchor" href="#date-types"><i class="fas fa-link"></i></a>
 </h2>
-<div id="parsing-character-data" class="section level3" number="13.1.1">
+<p>R has two main types for points in time:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="14%">
+<col width="16%">
+<col width="19%">
+<col width="21%">
+<col width="28%">
+</colgroup>
+<thead><tr class="header">
+<th>Type</th>
+<th>Class</th>
+<th>Stores</th>
+<th>Example</th>
+<th>Created by</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>date</td>
+<td><code>Date</code></td>
+<td>the number of days since 1 January 1970</td>
+<td><code>2025-10-24</code></td>
+<td>
+<code>today()</code>, <code>ymd()</code>, <code>dmy()</code>, <code>make_date()</code>
+</td>
+</tr>
+<tr class="even">
+<td>date-time</td>
+<td><code>POSIXct</code></td>
+<td>the number of seconds since 1 January 1970 00:00 UTC, plus a time zone</td>
+<td><code>2025-10-24 07:22:00 CET</code></td>
+<td>
+<code>now()</code>, <code>ymd_hms()</code>, <code>dmy_hm()</code>, <code>make_datetime()</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb827"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">today</span><span class="op">(</span><span class="op">)</span>   <span class="co"># the output depends on when you run it</span></span></code></pre></div>
+<pre><code>## [1] "2026-12-16"</code></pre>
+<div class="sourceCode" id="cb829"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">now</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "2026-12-16T10:42:44"</code></pre>
+<div class="sourceCode" id="cb831"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="fu">today</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "Date"</code></pre>
+<div class="sourceCode" id="cb833"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="fu">now</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "character"</code></pre>
+<div class="sourceCode" id="cb835"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">ymd</span><span class="op">(</span><span class="st">"2025-10-24"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># days since 1970-01-01</span></span></code></pre></div>
+<pre><code>## [1] 20385</code></pre>
+<p>Use a date when the time of day doesn’t matter, and a date-time when it does. Calculations work the way you expect:
+<code>ymd("2025-10-27") - ymd("2025-10-24")</code> is 3 days.</p>
+</div>
+<div id="parse-dates" class="section level2" number="14.2">
+<h2>
+<span class="header-section-number">14.2</span> Parsing dates and times<a class="anchor" aria-label="anchor" href="#parse-dates"><i class="fas fa-link"></i></a>
+</h2>
+<div id="drug-test-data" class="section level3" number="14.2.1">
 <h3>
-<span class="header-section-number">13.1.1</span> Parsing character data<a class="anchor" aria-label="anchor" href="#parsing-character-data"><i class="fas fa-link"></i></a>
+<span class="header-section-number">14.2.1</span> The example data<a class="anchor" aria-label="anchor" href="#drug-test-data"><i class="fas fa-link"></i></a>
 </h3>
-<p>When working in a lab you will often encounter time-measured data. For instance, growth curves, animal behavior observations etc.</p>
-<p>The tidyverse package <code>lubridate</code> can help you with that. It is quite an expensive package; only the bare essentials will be dealt with here. For a bit more complete overview have a look at the <a href="graphics/lubridate.pdf">cheat sheet</a>.</p>
-<p>A small fictitious dataset will be used here to explore some of the concepts. It can be found in file <code>data/time_series_drug_test.txt</code>.</p>
-<div class="sourceCode" id="cb780"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="st">"data/time_series_drug_test.txt"</span>, </span>
-<span>                 header <span class="op">=</span> <span class="cn">T</span>,</span>
-<span>                 sep <span class="op">=</span> <span class="st">";"</span>,</span>
-<span>                 as.is <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="va">ts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">ts</span><span class="op">)</span></span>
-<span><span class="va">ts</span></span></code></pre></div>
-<pre><code>## # A tibble: 48 × 5
-##   subject date       time  control response
-##   &lt;fct&gt;   &lt;chr&gt;      &lt;chr&gt; &lt;fct&gt;      &lt;int&gt;
-## 1 S001    29/12/2019 07:44 n              2
-## 2 S001    29/12/2019 12:06 n             68
-## 3 S001    29/12/2019 17:28 n            112
-## 4 S001    29/12/2019 22:01 n             82
-## 5 S001    30/12/2019 07:22 n             63
-## 6 S001    30/12/2019 12:05 n             57
-## # ℹ 42 more rows</code></pre>
-<p>If you simply want to show the timeseries as a plot, the date and time columns need to be combined first. The tidyr package has <code>unite()</code>, or do it with <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code></p>
-<div class="sourceCode" id="cb782"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu">unite</span><span class="op">(</span><span class="st">"date_time"</span>, <span class="va">date</span>, <span class="va">time</span>, sep <span class="op">=</span> <span class="st">"T"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## # A tibble: 3 × 4
-##   subject date_time        control response
-##   &lt;fct&gt;   &lt;chr&gt;            &lt;fct&gt;      &lt;int&gt;
-## 1 S001    29/12/2019T07:44 n              2
-## 2 S001    29/12/2019T12:06 n             68
-## 3 S001    29/12/2019T17:28 n            112</code></pre>
-<p>As you can see, the original data columns are lost in this operation. Using <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code> and <code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code> does keep them intact however. I will take this approach because I want the old columns for demonstration purposes.</p>
-<div class="sourceCode" id="cb784"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op">&lt;-</span> <span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>date_time <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">time</span>, sep<span class="op">=</span><span class="st">" "</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">ts</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## # A tibble: 3 × 6
-##   subject date       time  control response date_time       
-##   &lt;fct&gt;   &lt;chr&gt;      &lt;chr&gt; &lt;fct&gt;      &lt;int&gt; &lt;chr&gt;           
-## 1 S001    29/12/2019 07:44 n              2 29/12/2019 07:44
-## 2 S001    29/12/2019 12:06 n             68 29/12/2019 12:06
-## 3 S001    29/12/2019 17:28 n            112 29/12/2019 17:28</code></pre>
-<p>Let’s reshuffle. I like it when my dependent variable comes last.</p>
-<div class="sourceCode" id="cb786"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op">&lt;-</span> <span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">subject</span>, <span class="va">date</span>, <span class="va">time</span>, <span class="va">date_time</span>, <span class="va">control</span>, <span class="va">response</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">ts</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## # A tibble: 3 × 6
-##   subject date       time  date_time        control response
-##   &lt;fct&gt;   &lt;chr&gt;      &lt;chr&gt; &lt;chr&gt;            &lt;fct&gt;      &lt;int&gt;
-## 1 S001    29/12/2019 07:44 29/12/2019 07:44 n              2
-## 2 S001    29/12/2019 12:06 29/12/2019 12:06 n             68
-## 3 S001    29/12/2019 17:28 29/12/2019 17:28 n            112</code></pre>
-<p>If I attempt to plot the response over time for each of the subjects I get into trouble:</p>
-<div class="sourceCode" id="cb788"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">ts</span>, </span>
-<span>       mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">date</span>, y <span class="op">=</span> <span class="va">response</span>, linetype <span class="op">=</span> <span class="va">subject</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="DAVuR_files/figure-html/lubridate-ggplot-1.png" width="672"></div>
-<p>Also, when I would like to calculate something like the change per hour in response level over the different measurements this would be difficult indeed. Take a minute to think about this. Do you know any technique in base R that you’ve encountered so far that supports this?<br>
-Actually there are some functions in baser R that can do this, but we’ll stick to the tidyverse.</p>
-<p>So this is the area of the <code>lubridate</code> package. I included a <code><a href="https://lubridate.tidyverse.org">library(lubridate)</a></code> statement at the top of this document so that’s not needed anymore.</p>
-<p>Let’s start with reading in date and time variables. There are many dedicated (wrapper) functions for reading date and time data. The <code>date</code> variable has the format “<strong>D</strong>ay/<strong>M</strong>onth/<strong>Y</strong>ear” so the function <code>dmy()</code> should be fine here:</p>
-<div class="sourceCode" id="cb789"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op">&lt;-</span> <span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu">dmy</span><span class="op">(</span><span class="va">ts</span><span class="op">$</span><span class="va">date</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## # A tibble: 3 × 6
-##   subject date       time  date_time        control response
-##   &lt;fct&gt;   &lt;date&gt;     &lt;chr&gt; &lt;chr&gt;            &lt;fct&gt;      &lt;int&gt;
-## 1 S001    2019-12-29 07:44 29/12/2019 07:44 n              2
-## 2 S001    2019-12-29 12:06 29/12/2019 12:06 n             68
-## 3 S001    2019-12-29 17:28 29/12/2019 17:28 n            112</code></pre>
-<p>As you can see, the type has changed into <code>date</code>. Let’s try the plot again:</p>
-<div class="sourceCode" id="cb791"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">ts</span>, </span>
-<span>       mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">date</span>, y <span class="op">=</span> <span class="va">response</span>, linetype <span class="op">=</span> <span class="va">subject</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="DAVuR_files/figure-html/lubridate-mutate-3-1.png" width="672"></div>
-<p>Now we’re getting somewhere. The times are not taken into account yet, so it is simply mapped to 00:00 hours on that day. Also, we’re not really interested in the specific date, we want to know the change from T = 0. We’ll get to that.</p>
-<p>Parsing time is the same as parsing the date, we have an “<strong>H</strong>our:<strong>M</strong>inute” format so the function to take is <code>hm()</code> (there is also an <code>hms()</code>):</p>
-<div class="sourceCode" id="cb792"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">hm</span><span class="op">(</span><span class="va">ts</span><span class="op">$</span><span class="va">time</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
-<pre><code>## [1] "7H 44M 0S"  "12H 6M 0S"  "17H 28M 0S" "22H 1M 0S"  "7H 22M 0S"</code></pre>
-<p>And yes, there is also an <code>dmy_hm()</code> function:</p>
-<div class="sourceCode" id="cb794"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="va">ts</span><span class="op">$</span><span class="va">date_time</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span></code></pre></div>
-<pre><code>## [1] "2019-12-29 07:44:00 UTC" "2019-12-29 12:06:00 UTC"
-## [3] "2019-12-29 17:28:00 UTC" "2019-12-29 22:01:00 UTC"
-## [5] "2019-12-30 07:22:00 UTC"</code></pre>
-<p>As long as the format is not too esoteric, lubridate will figure out the separator quite well.</p>
-<p>If you want full control -or simply want to remember only one or two functions- you could take either one of <code>fast_strptime()</code> or <code>parse_date_time()</code>. Both take a <strong><em>format string</em></strong> as argument: a string in which you specify the way your date-time character data are structured The most used symbols are these (although you should really also look at the help page):</p>
+<p>File <code>data/time_series_drug_test.txt</code> contains a (fictitious) drug test: 12 subjects, of which 4 controls, were
+measured four times a day for four days, in the Netherlands.</p>
+<div class="sourceCode" id="cb837"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/time_series_drug_test.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">drug_test</span></span></code></pre></div>
+<pre><code>## # A tibble: 192 × 5
+##   subject date       time   control response
+##   &lt;chr&gt;   &lt;chr&gt;      &lt;time&gt; &lt;chr&gt;      &lt;dbl&gt;
+## 1 S001    24/10/2025 07:22  y              0
+## 2 S001    24/10/2025 12:45  y             11
+## 3 S001    24/10/2025 17:32  y             39
+## 4 S001    24/10/2025 22:19  y             32
+## 5 S001    25/10/2025 07:07  y              0
+## 6 S001    25/10/2025 12:46  y             21
+## # ℹ 186 more rows</code></pre>
+<p>readr has recognised <code>time</code> as a time of day (<code>&lt;time&gt;</code>), but read <code>date</code> as text (<code>&lt;chr&gt;</code>): readr recognises dates
+automatically only in the international notation year-month-day (2025-10-24), and this file uses day/month/year.</p>
+</div>
+<div id="ymd-functions" class="section level3" number="14.2.2">
+<h3>
+<span class="header-section-number">14.2.2</span> The <code>ymd()</code> family<a class="anchor" aria-label="anchor" href="#ymd-functions"><i class="fas fa-link"></i></a>
+</h3>
+<p>The names of the lubridate parsing functions describe the order of the parts: <code>y</code> year, <code>m</code> month, <code>d</code> day,
+<code>h</code> hour, <code>m</code> minute, <code>s</code> second. The separators (<code>/</code>, <code>-</code>, <code>.</code>, space) don’t matter:</p>
+<div class="sourceCode" id="cb839"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">dmy</span><span class="op">(</span><span class="st">"24/10/2025"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-24"</code></pre>
+<div class="sourceCode" id="cb841"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ymd</span><span class="op">(</span><span class="st">"2025-10-24"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-24"</code></pre>
+<div class="sourceCode" id="cb843"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">mdy</span><span class="op">(</span><span class="st">"October 24, 2025"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-24"</code></pre>
+<div class="sourceCode" id="cb845"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:22"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-24 07:22:00 UTC"</code></pre>
+<div class="sourceCode" id="cb847"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ymd_hms</span><span class="op">(</span><span class="st">"2025-10-24 07:22:31"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-24 07:22:31 UTC"</code></pre>
+<p>Text that doesn’t fit the order becomes <code>NA</code>, with a warning (“failed to parse”). Always check for that.</p>
+<p>The drug test data has the date and the time in two columns. Paste them together and parse the result. The <code>time</code>
+column is printed with seconds (<code>"24/10/2025 07:22:00"</code>), so the function is <code>dmy_hms()</code>. The time zone (<code>tz</code>) is
+explained in section <a href="date-time.html#time-zones">14.3</a>:</p>
+<div class="sourceCode" id="cb849"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="va">drug_test</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>date <span class="op">=</span> <span class="fu">dmy</span><span class="op">(</span><span class="va">date</span><span class="op">)</span>,</span>
+<span>         date_time <span class="op">=</span> <span class="fu">dmy_hms</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">time</span><span class="op">)</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Warning: There was 1 warning in `mutate()`.
+## ℹ In argument: `date_time = dmy_hms(paste(date, time), tz =
+##   "Europe/Amsterdam")`.
+## Caused by warning:
+## ! All formats failed to parse. No formats found.</code></pre>
+<p>Oops: <code>date</code> was changed first, so <code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code> now gets the new <code>date</code> in the notation 2025-10-24, and <code>dmy_hms()</code>
+fails: all <code>date_time</code> values are <code>NA</code>. Within <code>mutate()</code>, every new column is available to the next one.
+Parse the date-time first:</p>
+<div class="sourceCode" id="cb851"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/time_series_drug_test.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>date_time <span class="op">=</span> <span class="fu">dmy_hms</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">time</span><span class="op">)</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span>,</span>
+<span>         date <span class="op">=</span> <span class="fu">dmy</span><span class="op">(</span><span class="va">date</span><span class="op">)</span>,</span>
+<span>         group <span class="op">=</span> <span class="fu">if_else</span><span class="op">(</span><span class="va">control</span> <span class="op">==</span> <span class="st">"y"</span>, <span class="st">"control"</span>, <span class="st">"treated"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">subject</span>, <span class="va">group</span>, <span class="va">date</span>, <span class="va">date_time</span>, <span class="va">response</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">drug_test</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 5
+##   subject group   date       date_time           response
+##   &lt;chr&gt;   &lt;chr&gt;   &lt;date&gt;     &lt;dttm&gt;                 &lt;dbl&gt;
+## 1 S001    control 2025-10-24 2025-10-24 07:22:00        0
+## 2 S001    control 2025-10-24 2025-10-24 12:45:00       11
+## 3 S001    control 2025-10-24 2025-10-24 17:32:00       39</code></pre>
+<p><code>hm("07:22")</code> and <code>hms()</code> parse a time of day without a date; the result is a <em>period</em> (section <a href="date-time.html#time-spans">14.5</a>),
+not a point in time.</p>
+</div>
+<div id="parse-date-time" class="section level3" number="14.2.3">
+<h3>
+<span class="header-section-number">14.2.3</span> <code>parse_date_time()</code>: several formats<a class="anchor" aria-label="anchor" href="#parse-date-time"><i class="fas fa-link"></i></a>
+</h3>
+<p>When a column has dates in more than one format, or you want to give the format exactly, use <code>parse_date_time()</code>.
+Its argument <code>orders</code> takes one or more formats, written with these letters:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="47%">
+<col width="52%">
+</colgroup>
+<thead><tr class="header">
+<th>Letter</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>Y</code>, <code>y</code>
+</td>
+<td>year with century (2025), without century (25)</td>
+</tr>
+<tr class="even">
+<td><code>m</code></td>
+<td>month as a number (1–12)</td>
+</tr>
+<tr class="odd">
+<td>
+<code>b</code>, <code>B</code>
+</td>
+<td>month name, abbreviated (Oct) or full (October), in English</td>
+</tr>
+<tr class="even">
+<td><code>d</code></td>
+<td>day of the month (1–31)</td>
+</tr>
+<tr class="odd">
+<td><code>H</code></td>
+<td>hour (0–23); <code>I</code> hour (1–12) together with <code>p</code> for AM/PM</td>
+</tr>
+<tr class="even">
+<td><code>M</code></td>
+<td>minute</td>
+</tr>
+<tr class="odd">
+<td><code>S</code></td>
+<td>second</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb853"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mixed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"24/10/2025 07:22"</span>, <span class="st">"2025-10-24 12:45"</span>, <span class="st">"24 Oct 2025 17:32"</span><span class="op">)</span></span>
+<span><span class="fu">parse_date_time</span><span class="op">(</span><span class="va">mixed</span>, orders <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"dmy HM"</span>, <span class="st">"ymd HM"</span><span class="op">)</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-24 07:22:00 CEST" "2025-10-24 12:45:00 CEST"
+## [3] "2025-10-24 17:32:00 CEST"</code></pre>
+<p>In base R and in readr, a format is written with <code>%</code> signs: <code>"%d/%m/%Y %H:%M"</code> (see <code><a href="https://rdrr.io/r/base/strptime.html">?strptime</a></code>).</p>
+</div>
+<div id="make-date" class="section level3" number="14.2.4">
+<h3>
+<span class="header-section-number">14.2.4</span> Building dates from parts<a class="anchor" aria-label="anchor" href="#make-date"><i class="fas fa-link"></i></a>
+</h3>
+<p>When year, month and day are in separate columns, <code>make_date()</code> builds the date, and <code>make_datetime()</code> a date-time.
+The built-in <code>airquality</code> data has the columns <code>Month</code> and <code>Day</code> of the year 1973:</p>
+<div class="sourceCode" id="cb855"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">airquality</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>date <span class="op">=</span> <span class="fu">make_date</span><span class="op">(</span>year <span class="op">=</span> <span class="fl">1973</span>, month <span class="op">=</span> <span class="va">Month</span>, day <span class="op">=</span> <span class="va">Day</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   Ozone Solar.R Wind Temp Month Day       date
+## 1    41     190  7.4   67     5   1 1973-05-01
+## 2    36     118  8.0   72     5   2 1973-05-02
+## 3    12     149 12.6   74     5   3 1973-05-03</code></pre>
+</div>
+<div id="readr-dates" class="section level3" number="14.2.5">
+<h3>
+<span class="header-section-number">14.2.5</span> Parsing while reading<a class="anchor" aria-label="anchor" href="#readr-dates"><i class="fas fa-link"></i></a>
+</h3>
+<p>readr can parse dates while reading, when you give the format with <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_date()</a></code> (or <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_datetime()</a></code>, <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_time()</a></code>):</p>
+<div class="sourceCode" id="cb857"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/time_series_drug_test.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>           col_types <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/cols.html">cols</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_date</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"%d/%m/%Y"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 5
+##   subject date       time   control response
+##   &lt;chr&gt;   &lt;date&gt;     &lt;time&gt; &lt;chr&gt;      &lt;dbl&gt;
+## 1 S001    2025-10-24 07:22  y              0
+## 2 S001    2025-10-24 12:45  y             11
+## 3 S001    2025-10-24 17:32  y             39</code></pre>
+<p>Dates in the ISO notation (2025-10-24, 2025-10-24 07:22:00) are recognised automatically.</p>
+</div>
+</div>
+<div id="time-zones" class="section level2" number="14.3">
+<h2>
+<span class="header-section-number">14.3</span> Time zones and summer time<a class="anchor" aria-label="anchor" href="#time-zones"><i class="fas fa-link"></i></a>
+</h2>
+<p>A date-time is a moment in time. The same moment has a different clock time in Amsterdam, London and New York. That is
+why a date-time has a time zone. The lubridate parsing functions use <strong>UTC</strong> (Coordinated Universal Time, the time
+zone of Greenwich without summer time) unless you give <code>tz =</code>. Time zones have names such as <code>"Europe/Amsterdam"</code>,
+<code>"America/New_York"</code> and <code>"UTC"</code>; <code><a href="https://rdrr.io/r/base/timezones.html">OlsonNames()</a></code> lists them all.</p>
+<p>For dates alone, time zones don’t matter. For date-times measured in a country with summer time, they do. In the
+Netherlands, summer time ended on Sunday 26 October 2025: at 03:00 the clocks were set back to 02:00. So the night of
+25 to 26 October lasted one hour longer. The drug test spans that night. Compare the time between the last measurement
+of 25 October and the first of 26 October, parsed in UTC and in the Dutch time zone:</p>
+<div class="sourceCode" id="cb859"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">evening</span> <span class="op">&lt;-</span> <span class="st">"25/10/2025 22:19"</span></span>
+<span><span class="va">morning</span> <span class="op">&lt;-</span> <span class="st">"26/10/2025 07:07"</span></span>
+<span><span class="fu">dmy_hm</span><span class="op">(</span><span class="va">morning</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="va">evening</span><span class="op">)</span>                                                 <span class="co"># UTC: wrong</span></span></code></pre></div>
+<pre><code>## Time difference of 8.8 hours</code></pre>
+<div class="sourceCode" id="cb861"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="va">morning</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="va">evening</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span>  <span class="co"># right</span></span></code></pre></div>
+<pre><code>## Time difference of 9.8 hours</code></pre>
+<p>In UTC the extra hour is missing. So: when you calculate time spans with local clock times, give the local time zone.</p>
+<p>Two functions change the time zone of a date-time:</p>
 <ul>
 <li>
-<strong><code>b</code></strong> or <strong><code>B</code></strong> Abbreviated or full month name in the current locale. The C parser currently understands only English month names.</li>
+<code>with_tz(x, tz)</code>: the <em>same moment</em>, shown on the clock of another time zone;</li>
 <li>
-<strong><code>d</code></strong> Day of the month as decimal number (01–31 or 0–31)</li>
-<li>
-<strong><code>H</code></strong> Hours as decimal number (00–24 or 0–24).</li>
-<li>
-<strong><code>I</code></strong> Hours as decimal number (01–12 or 1–12).</li>
-<li>
-<strong><code>m</code></strong> Month as decimal number (01–12 or 1–12).</li>
-<li>
-<strong><code>M</code></strong> Minute as decimal number (00–59 or 0–59).</li>
-<li>
-<strong><code>p</code></strong> AM/PM indicator in the locale. Normally used in conjunction with I and not with H.</li>
-<li>
-<strong><code>S</code></strong> Second as decimal number (00–61 or 0–61).</li>
-<li>
-<strong><code>y</code></strong> Year without century (00–99 or 0–99). In parse_date_time() also matches year with century (Y format).</li>
-<li>
-<strong><code>Y</code></strong> Year with century.</li>
+<code>force_tz(x, tz)</code>: the <em>same clock time</em>, in another time zone, so a different moment. Use it to correct a date-time
+that was parsed with the wrong time zone.</li>
 </ul>
-<p>Function <code>parse_date_time()</code> is the most lenient of the two with respect to the <strong><em>format string</em></strong>:</p>
-<div class="sourceCode" id="cb796"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">parse_date_time</span><span class="op">(</span><span class="va">ts</span><span class="op">$</span><span class="va">date_time</span>, <span class="st">"d.m-y H:M"</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span> <span class="co">##doesn't care I have a typo in my format string</span></span></code></pre></div>
-<pre><code>## [1] "2019-12-29 07:44:00 UTC" "2019-12-29 12:06:00 UTC"
-## [3] "2019-12-29 17:28:00 UTC" "2019-12-29 22:01:00 UTC"
-## [5] "2019-12-30 07:22:00 UTC"</code></pre>
-<div class="sourceCode" id="cb798"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op">&lt;-</span> <span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>date_time <span class="op">=</span> <span class="fu">parse_date_time</span><span class="op">(</span><span class="va">ts</span><span class="op">$</span><span class="va">date_time</span>, <span class="st">"d/m/y H:M"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">ts</span>, <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## # A tibble: 3 × 6
-##   subject date       time  date_time           control response
-##   &lt;fct&gt;   &lt;date&gt;     &lt;chr&gt; &lt;dttm&gt;              &lt;fct&gt;      &lt;int&gt;
-## 1 S001    2019-12-29 07:44 2019-12-29 07:44:00 n              2
-## 2 S001    2019-12-29 12:06 2019-12-29 12:06:00 n             68
-## 3 S001    2019-12-29 17:28 2019-12-29 17:28:00 n            112</code></pre>
-<p>The <code>fast_strptime()</code> is much more picky, but much faster. You specify the date(-time) format using<code>%</code> sign together with one of the symbols listed above:</p>
-<div class="sourceCode" id="cb800"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">fast_strptime</span><span class="op">(</span><span class="st">'29/12/2019 07:44'</span>, <span class="st">'%d/%m/%Y %H:%M'</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] "2019-12-29 07:44:00 UTC"</code></pre>
-<div class="sourceCode" id="cb802"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## When in tibble context, you need to set `lt = F`...</span></span>
-<span><span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>date_time <span class="op">=</span> <span class="fu">fast_strptime</span><span class="op">(</span><span class="va">date_time</span>, <span class="st">'%d/%m/%Y %H:%M'</span>, lt <span class="op">=</span> <span class="cn">F</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>I think sticking to the first will suffice.</p>
+<div class="sourceCode" id="cb863"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measured</span> <span class="op">&lt;-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="va">evening</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span></span>
+<span><span class="va">measured</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-25 22:19:00 CEST"</code></pre>
+<div class="sourceCode" id="cb865"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">with_tz</span><span class="op">(</span><span class="va">measured</span>, <span class="st">"UTC"</span><span class="op">)</span>     <span class="co"># 22:19 in Amsterdam (summer time) is 20:19 UTC</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-25 20:19:00 UTC"</code></pre>
+<div class="sourceCode" id="cb867"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">force_tz</span><span class="op">(</span><span class="va">measured</span>, <span class="st">"UTC"</span><span class="op">)</span>    <span class="co"># 22:19 UTC: another moment</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-25 22:19:00 UTC"</code></pre>
 </div>
-<div id="current-time" class="section level3" number="13.1.2">
-<h3>
-<span class="header-section-number">13.1.2</span> Current time<a class="anchor" aria-label="anchor" href="#current-time"><i class="fas fa-link"></i></a>
-</h3>
-<p>The functions <code>today()</code> and <code>now()</code> are your friends.</p>
-<div class="sourceCode" id="cb803"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">##output will vary!</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"the day is "</span>, <span class="fu">today</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] "the day is  2024-03-25"</code></pre>
-<div class="sourceCode" id="cb805"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"and to be really exact: "</span>, <span class="fu">now</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] "and to be really exact:  2024-03-25 10:45:46"</code></pre>
-</div>
-<div id="getting-elements-from-date-time-objects" class="section level3" number="13.1.3">
-<h3>
-<span class="header-section-number">13.1.3</span> Getting elements from date-time objects<a class="anchor" aria-label="anchor" href="#getting-elements-from-date-time-objects"><i class="fas fa-link"></i></a>
-</h3>
-<p>Once you have the date-time object processed, you can look at the individual elements.</p>
-<p>There are -again- many functions related to this. Have a look at the <a href="graphics/lubridate.pdf">cheat sheet</a> for details. Here are the most-used components:</p>
-<ul>
-<li>
-<strong><code>date(x)</code></strong> Date component leaving the time out.</li>
-<li>
-<strong><code>year(x)</code></strong> The year.</li>
-<li>
-<strong><code>month(x, label, abbr)</code></strong> The month. When called without other argument, you get the month number (e.g. 2). With the <code>label = TRUE</code> argument you will get text (e.g. Feb) and <code>abbr = FALSE</code> you get the full name of the month (February).</li>
-<li>
-<strong><code>day(x)</code></strong> The day of the month.</li>
-<li>
-<strong><code>wday(x,label,abbr)</code></strong> The day of week. Label and abbr behaves the same as with <code>month()</code>.</li>
-<li>
-<strong><code>hour(x)</code></strong> The hour</li>
-<li>
-<strong><code>minute(x)</code></strong> Minutes.</li>
-<li>
-<strong><code>second(x)</code></strong> Seconds.</li>
-<li>
-<strong><code>week(x)</code></strong> Week of the year.</li>
-</ul>
-<p>A use case demonstration: On what days were the samples taken of the times series used so far?</p>
-<div class="sourceCode" id="cb807"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span>day_of_week <span class="op">=</span> <span class="fu">wday</span><span class="op">(</span><span class="va">date_time</span>, label<span class="op">=</span><span class="cn">T</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>sample_count <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co"># or, shorter</span></span>
-<span><span class="co">#ts %&gt;% group_by(day_of_week = wday(date_time, label=T)) %&gt;% tally()</span></span></code></pre></div>
-<pre><code>## # A tibble: 2 × 2
-##   day_of_week sample_count
-##   &lt;ord&gt;              &lt;int&gt;
-## 1 Sun                   24
-## 2 Mon                   24</code></pre>
-<p>What was the mean response on the different times of the day:</p>
-<div class="sourceCode" id="cb809"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span>hour_of_day <span class="op">=</span> <span class="fu">hour</span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">response</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div id="date-components" class="section level2" number="14.4">
+<h2>
+<span class="header-section-number">14.4</span> Parts of a date-time<a class="anchor" aria-label="anchor" href="#date-components"><i class="fas fa-link"></i></a>
+</h2>
+<p>These functions extract a part of a date or date-time:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="20%">
+<col width="16%">
+<col width="62%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Result</th>
+<th>Example for 2025-10-24 07:22</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>date(x)</code></td>
+<td>the date, without the time</td>
+<td>2025-10-24</td>
+</tr>
+<tr class="even">
+<td><code>year(x)</code></td>
+<td>the year</td>
+<td>2025</td>
+</tr>
+<tr class="odd">
+<td>
+<code>month(x)</code>, <code>month(x, label = TRUE)</code>
+</td>
+<td>the month as a number, or as an (ordered) factor; <code>abbr = FALSE</code> for the full name</td>
+<td>10, Oct</td>
+</tr>
+<tr class="even">
+<td><code>day(x)</code></td>
+<td>the day of the month</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td><code>wday(x, label = TRUE)</code></td>
+<td>the day of the week; <code>week_start = 1</code> starts the week on Monday</td>
+<td>Fri</td>
+</tr>
+<tr class="even">
+<td><code>yday(x)</code></td>
+<td>the day of the year</td>
+<td>297</td>
+</tr>
+<tr class="odd">
+<td><code>week(x)</code></td>
+<td>the week of the year</td>
+<td>43</td>
+</tr>
+<tr class="even">
+<td>
+<code>hour(x)</code>, <code>minute(x)</code>, <code>second(x)</code>
+</td>
+<td>hour, minute, second</td>
+<td>7, 22, 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use them inside <code>mutate()</code>, <code>summarise()</code> or <code>count()</code>. On which days of the week were the samples taken, and what was
+the mean response per time of day for the control and treated subjects? One response is missing, so <code>na.rm = TRUE</code>:</p>
+<div class="sourceCode" id="cb869"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">count</span><span class="op">(</span><span class="va">drug_test</span>, day <span class="op">=</span> <span class="fu">wday</span><span class="op">(</span><span class="va">date_time</span>, label <span class="op">=</span> <span class="cn">TRUE</span>, week_start <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 4 × 2
-##   hour_of_day  mean
-##         &lt;int&gt; &lt;dbl&gt;
-## 1           7  19.8
-## 2          12  41.5
-## 3          17  68.8
-## 4          22  52</code></pre>
-<p>And when split over the control/treatment group as well:</p>
-<div class="sourceCode" id="cb811"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">control</span>, hour_of_day <span class="op">=</span> <span class="fu">hour</span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">response</span><span class="op">)</span>,</span>
-<span>              n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## `summarise()` has grouped output by 'control'. You can override using the
-## `.groups` argument.</code></pre>
-<pre><code>## # A tibble: 8 × 4
-## # Groups:   control [2]
-##   control hour_of_day  mean     n
-##   &lt;fct&gt;         &lt;int&gt; &lt;dbl&gt; &lt;int&gt;
-## 1 n                 7  31       6
-## 2 n                12  60       6
-## 3 n                17  97       6
-## 4 n                22  65.5     6
-## 5 y                 7   6.5     6
-## 6 y                12  20.5     6
-## 7 y                17  42.5     6
-## 8 y                22  34.5     6</code></pre>
-<p>Finally, let’s close off with a plot</p>
-<div class="sourceCode" id="cb814"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">ts</span>, </span>
-<span>       mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">date_time</span>, y <span class="op">=</span> <span class="va">response</span>, color <span class="op">=</span> <span class="va">subject</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="DAVuR_files/figure-html/lubridate-hour-3-1.png" width="672"></div>
-<p>As practice, you could try to generate a response plot like this where subjects 1 to 3 have corrected values based on the non-treated group.</p>
+##   day       n
+##   &lt;ord&gt; &lt;int&gt;
+## 1 Mon      48
+## 2 Fri      48
+## 3 Sat      48
+## 4 Sun      48</code></pre>
+<div class="sourceCode" id="cb871"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>hour <span class="op">=</span> <span class="fu">hour</span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>mean_response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">response</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">hour</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">group</span>, values_from <span class="op">=</span> <span class="va">mean_response</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 3
+##    hour control treated
+##   &lt;int&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+## 1     7    3.69    7.31
+## 2    12   17.2    53.6 
+## 3    17   34.4    93.9 
+## 4    22   25      74.7</code></pre>
 </div>
-<div id="calculations-with-date-time" class="section level3" number="13.1.4">
+<div id="time-spans" class="section level2" number="14.5">
+<h2>
+<span class="header-section-number">14.5</span> Time spans<a class="anchor" aria-label="anchor" href="#time-spans"><i class="fas fa-link"></i></a>
+</h2>
+<div id="difftime" class="section level3" number="14.5.1">
 <h3>
-<span class="header-section-number">13.1.4</span> Calculations with date-time<a class="anchor" aria-label="anchor" href="#calculations-with-date-time"><i class="fas fa-link"></i></a>
+<span class="header-section-number">14.5.1</span> Differences between date-times<a class="anchor" aria-label="anchor" href="#difftime"><i class="fas fa-link"></i></a>
 </h3>
-<p>The example below shows the most basic calculation: the difference between two date-time objects.</p>
-<div class="sourceCode" id="cb815"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ts</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">subject</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">subject</span>, <span class="va">date_time</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>lagged <span class="op">=</span> <span class="fu">lag</span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span>, </span>
-<span>           diff <span class="op">=</span> <span class="va">date_time</span> <span class="op">-</span> <span class="va">lagged</span><span class="op">)</span> </span></code></pre></div>
-<pre><code>## # A tibble: 48 × 4
-## # Groups:   subject [6]
-##   subject date_time           lagged              diff      
-##   &lt;fct&gt;   &lt;dttm&gt;              &lt;dttm&gt;              &lt;drtn&gt;    
-## 1 S001    2019-12-29 07:44:00 NA                    NA hours
-## 2 S001    2019-12-29 12:06:00 2019-12-29 07:44:00 4.37 hours
-## 3 S001    2019-12-29 17:28:00 2019-12-29 12:06:00 5.37 hours
-## 4 S001    2019-12-29 22:01:00 2019-12-29 17:28:00 4.55 hours
-## 5 S001    2019-12-30 07:22:00 2019-12-29 22:01:00 9.35 hours
-## 6 S001    2019-12-30 12:05:00 2019-12-30 07:22:00 4.72 hours
-## # ℹ 42 more rows</code></pre>
-<p>You can define periods, durations and work with time intervals. However, this is outside the scope of this course.
-For this more advanced time math you should refer to the cheat sheet or the official docs.</p>
+<p>Subtracting two date-times gives a <code>difftime</code>: a number with a unit. R chooses the unit itself, depending on the size of
+the difference:</p>
+<div class="sourceCode" id="cb873"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:22"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:07"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Time difference of 15 mins</code></pre>
+<div class="sourceCode" id="cb875"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 22:19"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:07"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Time difference of 15.2 hours</code></pre>
+<div class="sourceCode" id="cb877"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"27/10/2025 22:19"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:07"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Time difference of 3.63 days</code></pre>
+<div class="attention">
+<p>The unit of a <code>difftime</code> changes with its size: minutes, hours, days. In a column of differences all values get the
+same unit, but in another dataset it may be another unit. Always convert a difference to a number in a fixed unit:
+<code>time_length(x, unit = "hour")</code> (units: <code>"second"</code>, <code>"minute"</code>, <code>"hour"</code>, <code>"day"</code>, <code>"week"</code>, …)
+or, in base R, <code>as.numeric(x, units = "hours")</code>.</p>
+</div>
+<p>The time since the first measurement of each subject, in hours, and the time since the previous measurement:</p>
+<div class="sourceCode" id="cb879"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="va">drug_test</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">subject</span>, <span class="va">date_time</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>hours <span class="op">=</span> <span class="fu">time_length</span><span class="op">(</span><span class="va">date_time</span> <span class="op">-</span> <span class="fu">first</span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span>, unit <span class="op">=</span> <span class="st">"hour"</span><span class="op">)</span>,</span>
+<span>         since_previous <span class="op">=</span> <span class="fu">time_length</span><span class="op">(</span><span class="va">date_time</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lag.html">lag</a></span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span>, unit <span class="op">=</span> <span class="st">"hour"</span><span class="op">)</span>,</span>
+<span>         .by <span class="op">=</span> <span class="va">subject</span><span class="op">)</span></span>
+<span><span class="va">drug_test</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">subject</span> <span class="op">==</span> <span class="st">"S001"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">date_time</span>, <span class="va">hours</span>, <span class="va">since_previous</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 16 × 3
+##   date_time           hours since_previous
+##   &lt;dttm&gt;              &lt;dbl&gt;          &lt;dbl&gt;
+## 1 2025-10-24 07:22:00  0             NA   
+## 2 2025-10-24 12:45:00  5.38           5.38
+## 3 2025-10-24 17:32:00 10.2            4.78
+## 4 2025-10-24 22:19:00 15.0            4.78
+## 5 2025-10-25 07:07:00 23.8            8.8 
+## 6 2025-10-25 12:46:00 29.4            5.65
+## # ℹ 10 more rows</code></pre>
+<p>The night of 25 to 26 October is one hour longer than the other nights (section <a href="date-time.html#time-zones">14.3</a>).</p>
+<p>The response over time, with a line per subject:</p>
+<div class="sourceCode" id="cb881"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">drug_test</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">hours</span>, y <span class="op">=</span> <span class="va">response</span>, group <span class="op">=</span> <span class="va">subject</span>, color <span class="op">=</span> <span class="va">group</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Hours since the first measurement"</span>, y <span class="op">=</span> <span class="st">"Response"</span>, color <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:time-series-plot"></span>
+<img src="DAVuR_files/figure-html/time-series-plot-1.png" alt="Response over time, one line per subject, colored by group." width="90%"><p class="caption">
+Figure 14.1: Response over time, one line per subject, colored by group.
+</p>
+</div>
+</div>
+<div id="durations-periods" class="section level3" number="14.5.2">
+<h3>
+<span class="header-section-number">14.5.2</span> Durations and periods<a class="anchor" aria-label="anchor" href="#durations-periods"><i class="fas fa-link"></i></a>
+</h3>
+<p>To add time to a date-time, lubridate has two kinds of time spans:</p>
+<ul>
+<li>
+<strong><em>durations</em></strong> are an exact number of seconds: <code>dseconds()</code>, <code>dminutes()</code>, <code>dhours()</code>, <code>ddays()</code>, <code>dweeks()</code>;</li>
+<li>
+<strong><em>periods</em></strong> are units on the calendar and the clock: <code>seconds()</code>, <code>minutes()</code>, <code>hours()</code>, <code>days()</code>, <code>weeks()</code>,
+<code><a href="https://rdrr.io/r/base/weekday.POSIXt.html">months()</a></code>, <code>years()</code>.</li>
+</ul>
+<p>Usually they give the same result, but not when summer time starts or ends in between, or for months and years
+(which have different lengths):</p>
+<div class="sourceCode" id="cb882"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">noon</span> <span class="op">&lt;-</span> <span class="fu">ymd_hm</span><span class="op">(</span><span class="st">"2025-10-25 12:00"</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span></span>
+<span><span class="va">noon</span> <span class="op">+</span> <span class="fu">ddays</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>   <span class="co"># exactly 24 hours later: 11:00, because the night was one hour longer</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-26 11:00:00 CET"</code></pre>
+<div class="sourceCode" id="cb884"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">noon</span> <span class="op">+</span> <span class="fu">days</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>    <span class="co"># the next day at the same clock time: 12:00</span></span></code></pre></div>
+<pre><code>## [1] "2025-10-26 12:00:00 CET"</code></pre>
+<div class="sourceCode" id="cb886"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ymd</span><span class="op">(</span><span class="st">"2025-01-31"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/weekday.POSIXt.html">months</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>   <span class="co"># 31 February doesn't exist: NA</span></span></code></pre></div>
+<pre><code>## [1] NA</code></pre>
+<p>Use periods for “the same time tomorrow” or “one month later”, durations for “exactly 24 hours later”.
+For a time span between two specific moments, lubridate also has <em>intervals</em> (<code>interval(start, end)</code>); see <code>?interval</code>.</p>
+</div>
+</div>
+<div id="date-time-base-r" class="section level2" number="14.6">
+<h2>
+<span class="header-section-number">14.6</span> Base R date-time functions<a class="anchor" aria-label="anchor" href="#date-time-base-r"><i class="fas fa-link"></i></a>
+</h2>
+<p>You will meet the base R functions in other code. Note that a format with <code>%</code> signs is required when the text is not
+in the ISO notation:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="57%">
+<col width="42%">
+</colgroup>
+<thead><tr class="header">
+<th>lubridate</th>
+<th>base R</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>ymd("2025-10-24")</code></td>
+<td><code>as.Date("2025-10-24")</code></td>
+</tr>
+<tr class="even">
+<td><code>dmy("24/10/2025")</code></td>
+<td><code>as.Date("24/10/2025", format = "%d/%m/%Y")</code></td>
+</tr>
+<tr class="odd">
+<td><code>dmy_hm("24/10/2025 07:22", tz = "Europe/Amsterdam")</code></td>
+<td><code>as.POSIXct("24/10/2025 07:22", format = "%d/%m/%Y %H:%M", tz = "Europe/Amsterdam")</code></td>
+</tr>
+<tr class="even">
+<td><code>make_date(year, month, day)</code></td>
+<td><code>as.Date(paste(year, month, day, sep = "-"))</code></td>
+</tr>
+<tr class="odd">
+<td>
+<code>today()</code>, <code>now()</code>
+</td>
+<td>
+<code><a href="https://rdrr.io/r/base/Sys.time.html">Sys.Date()</a></code>, <code><a href="https://rdrr.io/r/base/Sys.time.html">Sys.time()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>
+<code>year(x)</code>, <code>month(x)</code>, <code>hour(x)</code>
+</td>
+<td>
+<code>as.numeric(format(x, "%Y"))</code>, <code>"%m"</code>, <code>"%H"</code>
+</td>
+</tr>
+<tr class="odd">
+<td>
+<code>wday(x, label = TRUE)</code>, <code>month(x, label = TRUE)</code>
+</td>
+<td>
+<code>weekdays(x)</code>, <code>months(x)</code> (as text)</td>
+</tr>
+<tr class="even">
+<td><code>time_length(y - x, unit = "hour")</code></td>
+<td><code>as.numeric(difftime(y, x, units = "hours"))</code></td>
+</tr>
+<tr class="odd">
+<td><code>with_tz(x, "UTC")</code></td>
+<td>
+<code>format(x, tz = "UTC")</code> (as text)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code><a href="https://rdrr.io/r/base/format.html">format()</a></code> works on both and is the way to show a date-time as text in any layout:</p>
+<div class="sourceCode" id="cb888"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="fu">ymd_hm</span><span class="op">(</span><span class="st">"2025-10-24 07:22"</span><span class="op">)</span>, <span class="st">"%A %d %B %Y, %H:%M"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "Friday 24 October 2025, 07:22"</code></pre>
+</div>
+<div id="date-time-key-points" class="section level2" number="14.7">
+<h2>
+<span class="header-section-number">14.7</span> Key points<a class="anchor" aria-label="anchor" href="#date-time-key-points"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<ul>
+<li>A <code>Date</code> has no time; a date-time (<code>POSIXct</code>) is a moment, with a time zone.</li>
+<li>Parse text with the function whose name gives the order: <code>dmy()</code>, <code>ymd()</code>, <code>dmy_hm()</code>, <code>ymd_hms()</code>; for several
+formats <code>parse_date_time(x, orders = c("dmy HM", "ymd HM"))</code>. Check for <code>NA</code>s (“failed to parse”).</li>
+<li>Separate columns: <code>make_date()</code>, <code>make_datetime()</code>, or <code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code> and parse. While reading:
+<code>col_date(format = "%d/%m/%Y")</code>.</li>
+<li>lubridate parses in UTC unless you give <code>tz = "Europe/Amsterdam"</code>; give the local time zone when you calculate with
+local clock times. <code>with_tz()</code>: same moment, other clock; <code>force_tz()</code>: same clock, other moment.</li>
+<li>Parts: <code>year()</code>, <code>month()</code>, <code>day()</code>, <code>wday()</code>, <code>hour()</code>, <code>minute()</code>; <code>label = TRUE</code> for names.</li>
+<li>A difference of date-times has a varying unit: convert it with <code>time_length(x, unit = "hour")</code>.</li>
+<li>Durations (<code>ddays()</code>) are exact seconds, periods (<code>days()</code>, <code><a href="https://rdrr.io/r/base/weekday.POSIXt.html">months()</a></code>) follow the calendar.</li>
+<li>Base R: <code><a href="https://rdrr.io/r/base/as.Date.html">as.Date()</a></code>, <code>as.POSIXct(format = )</code>, <code><a href="https://rdrr.io/r/base/format.html">format()</a></code>, <code><a href="https://rdrr.io/r/base/difftime.html">difftime()</a></code>, <code><a href="https://rdrr.io/r/base/Sys.time.html">Sys.time()</a></code>.</li>
+</ul>
+</div>
 
 </div>
 </div>
-</div>
   <div class="chapter-nav">
-<div class="prev"><a href="ggplot2-adv.html"><span class="header-section-number">12</span> Package ggplot2 revisited</a></div>
-<div class="next"><a href="eda-1.html"><span class="header-section-number">14</span> Exploratory Data Analysis I</a></div>
+<div class="prev"><a href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></div>
+<div class="next"><a href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#date-time"><span class="header-section-number">13</span> Working with date-time data</a></li>
+<li><a class="nav-link" href="#date-time"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="nav-link" href="#date-types"><span class="header-section-number">14.1</span> Dates and date-times</a></li>
 <li>
-<a class="nav-link" href="#the-lubridate-package"><span class="header-section-number">13.1</span> The lubridate package</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#parsing-character-data"><span class="header-section-number">13.1.1</span> Parsing character data</a></li>
-<li><a class="nav-link" href="#current-time"><span class="header-section-number">13.1.2</span> Current time</a></li>
-<li><a class="nav-link" href="#getting-elements-from-date-time-objects"><span class="header-section-number">13.1.3</span> Getting elements from date-time objects</a></li>
-<li><a class="nav-link" href="#calculations-with-date-time"><span class="header-section-number">13.1.4</span> Calculations with date-time</a></li>
+<a class="nav-link" href="#parse-dates"><span class="header-section-number">14.2</span> Parsing dates and times</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#drug-test-data"><span class="header-section-number">14.2.1</span> The example data</a></li>
+<li><a class="nav-link" href="#ymd-functions"><span class="header-section-number">14.2.2</span> The ymd() family</a></li>
+<li><a class="nav-link" href="#parse-date-time"><span class="header-section-number">14.2.3</span> parse_date_time(): several formats</a></li>
+<li><a class="nav-link" href="#make-date"><span class="header-section-number">14.2.4</span> Building dates from parts</a></li>
+<li><a class="nav-link" href="#readr-dates"><span class="header-section-number">14.2.5</span> Parsing while reading</a></li>
 </ul>
 </li>
+<li><a class="nav-link" href="#time-zones"><span class="header-section-number">14.3</span> Time zones and summer time</a></li>
+<li><a class="nav-link" href="#date-components"><span class="header-section-number">14.4</span> Parts of a date-time</a></li>
+<li>
+<a class="nav-link" href="#time-spans"><span class="header-section-number">14.5</span> Time spans</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#difftime"><span class="header-section-number">14.5.1</span> Differences between date-times</a></li>
+<li><a class="nav-link" href="#durations-periods"><span class="header-section-number">14.5.2</span> Durations and periods</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#date-time-base-r"><span class="header-section-number">14.6</span> Base R date-time functions</a></li>
+<li><a class="nav-link" href="#date-time-key-points"><span class="header-section-number">14.7</span> Key points</a></li>
 </ul>
 
       <div class="book-extra">
         <ul class="list-unstyled">
-          
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/14-date-time.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/14-date-time.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
         </ul>
 </div>
     </nav>
@@ -374,7 +706,7 @@ For this more advanced time math you should refer to the cheat sheet or the offi
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2024-03-25.</p>
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

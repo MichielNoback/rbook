@@ -4,27 +4,56 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Chapter 17 Packages | Data Analysis and Visualization using R</title>
+<title>Chapter 17 Packages and renv | Data Analysis and Visualization using R</title>
 <meta name="author" content="Michiel Noback">
-<meta name="description" content="Until now, you have probably installed and imported many R packages, but one of them your own. There are two main reasons why you would create your own packages: You want to reuse some functions...">
-<meta name="generator" content="bookdown 0.29 with bs4_book()">
-<meta property="og:title" content="Chapter 17 Packages | Data Analysis and Visualization using R">
+<meta name="description" content="In this chapter you will learn when it is worth putting your own functions in a package; the development cycle of a package with usethis and devtools: create, write and document a function, add...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 17 Packages and renv | Data Analysis and Visualization using R">
 <meta property="og:type" content="book">
-<meta property="og:description" content="Until now, you have probably installed and imported many R packages, but one of them your own. There are two main reasons why you would create your own packages: You want to reuse some functions...">
+<meta property="og:description" content="In this chapter you will learn when it is worth putting your own functions in a package; the development cycle of a package with usethis and devtools: create, write and document a function, add...">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Chapter 17 Packages | Data Analysis and Visualization using R">
-<meta name="twitter:description" content="Until now, you have probably installed and imported many R packages, but one of them your own. There are two main reasons why you would create your own packages: You want to reuse some functions...">
+<meta name="twitter:title" content="Chapter 17 Packages and renv | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn when it is worth putting your own functions in a package; the development cycle of a package with usethis and devtools: create, write and document a function, add...">
 <!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
-<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.4.2/transition.js"></script><script src="libs/bs3compat-0.4.2/tabs.js"></script><script src="libs/bs3compat-0.4.2/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
-<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/htmlwidgets-1.6.1/htmlwidgets.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
-<script src="libs/datatables-binding-0.27/datatables.js"></script><link href="libs/dt-core-1.12.1/css/jquery.dataTables.min.css" rel="stylesheet">
-<link href="libs/dt-core-1.12.1/css/jquery.dataTables.extra.css" rel="stylesheet">
-<script src="libs/dt-core-1.12.1/js/jquery.dataTables.min.js"></script><link href="libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
-<script src="libs/crosstalk-1.2.0/js/crosstalk.min.js"></script><script src="libs/plotly-binding-4.10.4/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
-<script src="libs/plotly-main-2.11.1/plotly-latest.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
   </style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -51,343 +80,424 @@
 <li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
 <li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
 <li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
-<li><a class="" href="complex-datatypes-and-file-reading.html"><span class="header-section-number">4</span> Complex Datatypes and File Reading</a></li>
-<li><a class="" href="ggplot2.html"><span class="header-section-number">5</span> Basics of the ggplot2 package</a></li>
-<li><a class="" href="built-in-functions.html"><span class="header-section-number">6</span> Built-in Functions</a></li>
-<li><a class="" href="flow-control-and-scripting.html"><span class="header-section-number">7</span> Flow control and scripting</a></li>
-<li><a class="" href="tidyr.html"><span class="header-section-number">8</span> Tidying dataframes using Package tidyr</a></li>
-<li><a class="" href="mangling.html"><span class="header-section-number">9</span> Old school data mangling</a></li>
-<li><a class="" href="dplyr.html"><span class="header-section-number">10</span> Data mangling with dplyr</a></li>
-<li><a class="" href="regex.html"><span class="header-section-number">11</span> Text processing with regex</a></li>
-<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">12</span> Package ggplot2 revisited</a></li>
-<li><a class="" href="date-time.html"><span class="header-section-number">13</span> Working with date-time data</a></li>
-<li><a class="" href="eda-1.html"><span class="header-section-number">14</span> Exploratory Data Analysis I</a></li>
-<li><a class="" href="eda-2.html"><span class="header-section-number">15</span> Exploratory Data Analysis II</a></li>
-<li><a class="" href="adding-interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
-<li><a class="active" href="packages.html"><span class="header-section-number">17</span> Packages</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="active" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
 <li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
 <li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
 </ul>
 
         <div class="book-extra">
-          
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
         </div>
       </nav>
 </div>
   </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="packages" class="section level1" number="17">
 <h1>
-<span class="header-section-number">17</span> Packages<a class="anchor" aria-label="anchor" href="#packages"><i class="fas fa-link"></i></a>
+<span class="header-section-number">17</span> Packages and renv<a class="anchor" aria-label="anchor" href="#packages"><i class="fas fa-link"></i></a>
 </h1>
-<p>Until now, you have probably installed and imported many R packages, but one of them your own.<br>
-There are two main reasons why you would create your own packages:</p>
-<ol style="list-style-type: decimal">
-<li>You want to reuse some functions in multiple projects that you work on.</li>
-<li>You want to share functions and data with a wider community, maybe with FAIR science in mind.</li>
-</ol>
-<p>This chapter outlines the basic workflow for creating, developing, documenting and deploying your package.<br>
-For a real in-depth discussion, you should read the excellent free e-Book <a href="https://r-pkgs.org/">R Packages</a> by Wickham and Bryan.</p>
-<div id="prerequisites" class="section level2" number="17.1">
-<h2>
-<span class="header-section-number">17.1</span> Prerequisites<a class="anchor" aria-label="anchor" href="#prerequisites"><i class="fas fa-link"></i></a>
-</h2>
-<p>You need the following packages to get started with developing your own package:</p>
-<ol style="list-style-type: decimal">
-<li>
-<code>devtools</code> which itself loads some other packages as well.</li>
-<li><code>usethis</code></li>
-</ol>
+<div class="info">
+<p><strong>In this chapter you will learn</strong></p>
+<ul>
+<li>when it is worth putting your own functions in a package;</li>
+<li>the development cycle of a package with <code>usethis</code> and <code>devtools</code>: create, write and document a function, add data,
+check and test, share;</li>
+<li>how to keep the package versions of a project reproducible with <code>renv</code>.</li>
+</ul>
 </div>
-<div id="setting-up" class="section level2" number="17.2">
+<p>This is an optional chapter: a short introduction. The free book <a href="https://r-pkgs.org/">R Packages</a> by Hadley Wickham
+and Jennifer Bryan covers everything in depth; each section below links to the chapter of that book where you can
+read more.</p>
+<p>Until now you have installed and used many packages, but none of your own. There are two main reasons to make one:</p>
+<ol style="list-style-type: decimal">
+<li>you want to reuse your functions in several projects, instead of copying them around;</li>
+<li>you want to share functions and data with others, for instance to make your research reproducible (FAIR science).</li>
+</ol>
+<p>A package is also the best way to document and test your functions. The example in this chapter is a small package
+<code>demopackage</code> with one function, which plots bacterial growth curves, and one dataset.</p>
+<div id="create-package" class="section level2" number="17.1">
 <h2>
-<span class="header-section-number">17.2</span> Setting up<a class="anchor" aria-label="anchor" href="#setting-up"><i class="fas fa-link"></i></a>
+<span class="header-section-number">17.1</span> Creating a package<a class="anchor" aria-label="anchor" href="#create-package"><i class="fas fa-link"></i></a>
 </h2>
-<p>The <code>usethis</code> package has a convenience method to create a new package:</p>
-<div class="sourceCode" id="cb932"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/create_package.html">create_package</a></span><span class="op">(</span><span class="st">"demopackage"</span><span class="op">)</span></span></code></pre></div>
-<p>Note: I use the package name prefix with two colons (<code>package::function()</code>) in this tutorial in
-order to make it clear which package I the function resides in. It is not mandatory.</p>
-<p>The above command will create a new directory with the following structure:</p>
+<p>You need two packages for package development: <code>devtools</code> (which builds, documents, checks and installs packages)
+and <code>usethis</code> (which creates files and settings for you):</p>
+<div class="sourceCode" id="cb999"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"devtools"</span>, <span class="st">"usethis"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="https://usethis.r-lib.org/reference/create_package.html">usethis::create_package()</a></code> creates a new package in a new folder and opens it as an RStudio project:</p>
+<div class="sourceCode" id="cb1000"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/create_package.html">create_package</a></span><span class="op">(</span><span class="st">"~/projects/demopackage"</span><span class="op">)</span></span></code></pre></div>
+<p>In this chapter functions are written with their package (<code><a href="https://usethis.r-lib.org/reference/create_package.html">usethis::create_package()</a></code>), to make clear where each
+function comes from. You can also load the packages with <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> (in the console, not in package code).</p>
+<p>The new folder contains:</p>
 <pre><code>demopackage/
     .gitignore
-    .Rbuildignore
-    demopackage.Rproj
-    DESCRIPTION
-    NAMESPACE
-    R/</code></pre>
-<p>The <code>DESCRIPTION</code> file contains metadata about your package, such as the name, version,
-dependencies, and so on:</p>
-<pre><code>Package: demopackage
-Title: What the Package Does (One Line, Title Case)
-Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"),
-           comment = c(ORCID = "YOUR-ORCID-ID"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3</code></pre>
-<p>The <code>NAMESPACE</code> file is used to define which functions are exported from your package.</p>
-<pre><code># Generated by roxygen2: do not edit by hand</code></pre>
-<p>The <code>R/</code> directory is where you will put your R code.
-The other files.folders are auto-generated and not interesting for now.</p>
+    .Rbuildignore        files that are not part of the built package
+    demopackage.Rproj    the RStudio project
+    DESCRIPTION          metadata: name, version, authors, dependencies
+    NAMESPACE            what the package exports (written for you; don't edit it)
+    R/                   the R code</code></pre>
+<p>Open <code>DESCRIPTION</code> and fill in the title, the description and the authors. Choose a license with a usethis function,
+for instance <code>usethis::use_mit_license("Your Name")</code>; it writes the license files and the <code>License:</code> field.
+See the chapter “The Whole Game” of R Packages for a complete first package.</p>
 </div>
-<div id="demo-data" class="section level2" number="17.3">
+<div id="package-function" class="section level2" number="17.2">
 <h2>
-<span class="header-section-number">17.3</span> Demo data<a class="anchor" aria-label="anchor" href="#demo-data"><i class="fas fa-link"></i></a>
+<span class="header-section-number">17.2</span> A function and its documentation<a class="anchor" aria-label="anchor" href="#package-function"><i class="fas fa-link"></i></a>
 </h2>
-<p>Many packages come with demo data that can be used to test the package.<br>
-I think it always a good idea to include some demo data in the package, also for my own development cycle,
-so let’s start with that.</p>
-<p><strong>step 1</strong> Create folders <code>data/</code> and <code>/data-raw/</code> in the package folder. Also add <code>data-raw</code> to the <code>.Rbuildignore</code> file:</p>
-<pre><code>^demopackage\.Rproj$
-^\.Rproj\.user$
-data-raw</code></pre>
-<p><strong>step 2</strong> Create a new R script called <code>DATASET.R</code> in the <code>data-raw/</code> directory .</p>
-<p>Contents of <code>DATASET.R</code>:</p>
-<div class="sourceCode" id="cb937"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">create_demo_data</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">time_mins</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">16</span>, <span class="fl">32</span>, <span class="fl">48</span>, <span class="fl">64</span>, <span class="fl">80</span>, <span class="fl">96</span>, <span class="fl">112</span>, <span class="fl">128</span>, <span class="fl">144</span>, <span class="fl">160</span><span class="op">)</span></span>
-<span>    <span class="va">OD600_A1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.023</span>, <span class="fl">0.035</span>, <span class="fl">0.059</span>, <span class="fl">0.099</span>, <span class="fl">0.167</span>, <span class="fl">0.256</span>, <span class="fl">0.349</span>, <span class="fl">0.491</span>, <span class="fl">0.684</span>, <span class="fl">0.821</span>, <span class="fl">0.916</span><span class="op">)</span></span>
-<span>    <span class="va">OD600_A2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.022</span>, <span class="fl">0.031</span>, <span class="fl">0.062</span>, <span class="fl">0.103</span>, <span class="fl">0.174</span>, <span class="fl">0.263</span>, <span class="fl">0.358</span>, <span class="fl">0.508</span>, <span class="fl">0.691</span>, <span class="fl">0.826</span>, <span class="fl">0.927</span><span class="op">)</span></span>
-<span></span>
-<span>    <span class="va">OD600_B1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.023</span>, <span class="fl">0.022</span>, <span class="fl">0.027</span>, <span class="fl">0.051</span>, <span class="fl">0.074</span>, <span class="fl">0.099</span>, <span class="fl">0.123</span>, <span class="fl">0.178</span>, <span class="fl">0.263</span>, <span class="fl">0.341</span>, <span class="fl">0.382</span><span class="op">)</span></span>
-<span>    <span class="va">OD600_B2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.018</span>, <span class="fl">0.019</span>, <span class="fl">0.024</span>, <span class="fl">0.047</span>, <span class="fl">0.067</span>, <span class="fl">0.085</span>, <span class="fl">0.109</span>, <span class="fl">0.165</span>, <span class="fl">0.243</span>, <span class="fl">0.308</span>, <span class="fl">0.342</span><span class="op">)</span></span>
-<span></span>
-<span>    <span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>minutes <span class="op">=</span> <span class="va">time_mins</span>,</span>
-<span>                       OD600_control_A <span class="op">=</span> <span class="va">OD600_A1</span>,</span>
-<span>                       OD600_control_B <span class="op">=</span> <span class="va">OD600_A2</span>,</span>
-<span>                       OD600_agentX_A <span class="op">=</span> <span class="va">OD600_B1</span>,</span>
-<span>                       OD600_agentX_B <span class="op">=</span> <span class="va">OD600_B2</span><span class="op">)</span></span>
-<span></span>
-<span>    <span class="va">growth_data</span> <span class="op">&lt;-</span> <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">data</span>,</span>
-<span>                       cols <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">5</span>,</span>
-<span>                       names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"condition"</span>, <span class="st">"duplo"</span><span class="op">)</span>,</span>
-<span>                       names_pattern <span class="op">=</span> <span class="st">"OD600_(control|agentX)_(A|B)"</span>,</span>
-<span>                       values_to <span class="op">=</span> <span class="st">"OD600"</span><span class="op">)</span></span>
-<span></span>
-<span>    <span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/use_data.html">use_data</a></span><span class="op">(</span><span class="va">growth_data</span>, overwrite<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="fu">create_demo_data</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Step 3</strong> Run the above script in the console of RStudio.</p>
-<p>Note the call of <code>usethis::use_data(growth_data, overwrite=TRUE)</code> at the end of the function.
-This takes care of creating the <code>growth_data.rda</code> R data object in <code>data/</code> that will be published with you package.</p>
-<p>I used the <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">tidyr::pivot_longer</a></code> function to transform the data from wide to long format.</p>
-<p>Run <code><a href="https://devtools.r-lib.org/reference/load_all.html">devtools::load_all()</a></code> in the console of RStudio to load the package into the current R session.
-Output will be something like:</p>
-<pre><code>ℹ Loading demopackage
-✔ Saving 'growth_data' to 'data/growth_data.rda'
-• Document your data (see 'https://r-pkgs.org/data.html')</code></pre>
-<p><strong>Do not ignore warnings!</strong> The warning about documenting your data is important.</p>
-<p>Now, when you type in the console <code>growth_data</code>, or <code><a href="https://rdrr.io/pkg/demopackage/man/growth_data.html">demopackage::growth_data</a></code>,
-you will see the data object printed to the console.</p>
-<pre><code># A tibble: 44 × 4
-   minutes condition duplo OD600
-     &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt; &lt;dbl&gt;
- 1       0 control   A     0.023
- 2       0 control   B     0.022
- 3       0 agentX    A     0.023
- 4       0 agentX    B     0.018
- 5      16 control   A     0.035
- 6      16 control   B     0.031
- 7      16 agentX    A     0.022
- 8      16 agentX    B     0.019
- 9      32 control   A     0.059
-10      32 control   B     0.062
-# ℹ 34 more rows
-# ℹ Use `print(n = ...)` to see more rows</code></pre>
-<p>You may have noticed the <code>• Document your data (see 'https://r-pkgs.org/data.html')</code>
-in the <code>load_all()</code> output above.
-Let’s proceed with that, following the guidelines mentioned in the link.</p>
-<p>First, create a new R script in the <code>R/</code> directory called <code>data.R</code>.<br>
-In it, put the documentation of your dataset, followed by its -quoted- name:</p>
-<div class="sourceCode" id="cb940"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#' Demo bacterial growth data</span></span>
-<span><span class="co">#'</span></span>
-<span><span class="co">#' A small fictitious dataset with duplo's for two conditions of growth medium.</span></span>
-<span><span class="co">#'</span></span>
-<span><span class="co">#' @format ## `growth_data`</span></span>
-<span><span class="co">#' A data frame with 44 rows and 4 columns:</span></span>
-<span><span class="co">#' \describe{</span></span>
-<span><span class="co">#'   \item{minutes}{Minutes elapsed since T0}</span></span>
-<span><span class="co">#'   \item{condition}{Growth condition; a control and a medium additive}</span></span>
-<span><span class="co">#'   \item{duplo}{Duplo A or B}</span></span>
-<span><span class="co">#'   \item{OD600}{The OD600, or Optical Density measured at 600 nm wavelength}</span></span>
-<span><span class="co">#' }</span></span>
-<span><span class="co">#' @details</span></span>
-<span><span class="co">#' Additional details...</span></span>
-<span><span class="co">#'</span></span>
-<span><span class="st">"growth_data"</span></span></code></pre></div>
-<p>The documentation is written in Roxygen2 format, which is a way to write documentation in the source code of your package.
-The <code>roxygen2</code> package will parse this and create the documentation for you.<br>
-The <code>@export</code> tag at the end is used to indicate that this dataset is meant to be used by the users of your package.</p>
-<p>To make this available, we first call <code><a href="https://devtools.r-lib.org/reference/document.html">devtools::document()</a></code> and then type <code>?growth_data</code> in the console to see the documentation.
-It looks like this:</p>
-<div class="float">
-<img src="figures/growth_data_help.png" alt="growth_data_help.png"><div class="figcaption">growth_data_help.png</div>
-</div>
-<p>Your package folder now has an additional folder <code>man</code> with a file <code>growth_data.Rd</code> in it;
-the same documentation, but now in Latex format. This is the file that contains the documentation
-that you just wrote.<br>
-Here is the current status of the project folder.</p>
-<pre><code>demopackage/
-    .gitignore
-    .Rbuildignore
-    demopackage.Rproj
-    DESCRIPTION
-    NAMESPACE
-    data/
-        growth_data.rda
-    data-raw/
-        DATASET.R
-    man/
-        growth_data.Rd
-    R/
-        data.R</code></pre>
-</div>
-<div id="writing-functions" class="section level2" number="17.4">
-<h2>
-<span class="header-section-number">17.4</span> Writing functions<a class="anchor" aria-label="anchor" href="#writing-functions"><i class="fas fa-link"></i></a>
-</h2>
-<p>Let’s add some functionality to the package.<br>
-A warning: Do not use <code><a href="https://rdrr.io/r/base/library.html">library(package)</a></code> statements in your package scripts; they should be dealt with in another way.</p>
-<p>Create a new R script in the <code>R/</code> directory called <code>plot_growth_curves.R</code>.
-In it, put the following function:</p>
-<div class="sourceCode" id="cb942"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">plot_growth_curves</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">growth_data</span>, <span class="va">add_smoother</span><span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">plt</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">growth_data</span>,</span>
-<span>                           mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">minutes</span>,</span>
-<span>                                         y <span class="op">=</span> <span class="va">OD600</span>,</span>
-<span>                                         linetype <span class="op">=</span> <span class="va">duplo</span>,</span>
-<span>                                         shape <span class="op">=</span> <span class="va">duplo</span>,</span>
-<span>                                         color <span class="op">=</span> <span class="va">condition</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>           <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>           <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
-<span>    <span class="kw">if</span> <span class="op">(</span><span class="va">add_smoother</span><span class="op">)</span> <span class="op">{</span></span>
-<span>        <span class="va">plt</span> <span class="op">&lt;-</span> <span class="va">plt</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>se <span class="op">=</span> <span class="cn">F</span>, formula <span class="op">=</span> <span class="st">'y ~ x'</span>, method <span class="op">=</span> <span class="st">"loess"</span><span class="op">)</span></span>
-<span>    <span class="op">}</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">plt</span><span class="op">)</span></span>
+<p><code>usethis::use_r("plot_growth_curves")</code> creates the file <code>R/plot_growth_curves.R</code>. Put the function in it:</p>
+<div class="sourceCode" id="cb1002"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plot_growth_curves</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">growth_data</span>, <span class="va">add_smoother</span> <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">plt</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">growth_data</span>,</span>
+<span>                         mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">minutes</span>, y <span class="op">=</span> <span class="va">OD600</span>,</span>
+<span>                                                colour <span class="op">=</span> <span class="va">condition</span>, shape <span class="op">=</span> <span class="va">duplo</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time (minutes)"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="kw">if</span> <span class="op">(</span><span class="va">add_smoother</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="va">plt</span> <span class="op">&lt;-</span> <span class="va">plt</span> <span class="op">+</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>linetype <span class="op">=</span> <span class="va">duplo</span><span class="op">)</span>,</span>
+<span>                                      method <span class="op">=</span> <span class="st">"loess"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="op">}</span></span>
+<span>  <span class="va">plt</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p>and don’t forget to add the dependency on the two tidyverse packages in the <code>DESCRIPTION</code> file:</p>
-<pre><code>Imports: 
-    tidyr,
-    ggplot2</code></pre>
-<p>In this example, I always use the <code>ggplot::</code> prefix. This is the easiest way to use dependencies.
-If you don’t want this (because it is a bit verbose), you can use <code>importFrom</code> in the <code>NAMESPACE</code> file.
-See details for this in the <a href="https://r-pkgs.org/">R Packages</a> book.</p>
-<p>Now, after <code><a href="https://devtools.r-lib.org/reference/load_all.html">devtools::load_all()</a></code> we can use the package function:</p>
-<div class="sourceCode" id="cb944"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">demopackage</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/demopackage/man/plot_growth_curves.html">plot_growth_curves</a></span><span class="op">(</span><span class="fu">demopackage</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/demopackage/man/growth_data.html">growth_data</a></span><span class="op">)</span></span>
-<span><span class="co">#OR</span></span>
-<span><span class="fu">plot_growth_curves</span><span class="op">(</span><span class="va">growth_data</span><span class="op">)</span></span></code></pre></div>
-<p>Let’s finish with the function documentation:</p>
-<div class="sourceCode" id="cb945"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#' Plot bacterial growth data</span></span>
-<span><span class="co">#'</span></span>
-<span><span class="co">#' Plots bacterial growth curves with duplos and multiple conditions.</span></span>
-<span><span class="co">#'</span></span>
-<span><span class="co">#' @param growth_data A tibble of data frame in long format, similar to the growth_data demo table of this package.</span></span>
-<span><span class="co">#' @param add_smoother A logical indicating whether to add a smoother to the plot.</span></span>
-<span><span class="co">#' @returns Nothing</span></span>
-<span><span class="co">#' @examples</span></span>
-<span><span class="co">#' plot_growth_curves(growth_data)</span></span>
-<span><span class="co">#' plot_growth_curves(growth_data, add_smoother = TRUE)</span></span>
-<span><span class="co">#' @details</span></span>
-<span><span class="co">#' Additional details...</span></span>
-<span><span class="co">#'</span></span>
-<span><span class="co">#' @export</span></span></code></pre></div>
-<p>Finally, run <code><a href="https://devtools.r-lib.org/reference/document.html">devtools::document()</a></code> and <code><a href="https://devtools.r-lib.org/reference/load_all.html">devtools::load_all()</a></code> to test the function and its documentation.</p>
-<div class="float">
-<img src="figures/growth_data_plot.png" alt="growth_data_plot.png"><div class="figcaption">growth_data_plot.png</div>
-</div>
-<p>I know, this smoother is not the most appropriate fit for this type of data, but couldn’t be bothered
-to find a better one for this example.</p>
-<p>Finally, let’s update the <code>DESCRIPTION</code> file with the new function and its documentation:
-The DESCRIPTION file should now look something like this:</p>
-<pre><code>Package: demopackage
-Title: A package for plotting bacterial growth curves.
-Version: 0.0.1.000
-Authors@R: 
-    person("Michiel", "Noback", , "michiel.noback@example.com", role = c("aut", "cre"))
-Description: A package for plotting bacteria growth curves in a user-friendly way.
-License: `use_mit_license()`
-Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3
-Imports: 
-    tidyr,
-    ggplot2
-Depends: 
-    R (&gt;= 2.10)
-LazyData: true</code></pre>
-<p>and the NAMESPACE file should look like this (DON’T EDIT THIS FILE BY HAND):</p>
-<pre><code># Generated by roxygen2: do not edit by hand
-
-export(plot_growth_curves)</code></pre>
-<p>The dataset <code>growth_data</code> is not present in the NAMESPACE file. Datasets are dealt with in a different way by R.</p>
-</div>
-<div id="publish-the-package" class="section level2" number="17.5">
-<h2>
-<span class="header-section-number">17.5</span> Publish the package<a class="anchor" aria-label="anchor" href="#publish-the-package"><i class="fas fa-link"></i></a>
-</h2>
-<p>If you want to share your package with the world, you can publish it on GitHub, or on CRAN.</p>
-<p>CRAN has a lot of rules and guidelines that you need to follow; I won’t go into that here.</p>
-<p>For GitHub, you can use the <code><a href="https://usethis.r-lib.org/reference/use_github.html">usethis::use_github()</a></code> function, but I prefer to take matters in my own hands.</p>
-<p>These are the steps:</p>
-<ol style="list-style-type: decimal">
-<li>Add a <code>.gitignore</code> file to your package folder with <code><a href="https://usethis.r-lib.org/reference/use_git_ignore.html">usethis::use_git_ignore()</a></code>. It should have the entries <code>.Rproj.user</code>, <code>*.Rproj</code> and <code>.Rhistory</code>
-</li>
-<li>Init a github repository in your package folder with <code>git init</code>.</li>
-<li>Create a new repository on GitHub (in my case <a href="https://github.com/MichielNoback/R-demo-package">https://github.com/MichielNoback/R-demo-package</a>).</li>
-<li>Add the remote with <code>git remote add origin</code> and the URL of your repository.</li>
-<li>Add a Readme.md; you can create a stub file with <code><a href="https://usethis.r-lib.org/reference/use_readme_rmd.html">usethis::use_readme_md()</a></code>. Don’t forget to edit it!</li>
+<p>Three rules for code in a package:</p>
+<ul>
 <li>
-<code>git add</code>, <code>git commit</code> and <code>git push</code> to the remote.</li>
-</ol>
-<p>Here is the final status of the project folder.</p>
+<strong>never use <code><a href="https://rdrr.io/r/base/library.html">library()</a></code></strong> in package code. Declare the packages you use as dependencies with
+<code>usethis::use_package("ggplot2")</code>, which adds them to the <code>Imports:</code> field of <code>DESCRIPTION</code>, and call their functions
+with <code>package::function()</code>;</li>
+<li>
+<strong>return a value</strong> instead of printing it. This function returns the ggplot, so users can add layers or save it;</li>
+<li>
+<strong>don’t change the user’s settings</strong> (options, working directory) without restoring them.</li>
+</ul>
+<p><code><a href="https://devtools.r-lib.org/reference/load_all.html">devtools::load_all()</a></code> (Ctrl/Cmd + Shift + L) loads the package as if it were installed, so you can try the function in
+the console. Change the code, <code>load_all()</code> again, try again: that is the development cycle.</p>
+<div id="roxygen" class="section level3" number="17.2.1">
+<h3>
+<span class="header-section-number">17.2.1</span> Documentation with roxygen<a class="anchor" aria-label="anchor" href="#roxygen"><i class="fas fa-link"></i></a>
+</h3>
+<p>The help page of a function is written in comments above the function, with special <code>#'</code> lines (the <em>roxygen</em>
+format). Each <code>@tag</code> starts a part of the help page:</p>
+<div class="sourceCode" id="cb1003"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1003-1"><a href="packages.html#cb1003-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Plot bacterial growth curves</span></span>
+<span id="cb1003-2"><a href="packages.html#cb1003-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb1003-3"><a href="packages.html#cb1003-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' Plots OD600 against time, coloured by condition, with a different symbol per duplo.</span></span>
+<span id="cb1003-4"><a href="packages.html#cb1003-4" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb1003-5"><a href="packages.html#cb1003-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param growth_data A data frame in long format with the columns `minutes`,</span></span>
+<span id="cb1003-6"><a href="packages.html#cb1003-6" aria-hidden="true" tabindex="-1"></a><span class="co">#'   `condition`, `duplo` and `OD600`, like [growth_data].</span></span>
+<span id="cb1003-7"><a href="packages.html#cb1003-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param add_smoother Add a smoothed line per condition and duplo? Default `FALSE`.</span></span>
+<span id="cb1003-8"><a href="packages.html#cb1003-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @returns A ggplot object.</span></span>
+<span id="cb1003-9"><a href="packages.html#cb1003-9" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb1003-10"><a href="packages.html#cb1003-10" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
+<span id="cb1003-11"><a href="packages.html#cb1003-11" aria-hidden="true" tabindex="-1"></a><span class="co">#' plot_growth_curves(growth_data)</span></span>
+<span id="cb1003-12"><a href="packages.html#cb1003-12" aria-hidden="true" tabindex="-1"></a><span class="co">#' plot_growth_curves(growth_data, add_smoother = TRUE)</span></span>
+<span id="cb1003-13"><a href="packages.html#cb1003-13" aria-hidden="true" tabindex="-1"></a>plot_growth_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(growth_data, <span class="at">add_smoother =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb1003-14"><a href="packages.html#cb1003-14" aria-hidden="true" tabindex="-1"></a>  ...</span></code></pre></div>
+<p><code>@export</code> makes the function available to the users of the package; functions without it are internal helpers.
+<code><a href="https://devtools.r-lib.org/reference/document.html">devtools::document()</a></code> (Ctrl/Cmd + Shift + D) turns the comments into a help file <code>man/plot_growth_curves.Rd</code> and
+updates <code>NAMESPACE</code>. Then <code>?plot_growth_curves</code> shows the help page. In RStudio, <em>Code → Insert Roxygen Skeleton</em> writes
+the tags for you. More in the chapter “Function documentation” of R Packages.</p>
+</div>
+</div>
+<div id="package-data" class="section level2" number="17.3">
+<h2>
+<span class="header-section-number">17.3</span> Data in a package<a class="anchor" aria-label="anchor" href="#package-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>Many packages come with data, for examples and tests. <code>usethis::use_data_raw("growth_data")</code> creates the script
+<code>data-raw/growth_data.R</code> for the code that makes the dataset (the folder is not part of the built package). Here it
+makes a tidy table from a few measured series:</p>
+<div class="sourceCode" id="cb1004"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">growth_wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  minutes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">160</span>, by <span class="op">=</span> <span class="fl">16</span><span class="op">)</span>,</span>
+<span>  OD600_control_A <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.023</span>, <span class="fl">0.035</span>, <span class="fl">0.059</span>, <span class="fl">0.099</span>, <span class="fl">0.167</span>, <span class="fl">0.256</span>, <span class="fl">0.349</span>, <span class="fl">0.491</span>, <span class="fl">0.684</span>, <span class="fl">0.821</span>, <span class="fl">0.916</span><span class="op">)</span>,</span>
+<span>  OD600_control_B <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.022</span>, <span class="fl">0.031</span>, <span class="fl">0.062</span>, <span class="fl">0.103</span>, <span class="fl">0.174</span>, <span class="fl">0.263</span>, <span class="fl">0.358</span>, <span class="fl">0.508</span>, <span class="fl">0.691</span>, <span class="fl">0.826</span>, <span class="fl">0.927</span><span class="op">)</span>,</span>
+<span>  OD600_agentX_A  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.023</span>, <span class="fl">0.022</span>, <span class="fl">0.027</span>, <span class="fl">0.051</span>, <span class="fl">0.074</span>, <span class="fl">0.099</span>, <span class="fl">0.123</span>, <span class="fl">0.178</span>, <span class="fl">0.263</span>, <span class="fl">0.341</span>, <span class="fl">0.382</span><span class="op">)</span>,</span>
+<span>  OD600_agentX_B  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.018</span>, <span class="fl">0.019</span>, <span class="fl">0.024</span>, <span class="fl">0.047</span>, <span class="fl">0.067</span>, <span class="fl">0.085</span>, <span class="fl">0.109</span>, <span class="fl">0.165</span>, <span class="fl">0.243</span>, <span class="fl">0.308</span>, <span class="fl">0.342</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">growth_data</span> <span class="op">&lt;-</span> <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="va">growth_wide</span>,</span>
+<span>                                   cols <span class="op">=</span> <span class="op">-</span><span class="va">minutes</span>,</span>
+<span>                                   names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"condition"</span>, <span class="st">"duplo"</span><span class="op">)</span>,</span>
+<span>                                   names_pattern <span class="op">=</span> <span class="st">"OD600_(control|agentX)_(A|B)"</span>,</span>
+<span>                                   values_to <span class="op">=</span> <span class="st">"OD600"</span><span class="op">)</span></span>
+<span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/use_data.html">use_data</a></span><span class="op">(</span><span class="va">growth_data</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>Run the script once. <code><a href="https://usethis.r-lib.org/reference/use_data.html">usethis::use_data()</a></code> saves the data as <code>data/growth_data.rda</code>, and after <code>load_all()</code> the
+data are available as <code>growth_data</code>. tidyr is only needed to <em>make</em> the data, not to use the package, so it is not
+added to <code>Imports</code>.</p>
+<p>Datasets are documented in <code>R/data.R</code>: the roxygen comments are followed by the name of the dataset, in quotes.
+Datasets need no <code>@export</code>:</p>
+<div class="sourceCode" id="cb1005"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#' Bacterial growth data</span></span>
+<span><span class="co">#'</span></span>
+<span><span class="co">#' A small fictitious dataset: the growth of a bacterium in a control medium and</span></span>
+<span><span class="co">#' in a medium with agent X, each in duplo.</span></span>
+<span><span class="co">#'</span></span>
+<span><span class="co">#' @format A data frame with 44 rows and 4 columns:</span></span>
+<span><span class="co">#' \describe{</span></span>
+<span><span class="co">#'   \item{minutes}{Minutes since the start of the experiment}</span></span>
+<span><span class="co">#'   \item{condition}{Growth medium: `control` or `agentX`}</span></span>
+<span><span class="co">#'   \item{duplo}{Duplo `A` or `B`}</span></span>
+<span><span class="co">#'   \item{OD600}{Optical density at 600 nm}</span></span>
+<span><span class="co">#' }</span></span>
+<span><span class="co">#' @source Made up for this example.</span></span>
+<span><span class="st">"growth_data"</span></span></code></pre></div>
+<p>After <code><a href="https://devtools.r-lib.org/reference/document.html">devtools::document()</a></code>, <code>?growth_data</code> shows:</p>
+<div class="figure">
+<img src="figures/growth_data_help.png" alt=""><p class="caption">The help page of <code>growth_data</code></p>
+</div>
+<p>And the function works on the data:</p>
+<div class="sourceCode" id="cb1006"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">plot_growth_curves</span><span class="op">(</span><span class="va">growth_data</span>, add_smoother <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:growth-plot"></span>
+<img src="DAVuR_files/figure-html/growth-plot-1.png" alt="The plot made by `plot_growth_curves()` of the example package, with smoothers." width="80%"><p class="caption">
+Figure 17.1: The plot made by <code>plot_growth_curves()</code> of the example package, with smoothers.
+</p>
+</div>
+<p>A loess smoother is not the best model for growth curves, but it shows the trend. More in the chapter “Data” of
+R Packages.</p>
+</div>
+<div id="package-check" class="section level2" number="17.4">
+<h2>
+<span class="header-section-number">17.4</span> Checking and testing<a class="anchor" aria-label="anchor" href="#package-check"><i class="fas fa-link"></i></a>
+</h2>
+<p><code><a href="https://devtools.r-lib.org/reference/check.html">devtools::check()</a></code> (Ctrl/Cmd + Shift + E) runs <code>R CMD check</code>: dozens of checks on the code, the documentation, the
+examples and the tests. It reports three kinds of problems: <strong>ERROR</strong> (must be fixed), <strong>WARNING</strong> (should be fixed)
+and <strong>NOTE</strong> (fix it if you can; CRAN requires zero). For our package it reports:</p>
+<pre><code>❯ checking R code for possible problems ... NOTE
+  plot_growth_curves: no visible binding for global variable ‘minutes’
+  plot_growth_curves: no visible binding for global variable ‘OD600’
+  plot_growth_curves: no visible binding for global variable ‘condition’
+  plot_growth_curves: no visible binding for global variable ‘duplo’
+
+0 errors ✔ | 0 warnings ✔ | 1 note ✖</code></pre>
+<p>R sees the names <code>minutes</code>, <code>OD600</code>, … in the function, but no variables with these names: it doesn’t know that
+<code><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes()</a></code> looks for them in the data. In package code, write them as <code>.data$minutes</code>: <code>.data</code> (from the package
+<code>rlang</code>) means “the column of the data”. Make <code>.data</code> available in the package with</p>
+<div class="sourceCode" id="cb1008"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/use_package_doc.html">use_package_doc</a></span><span class="op">(</span><span class="op">)</span>                  <span class="co"># a file for package-level documentation</span></span>
+<span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/use_import_from.html">use_import_from</a></span><span class="op">(</span><span class="st">"rlang"</span>, <span class="st">".data"</span><span class="op">)</span>  <span class="co"># adds rlang to Imports and imports .data</span></span></code></pre></div>
+<p>and change the mapping to <code>aes(x = .data$minutes, y = .data$OD600, colour = .data$condition, shape = .data$duplo)</code>
+(and <code>.data$duplo</code> in the smoother). Now <code>check()</code> gives <code>0 errors ✔ | 0 warnings ✔ | 0 notes ✔</code>.</p>
+<div id="package-tests" class="section level3" number="17.4.1">
+<h3>
+<span class="header-section-number">17.4.1</span> Tests<a class="anchor" aria-label="anchor" href="#package-tests"><i class="fas fa-link"></i></a>
+</h3>
+<p>A test is code that checks that a function does what it should, automatically, every time you change something.
+<code><a href="https://usethis.r-lib.org/reference/use_testthat.html">usethis::use_testthat()</a></code> sets up the package <code>testthat</code>; <code>usethis::use_test("plot_growth_curves")</code> creates the file
+<code>tests/testthat/test-plot_growth_curves.R</code>. A test is a <code>test_that()</code> call with a description and <em>expectations</em>:</p>
+<div class="sourceCode" id="cb1009"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">test_that</span><span class="op">(</span><span class="st">"plot_growth_curves() returns a ggplot with the right layers"</span>, <span class="op">{</span></span>
+<span>  <span class="va">plt</span> <span class="op">&lt;-</span> <span class="fu">plot_growth_curves</span><span class="op">(</span><span class="va">growth_data</span><span class="op">)</span></span>
+<span>  <span class="fu">expect_true</span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/is_tests.html">is_ggplot</a></span><span class="op">(</span><span class="va">plt</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">expect_length</span><span class="op">(</span><span class="va">plt</span><span class="op">$</span><span class="va">layers</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="fu">expect_length</span><span class="op">(</span><span class="fu">plot_growth_curves</span><span class="op">(</span><span class="va">growth_data</span>, add_smoother <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">layers</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="https://devtools.r-lib.org/reference/test.html">devtools::test()</a></code> (Ctrl/Cmd + Shift + T) runs all tests: <code>[ FAIL 0 | WARN 0 | SKIP 0 | PASS 3 ]</code>. <code>check()</code> runs
+them too. More in the chapters “R CMD check” and “Testing basics” of R Packages.</p>
+</div>
+</div>
+<div id="package-share" class="section level2" number="17.5">
+<h2>
+<span class="header-section-number">17.5</span> Sharing the package<a class="anchor" aria-label="anchor" href="#package-share"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>
+<strong>On your own computer</strong>: <code><a href="https://devtools.r-lib.org/reference/install.html">devtools::install()</a></code> installs the package, so you can use <code><a href="https://rdrr.io/r/base/library.html">library(demopackage)</a></code> in
+every project.</li>
+<li>
+<strong>On GitHub</strong>: put the package folder under version control and push it to GitHub (<code><a href="https://usethis.r-lib.org/reference/use_git.html">usethis::use_git()</a></code> and
+<code><a href="https://usethis.r-lib.org/reference/use_github.html">usethis::use_github()</a></code> do this for you; add a README with <code><a href="https://usethis.r-lib.org/reference/use_readme_rmd.html">usethis::use_readme_md()</a></code>). Others install it with
+<code>pak::pak("user/demopackage")</code> or <code>remotes::install_github("user/demopackage")</code>; <code><a href="https://devtools.r-lib.org/reference/install-deprecated.html">devtools::install_github()</a></code> works
+too. An example: <a href="https://github.com/MichielNoback/R-demo-package">MichielNoback/R-demo-package</a>.</li>
+<li>
+<strong>On CRAN</strong>: the official repository, with strict rules (zero NOTEs, a review). See the chapter “Releasing to CRAN”
+of R Packages.</li>
+</ul>
+<p>The final package folder:</p>
 <pre><code>demopackage/
-    .git/
-    .Rproj.user/
-    data/
-        growth_data.rda
-    data-raw/
-        DATASET.R
-    man/
-        growth_data.Rd
-        plot_growth_curves.Rd
-    R/
-        data.R
-        plot_growth_curves.R
     .gitignore
     .Rbuildignore
-    .Rhistory
+    data/growth_data.rda
+    data-raw/growth_data.R
     demopackage.Rproj
     DESCRIPTION
-    NAMESPACE
-    README.md</code></pre>
-<p>Others can now install this package with <code>devtools::install_github("MichielNoback/R-demo-package")</code>.</p>
+    LICENSE, LICENSE.md
+    man/                         help files, written by document()
+    NAMESPACE                    written by document()
+    R/data.R
+    R/demopackage-package.R      package documentation and imports
+    R/plot_growth_curves.R
+    tests/testthat.R
+    tests/testthat/test-plot_growth_curves.R</code></pre>
+</div>
+<div id="package-functions" class="section level2" number="17.6">
+<h2>
+<span class="header-section-number">17.6</span> Function reference<a class="anchor" aria-label="anchor" href="#package-functions"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="41%">
+<col width="58%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>usethis::create_package(path)</code></td>
+<td>create a new package (folder + RStudio project)</td>
+</tr>
+<tr class="even">
+<td><code>usethis::use_mit_license("Name")</code></td>
+<td>choose a license (others: <code>use_gpl3_license()</code>, <code>use_cc0_license()</code>, …)</td>
+</tr>
+<tr class="odd">
+<td><code>usethis::use_r("name")</code></td>
+<td>create (or open) <code>R/name.R</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>usethis::use_package("pkg")</code></td>
+<td>add a dependency to <code>Imports</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>usethis::use_import_from("pkg", "fun")</code></td>
+<td>import one function, so it can be used without <code>pkg::</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>usethis::use_data_raw("name")</code></td>
+<td>create <code>data-raw/name.R</code> for the code that makes a dataset</td>
+</tr>
+<tr class="odd">
+<td><code>usethis::use_data(object)</code></td>
+<td>save a dataset in <code>data/</code>
+</td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://usethis.r-lib.org/reference/use_testthat.html">usethis::use_testthat()</a></code>, <code>use_test("name")</code>
+</td>
+<td>set up tests, create a test file</td>
+</tr>
+<tr class="odd">
+<td>
+<code><a href="https://usethis.r-lib.org/reference/use_readme_rmd.html">usethis::use_readme_md()</a></code>, <code>use_git()</code>, <code>use_github()</code>
+</td>
+<td>README, version control, GitHub</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://devtools.r-lib.org/reference/load_all.html">devtools::load_all()</a></code></td>
+<td>load the package for trying it out (Ctrl/Cmd + Shift + L)</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://devtools.r-lib.org/reference/document.html">devtools::document()</a></code></td>
+<td>write help files and <code>NAMESPACE</code> from the roxygen comments (Ctrl/Cmd + Shift + D)</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://devtools.r-lib.org/reference/test.html">devtools::test()</a></code></td>
+<td>run the tests (Ctrl/Cmd + Shift + T)</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://devtools.r-lib.org/reference/check.html">devtools::check()</a></code></td>
+<td>run <code>R CMD check</code> (Ctrl/Cmd + Shift + E)</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://devtools.r-lib.org/reference/install.html">devtools::install()</a></code></td>
+<td>install the package on your computer</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="renv" class="section level2" number="17.7">
+<h2>
+<span class="header-section-number">17.7</span> Reproducible package versions: renv<a class="anchor" aria-label="anchor" href="#renv"><i class="fas fa-link"></i></a>
+</h2>
+<p>Packages change: a new version of a package can give other results, deprecate a function, or break your code. All
+your projects normally share one package library, so updating a package for one project can break another. And a
+colleague who runs your analysis probably has other versions installed.</p>
+<p>The package <code>renv</code> gives each project its own package library and records the exact versions in a file. Work in an
+RStudio project (section <a href="data-io.html#rstudio-projects">5.1.2</a>) and run:</p>
+<div class="sourceCode" id="cb1011"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/init.html">init</a></span><span class="op">(</span><span class="op">)</span>        <span class="co"># once: give the project its own library and create renv.lock</span></span>
+<span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/install.html">install</a></span><span class="op">(</span><span class="st">"dplyr"</span><span class="op">)</span>  <span class="co"># install packages in the project library (or install.packages())</span></span>
+<span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/snapshot.html">snapshot</a></span><span class="op">(</span><span class="op">)</span>    <span class="co"># record the installed versions in renv.lock</span></span>
+<span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/status.html">status</a></span><span class="op">(</span><span class="op">)</span>      <span class="co"># are library and renv.lock in sync?</span></span>
+<span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/restore.html">restore</a></span><span class="op">(</span><span class="op">)</span>     <span class="co"># install exactly the versions of renv.lock (e.g. after cloning a project)</span></span></code></pre></div>
+<p>The file <code>renv.lock</code> lists every package with its version and source. Commit <code>renv.lock</code>, <code>.Rprofile</code> (which activates
+renv when the project opens) and <code>renv/activate.R</code> to version control; the library itself (<code>renv/library/</code>) is
+ignored, because <code><a href="https://rstudio.github.io/renv/reference/restore.html">renv::restore()</a></code> rebuilds it. A colleague who clones the project runs <code><a href="https://rstudio.github.io/renv/reference/restore.html">renv::restore()</a></code> and has
+the same package versions as you.</p>
+<p><code><a href="https://rstudio.github.io/renv/reference/snapshot.html">renv::snapshot()</a></code> records the packages your code uses (it scans the scripts for <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> and <code>pkg::</code> calls). This
+book itself uses renv; see its <code>renv.lock</code>. More in the <a href="https://rstudio.github.io/renv/">renv documentation</a>.</p>
+<div class="note">
+<p>renv is for <strong>projects</strong> (an analysis, a report, this book): it fixes the versions. A <strong>package</strong> does the opposite:
+its <code>DESCRIPTION</code> only states minimum versions (<code>ggplot2 (&gt;= 3.5.0)</code>), so it works with the versions its users have.</p>
+</div>
+</div>
+<div id="packages-key-points" class="section level2" number="17.8">
+<h2>
+<span class="header-section-number">17.8</span> Key points<a class="anchor" aria-label="anchor" href="#packages-key-points"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<ul>
+<li>Make a package to reuse or share functions and data; R Packages (r-pkgs.org) is the reference.</li>
+<li>
+<code>usethis</code> creates files, <code>devtools</code> loads, documents, tests, checks and installs (see the function reference).</li>
+<li>Package code: no <code><a href="https://rdrr.io/r/base/library.html">library()</a></code>; dependencies with <code>use_package()</code> and <code>pkg::fun()</code>; return values instead of
+printing.</li>
+<li>Documentation: roxygen comments (<code>#'</code>, <code>@param</code>, <code>@returns</code>, <code>@export</code>, <code>@examples</code>) → <code><a href="https://devtools.r-lib.org/reference/document.html">devtools::document()</a></code>.
+Datasets are documented with their name in quotes, without <code>@export</code>.</li>
+<li>Development cycle: edit → <code>load_all()</code> → try → <code>document()</code> → <code>test()</code> → <code>check()</code> (aim for 0 errors, warnings and
+notes). Column names in <code><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes()</a></code> in package code: <code>.data$column</code>.</li>
+<li>Share via GitHub; install with <code>pak::pak("user/repo")</code>.</li>
+<li>renv gives a project its own library: <code>init()</code>, <code>snapshot()</code>, <code>restore()</code>, <code>status()</code>; commit <code>renv.lock</code>.</li>
+</ul>
+</div>
 
 </div>
 </div>
   <div class="chapter-nav">
-<div class="prev"><a href="adding-interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></div>
+<div class="prev"><a href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></div>
 <div class="next"><a href="exercises.html"><span class="header-section-number">18</span> Exercises</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
       <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#packages"><span class="header-section-number">17</span> Packages</a></li>
-<li><a class="nav-link" href="#prerequisites"><span class="header-section-number">17.1</span> Prerequisites</a></li>
-<li><a class="nav-link" href="#setting-up"><span class="header-section-number">17.2</span> Setting up</a></li>
-<li><a class="nav-link" href="#demo-data"><span class="header-section-number">17.3</span> Demo data</a></li>
-<li><a class="nav-link" href="#writing-functions"><span class="header-section-number">17.4</span> Writing functions</a></li>
-<li><a class="nav-link" href="#publish-the-package"><span class="header-section-number">17.5</span> Publish the package</a></li>
+<li><a class="nav-link" href="#packages"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="nav-link" href="#create-package"><span class="header-section-number">17.1</span> Creating a package</a></li>
+<li>
+<a class="nav-link" href="#package-function"><span class="header-section-number">17.2</span> A function and its documentation</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#roxygen"><span class="header-section-number">17.2.1</span> Documentation with roxygen</a></li></ul>
+</li>
+<li><a class="nav-link" href="#package-data"><span class="header-section-number">17.3</span> Data in a package</a></li>
+<li>
+<a class="nav-link" href="#package-check"><span class="header-section-number">17.4</span> Checking and testing</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#package-tests"><span class="header-section-number">17.4.1</span> Tests</a></li></ul>
+</li>
+<li><a class="nav-link" href="#package-share"><span class="header-section-number">17.5</span> Sharing the package</a></li>
+<li><a class="nav-link" href="#package-functions"><span class="header-section-number">17.6</span> Function reference</a></li>
+<li><a class="nav-link" href="#renv"><span class="header-section-number">17.7</span> Reproducible package versions: renv</a></li>
+<li><a class="nav-link" href="#packages-key-points"><span class="header-section-number">17.8</span> Key points</a></li>
 </ul>
 
       <div class="book-extra">
         <ul class="list-unstyled">
-          
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/17-packages-renv.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/17-packages-renv.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
         </ul>
 </div>
     </nav>
@@ -399,7 +509,7 @@ export(plot_growth_curves)</code></pre>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2024-03-25.</p>
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

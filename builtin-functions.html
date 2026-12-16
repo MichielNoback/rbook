@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 7 Statistics, Sampling and Other Functions | Data Analysis and Visualization using R</title>
+<meta name="author" content="Michiel Noback">
+<meta name="description" content="In this chapter you will learn the functions for descriptive statistics, and how they deal with missing values; how to count values and combinations with table() and prop.table(), and find unique...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 7 Statistics, Sampling and Other Functions | Data Analysis and Visualization using R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="In this chapter you will learn the functions for descriptive statistics, and how they deal with missing values; how to count values and combinations with table() and prop.table(), and find unique...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 7 Statistics, Sampling and Other Functions | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn the functions for descriptive statistics, and how they deal with missing values; how to count values and combinations with table() and prop.table(), and find unique...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Data Analysis and Visualization using R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
+<li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
+<li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="active" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
+<li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="builtin-functions" class="section level1" number="7">
+<h1>
+<span class="header-section-number">7</span> Statistics, Sampling and Other Functions<a class="anchor" aria-label="anchor" href="#builtin-functions"><i class="fas fa-link"></i></a>
+</h1>
+<div class="info">
+<p><strong>In this chapter you will learn</strong></p>
+<ul>
+<li>the functions for descriptive statistics, and how they deal with missing values;</li>
+<li>how to count values and combinations with <code><a href="https://rdrr.io/r/base/table.html">table()</a></code> and <code><a href="https://rdrr.io/r/base/proportions.html">prop.table()</a></code>, and find unique and duplicated values;</li>
+<li>how to work with the normal distribution and other distributions: the <code>d</code>, <code>p</code>, <code>q</code> and <code>r</code> functions;</li>
+<li>how to draw random samples, and make them reproducible with <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code>;</li>
+<li>more tools for missing values in data frames;</li>
+<li>how to turn a numeric variable into categories with <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code>;</li>
+<li>how to format numbers for a report.</li>
+</ul>
+</div>
+<p>R contains thousands of functions; the <code>base</code> and <code>stats</code> packages alone have hundreds. This chapter shows the ones
+you will use most for describing data. The tidyverse packages of the next chapters (<code>dplyr</code>, <code>tidyr</code>) offer
+alternatives for some of them, especially for working with data frames.</p>
+<div id="descriptive-stats" class="section level2" number="7.1">
+<h2>
+<span class="header-section-number">7.1</span> Descriptive statistics<a class="anchor" aria-label="anchor" href="#descriptive-stats"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="45%">
+<col width="54%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Calculates</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html">median()</a></code>
+</td>
+<td>mean, median</td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code>, <code><a href="https://rdrr.io/r/base/range.html">range()</a></code>
+</td>
+<td>minimum, maximum, both</td>
+</tr>
+<tr class="odd">
+<td>
+<code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code>, <code><a href="https://rdrr.io/r/base/length.html">length()</a></code>
+</td>
+<td>sum, number of values</td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/stats/cor.html">var()</a></code>, <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code>
+</td>
+<td>variance <span class="math inline">\(s^2\)</span>, standard deviation <span class="math inline">\(s\)</span>
+</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code></td>
+<td>quantiles (by default the quartiles)</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/stats/IQR.html">IQR()</a></code></td>
+<td>interquartile range: the distance between the first and third quartile</td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code></td>
+<td>minimum, quartiles, median, mean and maximum (and the number of <code>NA</code>s)</td>
+</tr>
+</tbody>
+</table></div>
+<p>All of them return <code>NA</code> when the data contains missing values, unless you add <code>na.rm = TRUE</code> (section <a href="basic-r.html#missing-values">3.8</a>).
+<code><a href="https://rdrr.io/r/base/length.html">length()</a></code> has no <code>na.rm</code>; it counts the <code>NA</code>s too.</p>
+<div class="sourceCode" id="cb377"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">weights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">68.2</span>, <span class="cn">NA</span>, <span class="fl">81.5</span>, <span class="fl">74.0</span>, <span class="fl">59.8</span>, <span class="fl">90.3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">weights</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 74.8</code></pre>
+<div class="sourceCode" id="cb379"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">weights</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 11.8</code></pre>
+<div class="sourceCode" id="cb381"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">weights</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 59.8 90.3</code></pre>
+<div class="sourceCode" id="cb383"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">weights</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 6</code></pre>
+<div id="quantiles" class="section level3" number="7.1.1">
+<h3>
+<span class="header-section-number">7.1.1</span> Quantiles<a class="anchor" aria-label="anchor" href="#quantiles"><i class="fas fa-link"></i></a>
+</h3>
+<p>A quantile is the value below which a given proportion of the data lies. <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code> gives the quartiles by default
+(0%, 25%, 50%, 75% and 100%); with <code>probs =</code> you choose other ones:</p>
+<div class="sourceCode" id="cb385"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">ChickWeight</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   0%  25%  50%  75% 100% 
+##   35   63  103  164  373</code></pre>
+<div class="sourceCode" id="cb387"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">ChickWeight</span><span class="op">$</span><span class="va">weight</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   10%   90% 
+##  47.7 223.6</code></pre>
+<p><code><a href="https://rdrr.io/r/stats/IQR.html">IQR()</a></code> gives the <strong><em>interquartile range</em></strong>, the distance between the 25% and 75% quantiles:</p>
+<div class="sourceCode" id="cb389"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/IQR.html">IQR</a></span><span class="op">(</span><span class="va">ChickWeight</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 101</code></pre>
+<div class="sourceCode" id="cb391"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">ChickWeight</span><span class="op">$</span><span class="va">weight</span>, probs <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">ChickWeight</span><span class="op">$</span><span class="va">weight</span>, probs <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span> <span class="co"># the same</span></span></code></pre></div>
+<pre><code>## 75% 
+## 101</code></pre>
+</div>
+<div id="summary-boxplot" class="section level3" number="7.1.2">
+<h3>
+<span class="header-section-number">7.1.2</span> <code>summary()</code> and the boxplot<a class="anchor" aria-label="anchor" href="#summary-boxplot"><i class="fas fa-link"></i></a>
+</h3>
+<p><code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> gives the five numbers that a boxplot shows (section <a href="ggplot2.html#geom-boxplot">6.4.3</a>), plus the mean:</p>
+<div class="sourceCode" id="cb393"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">ChickWeight</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##      35      63     103     122     164     373</code></pre>
+<div class="sourceCode" id="cb395"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">ChickWeight</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">weight</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Chick weight (g)"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:box-demo"></span>
+<img src="DAVuR_files/figure-html/box-demo-1.png" alt="Boxplot of all chick weights." width="50%"><p class="caption">
+Figure 7.1: Boxplot of all chick weights.
+</p>
+</div>
+<p>The median (103) is much lower than the mean (122): the distribution is skewed to the right, with a long tail of heavy
+chicks, as the outliers above the upper whisker also show.
+(The base R function <code><a href="https://rdrr.io/r/graphics/boxplot.html">boxplot()</a></code> makes a quick boxplot too; see appendix <a href="base-graphics.html#base-graphics">C</a>.)</p>
+</div>
+</div>
+<div id="counting" class="section level2" number="7.2">
+<h2>
+<span class="header-section-number">7.2</span> Counting and frequencies<a class="anchor" aria-label="anchor" href="#counting"><i class="fas fa-link"></i></a>
+</h2>
+<div id="table" class="section level3" number="7.2.1">
+<h3>
+<span class="header-section-number">7.2.1</span> <code>table()</code> and <code>prop.table()</code><a class="anchor" aria-label="anchor" href="#table"><i class="fas fa-link"></i></a>
+</h3>
+<p><code><a href="https://rdrr.io/r/base/table.html">table()</a></code> counts how often each value occurs. With two variables, it counts each combination (a <strong><em>contingency table</em></strong>):</p>
+<div class="sourceCode" id="cb396"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">$</span><span class="va">species</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+##    Adelie Chinstrap    Gentoo 
+##       152        68       124</code></pre>
+<div class="sourceCode" id="cb398"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">$</span><span class="va">species</span>, <span class="va">penguins</span><span class="op">$</span><span class="va">island</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##            
+##             Biscoe Dream Torgersen
+##   Adelie        44    56        52
+##   Chinstrap      0    68         0
+##   Gentoo       124     0         0</code></pre>
+<p><code><a href="https://rdrr.io/r/base/proportions.html">prop.table()</a></code> turns counts into proportions. For a two-way table, <code>margin = 1</code> gives proportions per row,
+<code>margin = 2</code> per column:</p>
+<div class="sourceCode" id="cb400"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">species_counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">$</span><span class="va">species</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/proportions.html">prop.table</a></span><span class="op">(</span><span class="va">species_counts</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+##    Adelie Chinstrap    Gentoo 
+##     0.442     0.198     0.360</code></pre>
+<div class="sourceCode" id="cb402"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/proportions.html">prop.table</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">$</span><span class="va">species</span>, <span class="va">penguins</span><span class="op">$</span><span class="va">island</span><span class="op">)</span>, margin <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span> <span class="co"># per island</span></span></code></pre></div>
+<pre><code>##            
+##             Biscoe Dream Torgersen
+##   Adelie      0.26  0.45      1.00
+##   Chinstrap   0.00  0.55      0.00
+##   Gentoo      0.74  0.00      0.00</code></pre>
+<p>By default, <code><a href="https://rdrr.io/r/base/table.html">table()</a></code> leaves out <code>NA</code>; add <code>useNA = "ifany"</code> to count them as well:</p>
+<div class="sourceCode" id="cb404"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">$</span><span class="va">sex</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+## female   male   &lt;NA&gt; 
+##    165    168     11</code></pre>
+</div>
+<div id="unique" class="section level3" number="7.2.2">
+<h3>
+<span class="header-section-number">7.2.2</span> Unique and duplicated values<a class="anchor" aria-label="anchor" href="#unique"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>
+<code>unique(x)</code> returns each value once; <code>length(unique(x))</code> is the number of different values.</li>
+<li>
+<code>duplicated(x)</code> is <code>TRUE</code> for each value that occurred earlier in the vector; it also works on data frames
+(duplicated rows).</li>
+</ul>
+<div class="sourceCode" id="cb406"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">visits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"P01"</span>, <span class="st">"P03"</span>, <span class="st">"P02"</span>, <span class="st">"P01"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">visits</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "P01" "P02" "P03"</code></pre>
+<div class="sourceCode" id="cb408"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">visits</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 3</code></pre>
+<div class="sourceCode" id="cb410"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html">duplicated</a></span><span class="op">(</span><span class="va">visits</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] FALSE FALSE  TRUE FALSE  TRUE  TRUE</code></pre>
+<div class="sourceCode" id="cb412"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">visits</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html">duplicated</a></span><span class="op">(</span><span class="va">visits</span><span class="op">)</span><span class="op">]</span> <span class="co"># the first visit of each patient</span></span></code></pre></div>
+<pre><code>## [1] "P01" "P02" "P03"</code></pre>
+</div>
+<div id="cumsum" class="section level3" number="7.2.3">
+<h3>
+<span class="header-section-number">7.2.3</span> Cumulative sums, maximum and minimum<a class="anchor" aria-label="anchor" href="#cumsum"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>
+<code><a href="https://rdrr.io/r/base/cumsum.html">cumsum()</a></code> gives the running total, for instance the total number of cases up to each day;
+<code><a href="https://rdrr.io/r/base/cumsum.html">cumprod()</a></code>, <code><a href="https://rdrr.io/r/base/cumsum.html">cummax()</a></code> and <code><a href="https://rdrr.io/r/base/cumsum.html">cummin()</a></code> work likewise.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/which.min.html">which.max()</a></code> and <code><a href="https://rdrr.io/r/base/which.min.html">which.min()</a></code> give the <em>position</em> of the (first) maximum or minimum.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/diff.html">diff()</a></code> gives the differences between consecutive values.</li>
+</ul>
+<div class="sourceCode" id="cb414"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">new_cases</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">2</span>, <span class="fl">8</span>, <span class="fl">12</span>, <span class="fl">7</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cumsum.html">cumsum</a></span><span class="op">(</span><span class="va">new_cases</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1]  3  8 10 18 30 37</code></pre>
+<div class="sourceCode" id="cb416"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/diff.html">diff</a></span><span class="op">(</span><span class="va">new_cases</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1]  2 -3  6  4 -5</code></pre>
+<div class="sourceCode" id="cb418"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">new_cases</span><span class="op">)</span> <span class="co"># the day with the most new cases</span></span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+</div>
+</div>
+<div id="distributions" class="section level2" number="7.3">
+<h2>
+<span class="header-section-number">7.3</span> Distributions<a class="anchor" aria-label="anchor" href="#distributions"><i class="fas fa-link"></i></a>
+</h2>
+<div id="normal-distribution" class="section level3" number="7.3.1">
+<h3>
+<span class="header-section-number">7.3.1</span> The normal distribution: <code>rnorm()</code> and friends<a class="anchor" aria-label="anchor" href="#normal-distribution"><i class="fas fa-link"></i></a>
+</h3>
+<p>For each probability distribution, R has four functions, named with a prefix and the name of the distribution.
+For the normal distribution (<code>norm</code>), with a given <code>mean</code> and standard deviation <code>sd</code>:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="38%">
+<col width="26%">
+<col width="34%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Gives</th>
+<th>Example</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>dnorm(x)</code></td>
+<td>the <strong>d</strong>ensity: the height of the curve at <code>x</code>
+</td>
+<td><code>dnorm(100, mean = 100, sd = 8)</code></td>
+</tr>
+<tr class="even">
+<td><code>pnorm(q)</code></td>
+<td>the <strong>p</strong>robability of a value less than or equal to <code>q</code>
+</td>
+<td><code>pnorm(92, mean = 100, sd = 8)</code></td>
+</tr>
+<tr class="odd">
+<td><code>qnorm(p)</code></td>
+<td>the <strong>q</strong>uantile: the value below which a proportion <code>p</code> lies</td>
+<td><code>qnorm(0.975, mean = 100, sd = 8)</code></td>
+</tr>
+<tr class="even">
+<td><code>rnorm(n)</code></td>
+<td>
+<code>n</code> <strong>r</strong>andom values from the distribution</td>
+<td><code>rnorm(10, mean = 100, sd = 8)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code><a href="https://rdrr.io/r/stats/Normal.html">rnorm()</a></code> generates random values, for instance to simulate data:</p>
+<div class="sourceCode" id="cb420"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">4040</span><span class="op">)</span></span>
+<span><span class="va">random_normal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">1000</span>, mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">random_normal</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 100</code></pre>
+<div class="sourceCode" id="cb422"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">random_normal</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 8.33</code></pre>
+<p>(<code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code> makes these “random” numbers the same every time you run the code; see section <a href="builtin-functions.html#set-seed">7.4.1</a>.)</p>
+<p>A histogram of these values should look like the bell-shaped normal curve. <code><a href="https://ggplot2.tidyverse.org/reference/geom_function.html">geom_function()</a></code> draws the theoretical
+density curve (made with <code><a href="https://rdrr.io/r/stats/Normal.html">dnorm()</a></code>) on top:</p>
+<div class="sourceCode" id="cb424"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">random_normal</span><span class="op">)</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html">after_stat</a></span><span class="op">(</span><span class="va">density</span><span class="op">)</span><span class="op">)</span>, bins <span class="op">=</span> <span class="fl">40</span>,</span>
+<span>                 fill <span class="op">=</span> <span class="st">"lightblue"</span>, color <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_function.html">geom_function</a></span><span class="op">(</span>fun <span class="op">=</span> <span class="va">dnorm</span>, args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span>,</span>
+<span>                color <span class="op">=</span> <span class="st">"darkred"</span>, linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Value"</span>, y <span class="op">=</span> <span class="st">"Density"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:rnorm-plot"></span>
+<img src="DAVuR_files/figure-html/rnorm-plot-1.png" alt="Histogram of random values from a normal distribution (mean 100, sd 8), with the theoretical density curve." width="80%"><p class="caption">
+Figure 7.2: Histogram of random values from a normal distribution (mean 100, sd 8), with the theoretical density curve.
+</p>
+</div>
+</div>
+<div id="pnorm-qnorm" class="section level3" number="7.3.2">
+<h3>
+<span class="header-section-number">7.3.2</span> Probabilities and quantiles<a class="anchor" aria-label="anchor" href="#pnorm-qnorm"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>pnorm(q)</code> gives the probability of a value less than or equal to <code>q</code>; the area under the curve to the left of <code>q</code>.
+With <code>lower.tail = FALSE</code> you get the area to the right: the probability of a value <em>greater</em> than <code>q</code>.</p>
+<div class="sourceCode" id="cb425"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="fl">100</span>, mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span>                     <span class="co"># half of the values lie below the mean</span></span></code></pre></div>
+<pre><code>## [1] 0.5</code></pre>
+<div class="sourceCode" id="cb427"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="fl">120</span>, mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">8</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="co"># P(value &gt; 120)</span></span></code></pre></div>
+<pre><code>## [1] 0.00621</code></pre>
+<p>The probability of a value <em>between</em> two values is the difference of two <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> results.
+About 68% of the values lie within one standard deviation from the mean:</p>
+<div class="sourceCode" id="cb429"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="fl">108</span>, mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="fl">92</span>, mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0.683</code></pre>
+<p><code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code> does the reverse: it gives the value that belongs to a probability. The middle 95% of the values lie between
+the 2.5% and the 97.5% quantiles, which are 1.96 standard deviations from the mean:</p>
+<div class="sourceCode" id="cb431"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.975</span><span class="op">)</span>, mean <span class="op">=</span> <span class="fl">100</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1]  84.3 115.7</code></pre>
+<div class="sourceCode" id="cb433"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span>   <span class="co"># the standard normal distribution (mean 0, sd 1)</span></span></code></pre></div>
+<pre><code>## [1] 1.96</code></pre>
+</div>
+<div id="other-distributions" class="section level3" number="7.3.3">
+<h3>
+<span class="header-section-number">7.3.3</span> Other distributions<a class="anchor" aria-label="anchor" href="#other-distributions"><i class="fas fa-link"></i></a>
+</h3>
+<p>The same four functions exist for all common distributions, for instance:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="37%">
+<col width="29%">
+<col width="32%">
+</colgroup>
+<thead><tr class="header">
+<th>Distribution</th>
+<th>Functions</th>
+<th>Parameters</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>uniform</td>
+<td>
+<code>dunif</code>, <code>punif</code>, <code>qunif</code>, <code>runif</code>
+</td>
+<td>
+<code>min</code>, <code>max</code>
+</td>
+</tr>
+<tr class="even">
+<td>binomial</td>
+<td>
+<code>dbinom</code>, <code>pbinom</code>, <code>qbinom</code>, <code>rbinom</code>
+</td>
+<td>
+<code>size</code> (number of trials), <code>prob</code>
+</td>
+</tr>
+<tr class="odd">
+<td>Poisson</td>
+<td>
+<code>dpois</code>, <code>ppois</code>, <code>qpois</code>, <code>rpois</code>
+</td>
+<td>
+<code>lambda</code> (mean number of events)</td>
+</tr>
+<tr class="even">
+<td>Student’s t</td>
+<td>
+<code>dt</code>, <code>pt</code>, <code>qt</code>, <code>rt</code>
+</td>
+<td>
+<code>df</code> (degrees of freedom)</td>
+</tr>
+<tr class="odd">
+<td>chi-squared</td>
+<td>
+<code>dchisq</code>, <code>pchisq</code>, <code>qchisq</code>, <code>rchisq</code>
+</td>
+<td><code>df</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>For example: what is the probability of exactly 2 boys in a family of 4 children, when the probability of a boy is 0.51?</p>
+<div class="sourceCode" id="cb435"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html">dbinom</a></span><span class="op">(</span><span class="fl">2</span>, size <span class="op">=</span> <span class="fl">4</span>, prob <span class="op">=</span> <span class="fl">0.51</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0.375</code></pre>
+<p>Type <code><a href="https://rdrr.io/r/stats/Distributions.html">?distributions</a></code> for the full list.</p>
+</div>
+</div>
+<div id="sampling" class="section level2" number="7.4">
+<h2>
+<span class="header-section-number">7.4</span> Random numbers and sampling<a class="anchor" aria-label="anchor" href="#sampling"><i class="fas fa-link"></i></a>
+</h2>
+<div id="set-seed" class="section level3" number="7.4.1">
+<h3>
+<span class="header-section-number">7.4.1</span> Reproducible randomness: <code>set.seed()</code><a class="anchor" aria-label="anchor" href="#set-seed"><i class="fas fa-link"></i></a>
+</h3>
+<p>Computers can’t generate truly random numbers. They use an algorithm that produces a series of numbers that <em>look</em>
+random: <strong><em>pseudo-random numbers</em></strong>. The series starts from a number called the <strong><em>seed</em></strong>. Normally R picks a new seed
+every session, so you get different random numbers each time:</p>
+<div class="sourceCode" id="cb437"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0.0219 0.8214 0.1379</code></pre>
+<div class="sourceCode" id="cb439"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0.306 0.409 0.848</code></pre>
+<p>With <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code> you choose the seed yourself, and get the same “random” numbers every time:</p>
+<div class="sourceCode" id="cb441"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0.288 0.788 0.409</code></pre>
+<div class="sourceCode" id="cb443"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0.288 0.788 0.409</code></pre>
+<div class="attention">
+<p>Always use <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code> (once, at the start) in an analysis or report that uses random numbers: sampling, simulation,
+random train/test splits, or jittered plots. Then your results are reproducible, and the numbers in your text stay
+the same each time you knit.</p>
+</div>
+</div>
+<div id="sample" class="section level3" number="7.4.2">
+<h3>
+<span class="header-section-number">7.4.2</span> <code>sample()</code><a class="anchor" aria-label="anchor" href="#sample"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>sample(x, size)</code> draws <code>size</code> elements from the vector <code>x</code>. By default each element can be drawn only once
+(sampling <em>without replacement</em>); with <code>replace = TRUE</code> elements can be drawn repeatedly. <code>prob =</code> gives each element its
+own probability. Without <code>size</code>, <code><a href="https://rdrr.io/r/base/sample.html">sample()</a></code> returns all elements in random order (a permutation).</p>
+<div class="sourceCode" id="cb445"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 9 4 7</code></pre>
+<div class="sourceCode" id="cb447"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"heads"</span>, <span class="st">"tails"</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">10</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  [1] "heads" "tails" "heads" "heads" "heads" "tails" "tails" "heads" "heads"
+## [10] "heads"</code></pre>
+<div class="sourceCode" id="cb449"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"AB"</span>, <span class="st">"O"</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">10</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.42</span>, <span class="fl">0.10</span>, <span class="fl">0.04</span>, <span class="fl">0.44</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  [1] "O"  "A"  "A"  "A"  "AB" "O"  "A"  "B"  "O"  "A"</code></pre>
+<div class="sourceCode" id="cb451"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 5 1 4 2 3</code></pre>
+<p>Asking for more elements than there are, without <code>replace = TRUE</code>, gives an error:
+<code>cannot take a sample larger than the population when 'replace = FALSE'</code>.</p>
+<p>To draw random rows from a data frame, sample the row numbers:</p>
+<div class="sourceCode" id="cb453"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">penguins</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>, <span class="op">]</span></span></code></pre></div>
+<pre><code>##       species island bill_len bill_dep flipper_len body_mass    sex year
+## 341 Chinstrap  Dream     43.5     18.1         202      3400 female 2009
+## 198    Gentoo Biscoe     43.6     13.9         217      4900 female 2008
+## 262    Gentoo Biscoe     48.1     15.1         209      5500   male 2009
+## 273    Gentoo Biscoe     46.8     14.3         215      4850 female 2009</code></pre>
+<p>(<code><a href="https://dplyr.tidyverse.org/reference/slice.html">dplyr::slice_sample()</a></code>, chapter <a href="dplyr.html#dplyr">9</a>, does the same in tidyverse style.)</p>
+</div>
+</div>
+<div id="missing-values-more" class="section level2" number="7.5">
+<h2>
+<span class="header-section-number">7.5</span> Missing values: more tools<a class="anchor" aria-label="anchor" href="#missing-values-more"><i class="fas fa-link"></i></a>
+</h2>
+<p>Section <a href="basic-r.html#missing-values">3.8</a> introduced <code>NA</code>, <code><a href="https://rdrr.io/r/base/NA.html">is.na()</a></code> and <code>na.rm = TRUE</code>. For data frames, these functions help:</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>anyNA(x)</code></td>
+<td>is there at least one <code>NA</code>?</td>
+</tr>
+<tr class="even">
+<td><code>colSums(is.na(df))</code></td>
+<td>the number of <code>NA</code>s per column</td>
+</tr>
+<tr class="odd">
+<td><code>complete.cases(df)</code></td>
+<td>
+<code>TRUE</code> for each row without any <code>NA</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>na.omit(df)</code></td>
+<td>the data frame without the rows that contain an <code>NA</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb455"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">anyNA</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+<div class="sourceCode" id="cb457"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   Ozone Solar.R    Wind    Temp   Month     Day 
+##      37       7       0       0       0       0</code></pre>
+<div class="sourceCode" id="cb459"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/complete.cases.html">complete.cases</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">)</span><span class="op">)</span> <span class="co"># rows without missing values</span></span></code></pre></div>
+<pre><code>## [1] 111</code></pre>
+<div class="sourceCode" id="cb461"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/na.fail.html">na.omit</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">)</span><span class="op">)</span>       <span class="co"># the same number</span></span></code></pre></div>
+<pre><code>## [1] 111</code></pre>
+<p><code><a href="https://rdrr.io/r/stats/na.fail.html">na.omit()</a></code> removes a row when <em>any</em> column has an <code>NA</code>, also columns you don’t use. Often it is better to remove only
+the rows with an <code>NA</code> in the columns you need, for instance with <code>airquality[!is.na(airquality$Ozone), ]</code>,
+or <code>tidyr::drop_na(airquality, Ozone)</code> (chapter <a href="tidyr.html#tidyr">11</a>).</p>
+</div>
+<div id="cut" class="section level2" number="7.6">
+<h2>
+<span class="header-section-number">7.6</span> From numbers to categories: <code>cut()</code><a class="anchor" aria-label="anchor" href="#cut"><i class="fas fa-link"></i></a>
+</h2>
+<p>Sometimes you want to analyse a numeric variable in categories. For example, the Body Mass Index (BMI) is often split
+into the WHO classes underweight (&lt; 18.5), normal (18.5 to 25), overweight (25 to 30) and obese (30 or more).
+<code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> does this:</p>
+<div class="sourceCode" id="cb463"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">## fictitious data: body mass index and yearly income (x 1000 euros)</span></span>
+<span><span class="va">my_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>bmi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">22</span>, <span class="fl">32</span>, <span class="fl">21</span>, <span class="fl">37</span>, <span class="fl">28</span>, <span class="fl">34</span>, <span class="fl">26</span>, <span class="fl">29</span>, <span class="fl">41</span>, <span class="fl">18</span>, <span class="fl">22</span>, <span class="fl">27</span>, <span class="fl">32</span>, <span class="fl">31</span>, <span class="fl">26</span><span class="op">)</span>,</span>
+<span>                      income <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">23</span>, <span class="fl">14</span>, <span class="fl">20</span>, <span class="fl">13</span>, <span class="fl">47</span>, <span class="fl">15</span>, <span class="fl">38</span>, <span class="fl">29</span>, <span class="fl">12</span>, <span class="fl">25</span>, <span class="fl">33</span>, <span class="fl">24</span>, <span class="fl">19</span>, <span class="fl">42</span>, <span class="fl">38</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">my_data</span><span class="op">$</span><span class="va">bmi_class</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">my_data</span><span class="op">$</span><span class="va">bmi</span>,</span>
+<span>                         breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">18.5</span>, <span class="fl">25</span>, <span class="fl">30</span>, <span class="cn">Inf</span><span class="op">)</span>,</span>
+<span>                         right <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                         labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"underweight"</span>, <span class="st">"normal"</span>, <span class="st">"overweight"</span>, <span class="st">"obese"</span><span class="op">)</span>,</span>
+<span>                         ordered_result <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">my_data</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##   bmi income  bmi_class
+## 1  22     23     normal
+## 2  32     14      obese
+## 3  21     20     normal
+## 4  37     13      obese
+## 5  28     47 overweight
+## 6  34     15      obese</code></pre>
+<div class="sourceCode" id="cb465"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">my_data</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">bmi_class</span>, y <span class="op">=</span> <span class="va">income</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"BMI class"</span>, y <span class="op">=</span> <span class="st">"Income (x 1000 euro)"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:cut-demo-2"></span>
+<img src="DAVuR_files/figure-html/cut-demo-2-1.png" alt="Income per BMI class; the classes were made with `cut()`." width="70%"><p class="caption">
+Figure 7.3: Income per BMI class; the classes were made with <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code>.
+</p>
+</div>
+<p>The arguments of <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code>:</p>
+<ul>
+<li>
+<code>breaks =</code>: the boundaries of the intervals. Use <code>-Inf</code> and <code>Inf</code> for open ends.</li>
+<li>
+<code>right =</code>: is the right boundary part of the interval? With the default <code>right = TRUE</code>, an interval is written as
+<code>(18.5,25]</code>: from 18.5 (excluded) up to and including 25. With <code>right = FALSE</code> it is <code>[18.5,25)</code>: from 18.5 (included)
+up to 25 (excluded), which is how the WHO classes are defined.</li>
+<li>
+<code>labels =</code>: names for the intervals, one fewer than the number of breaks.</li>
+<li>
+<code>ordered_result = TRUE</code>: make an ordered factor.</li>
+</ul>
+<p>Values outside all intervals become <code>NA</code>. Here 10 falls outside, because the last interval <code>[5,10)</code> excludes 10:</p>
+<div class="sourceCode" id="cb466"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">x</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>, right <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] [2,5)  [5,10) &lt;NA&gt;  
+## Levels: [0,2) [2,5) [5,10)</code></pre>
+<div class="sourceCode" id="cb468"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">x</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>, right <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] (0,2]  (2,5]  (5,10]
+## Levels: (0,2] (2,5] (5,10]</code></pre>
+<p><code>include.lowest = TRUE</code> includes the outer boundary in the first (or, with <code>right = FALSE</code>, the last) interval.</p>
+</div>
+<div id="formatting-numbers" class="section level2" number="7.7">
+<h2>
+<span class="header-section-number">7.7</span> Formatting numbers<a class="anchor" aria-label="anchor" href="#formatting-numbers"><i class="fas fa-link"></i></a>
+</h2>
+<p>For a report, numbers must be printed with a sensible number of decimals. <code><a href="https://rdrr.io/r/base/Round.html">round()</a></code> and <code><a href="https://rdrr.io/r/base/Round.html">signif()</a></code> (section <a href="basic-r.html#rounding">3.7.5</a>)
+change the value itself; the functions below turn a number into <em>text</em> with a fixed format.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="37%">
+<col width="33%">
+<col width="29%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Example</th>
+<th>Result</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>round(x, digits = 2)</code></td>
+<td><code>round(3.14159, 2)</code></td>
+<td>
+<code>3.14</code> (a number)</td>
+</tr>
+<tr class="even">
+<td><code>format(x, nsmall = 2)</code></td>
+<td><code>format(3.1, nsmall = 2)</code></td>
+<td>
+<code>"3.10"</code>: at least 2 decimals</td>
+</tr>
+<tr class="odd">
+<td><code>format(x, big.mark = ",")</code></td>
+<td><code>format(1234567, big.mark = ",")</code></td>
+<td><code>"1,234,567"</code></td>
+</tr>
+<tr class="even">
+<td><code>formatC(x, format = "f", digits = 2)</code></td>
+<td><code>formatC(3.14159, format = "f", digits = 2)</code></td>
+<td>
+<code>"3.14"</code>: exactly 2 decimals</td>
+</tr>
+<tr class="odd">
+<td><code>sprintf(template, ...)</code></td>
+<td><code>sprintf("%.1f%%", 45.678)</code></td>
+<td><code>"45.7%"</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Note that <code>round(3.10, 2)</code> prints as <code>3.1</code>: a number has no “trailing zeros”. To always show two decimals,
+use <code><a href="https://rdrr.io/r/base/format.html">format()</a></code> or <code><a href="https://rdrr.io/r/base/formatc.html">formatC()</a></code>.</p>
+<p><code><a href="https://rdrr.io/r/base/sprintf.html">sprintf()</a></code> fills values into a text template, with a placeholder for each value: <code>%d</code> for whole numbers,
+<code>%.2f</code> for a number with 2 decimals, <code>%s</code> for text, and <code>%%</code> for a percent sign:</p>
+<div class="sourceCode" id="cb470"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">n_patients</span> <span class="op">&lt;-</span> <span class="fl">25</span></span>
+<span><span class="va">mean_age</span> <span class="op">&lt;-</span> <span class="fl">54.3762</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%d patients, mean age %.1f years"</span>, <span class="va">n_patients</span>, <span class="va">mean_age</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "25 patients, mean age 54.4 years"</code></pre>
+<div class="sourceCode" id="cb472"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"Sample %s: OD = %.3f"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.4567</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span> <span class="co"># vectorised</span></span></code></pre></div>
+<pre><code>## [1] "Sample A: OD = 0.457" "Sample B: OD = 0.100"</code></pre>
+<p>In R Markdown, use these functions in inline code, so the numbers in your text always match the data. For example,
+<code>r formatC(mean(weights, na.rm = TRUE), format = 'f', digits = 1)</code> in the text of your
+document prints the mean weight with one decimal.</p>
+<p>To combine all elements of a vector into a single text, use <code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code> with <code>collapse =</code>:</p>
+<div class="sourceCode" id="cb474"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"EGFR"</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">", "</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "TP53, BRCA1, EGFR"</code></pre>
+</div>
+<div id="builtin-functions-key-points" class="section level2" number="7.8">
+<h2>
+<span class="header-section-number">7.8</span> Key points<a class="anchor" aria-label="anchor" href="#builtin-functions-key-points"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<ul>
+<li>Descriptive statistics: <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html">median()</a></code>, <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code>, <code><a href="https://rdrr.io/r/stats/cor.html">var()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code>, <code><a href="https://rdrr.io/r/base/range.html">range()</a></code>, <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code>, <code><a href="https://rdrr.io/r/stats/IQR.html">IQR()</a></code>,
+<code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>; add <code>na.rm = TRUE</code> when there are missing values.</li>
+<li>Count with <code><a href="https://rdrr.io/r/base/table.html">table()</a></code> (also two-way), proportions with <code><a href="https://rdrr.io/r/base/proportions.html">prop.table()</a></code>; <code><a href="https://rdrr.io/r/base/unique.html">unique()</a></code>, <code><a href="https://rdrr.io/r/base/duplicated.html">duplicated()</a></code>, <code><a href="https://rdrr.io/r/base/cumsum.html">cumsum()</a></code>,
+<code><a href="https://rdrr.io/r/base/diff.html">diff()</a></code>, <code><a href="https://rdrr.io/r/base/which.min.html">which.max()</a></code>.</li>
+<li>Distributions: <code>d</code> (density), <code>p</code> (probability ≤ q), <code>q</code> (quantile), <code>r</code> (random values), e.g. <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code>, <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code>,
+<code><a href="https://rdrr.io/r/stats/Normal.html">rnorm()</a></code>, <code><a href="https://rdrr.io/r/stats/Binomial.html">dbinom()</a></code>. Probability between a and b: <code>pnorm(b) - pnorm(a)</code>.</li>
+<li>Random numbers are pseudo-random: use <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code> for reproducible results. <code>sample(x, size, replace, prob)</code>.</li>
+<li>Missing values in data frames: <code>colSums(is.na(df))</code>, <code><a href="https://rdrr.io/r/stats/complete.cases.html">complete.cases()</a></code>, <code><a href="https://rdrr.io/r/stats/na.fail.html">na.omit()</a></code>.</li>
+<li>
+<code>cut(x, breaks, right, labels)</code> turns numbers into a factor of intervals.</li>
+<li>Format numbers as text with <code><a href="https://rdrr.io/r/base/format.html">format()</a></code>, <code><a href="https://rdrr.io/r/base/formatc.html">formatC()</a></code> or <code><a href="https://rdrr.io/r/base/sprintf.html">sprintf()</a></code>; use them in inline R code in reports.</li>
+</ul>
+</div>
+<div id="builtin-functions-reference" class="section level3" number="7.8.1">
+<h3>
+<span class="header-section-number">7.8.1</span> Function reference<a class="anchor" aria-label="anchor" href="#builtin-functions-reference"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="35%">
+<col width="32%">
+<col width="32%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html">median()</a></code>, <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code>, <code><a href="https://rdrr.io/r/stats/cor.html">var()</a></code>
+</td>
+<td>center and spread</td>
+<td><code>mean(x, na.rm = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code>, <code><a href="https://rdrr.io/r/stats/IQR.html">IQR()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>
+</td>
+<td>quantiles and summary</td>
+<td><code>quantile(x, probs = c(0.05, 0.95))</code></td>
+</tr>
+<tr class="odd">
+<td>
+<code><a href="https://rdrr.io/r/base/table.html">table()</a></code>, <code><a href="https://rdrr.io/r/base/proportions.html">prop.table()</a></code>
+</td>
+<td>counts and proportions</td>
+<td><code>prop.table(table(df$group))</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/base/unique.html">unique()</a></code>, <code><a href="https://rdrr.io/r/base/duplicated.html">duplicated()</a></code>
+</td>
+<td>unique values, repeats</td>
+<td><code>length(unique(df$id))</code></td>
+</tr>
+<tr class="odd">
+<td>
+<code><a href="https://rdrr.io/r/base/cumsum.html">cumsum()</a></code>, <code><a href="https://rdrr.io/r/base/diff.html">diff()</a></code>, <code><a href="https://rdrr.io/r/base/which.min.html">which.max()</a></code>
+</td>
+<td>running totals, differences, position of maximum</td>
+<td><code>cumsum(cases)</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/stats/Normal.html">dnorm()</a></code>, <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code>, <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code>, <code><a href="https://rdrr.io/r/stats/Normal.html">rnorm()</a></code>
+</td>
+<td>normal distribution</td>
+<td><code>pnorm(120, mean = 100, sd = 8, lower.tail = FALSE)</code></td>
+</tr>
+<tr class="odd">
+<td>
+<code><a href="https://rdrr.io/r/stats/Binomial.html">dbinom()</a></code>, <code><a href="https://rdrr.io/r/stats/Poisson.html">rpois()</a></code>, <code><a href="https://rdrr.io/r/stats/Uniform.html">runif()</a></code>, …</td>
+<td>other distributions</td>
+<td><code>dbinom(2, size = 4, prob = 0.5)</code></td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code></td>
+<td>reproducible random numbers</td>
+<td><code>set.seed(42)</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/sample.html">sample()</a></code></td>
+<td>random sample</td>
+<td><code>sample(1:100, size = 10)</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/base/NA.html">anyNA()</a></code>, <code><a href="https://rdrr.io/r/stats/complete.cases.html">complete.cases()</a></code>, <code><a href="https://rdrr.io/r/stats/na.fail.html">na.omit()</a></code>
+</td>
+<td>missing values</td>
+<td><code>colSums(is.na(df))</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code></td>
+<td>numbers to interval categories</td>
+<td><code>cut(x, breaks = c(0, 18.5, 25, 30, Inf), right = FALSE)</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/base/format.html">format()</a></code>, <code><a href="https://rdrr.io/r/base/formatc.html">formatC()</a></code>, <code><a href="https://rdrr.io/r/base/sprintf.html">sprintf()</a></code>
+</td>
+<td>numbers as formatted text</td>
+<td><code>sprintf("%.2f", x)</code></td>
+</tr>
+<tr class="odd">
+<td><code>paste(..., collapse = )</code></td>
+<td>combine a vector into one text</td>
+<td><code>paste(x, collapse = ", ")</code></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></div>
+<div class="next"><a href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#builtin-functions"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li>
+<a class="nav-link" href="#descriptive-stats"><span class="header-section-number">7.1</span> Descriptive statistics</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#quantiles"><span class="header-section-number">7.1.1</span> Quantiles</a></li>
+<li><a class="nav-link" href="#summary-boxplot"><span class="header-section-number">7.1.2</span> summary() and the boxplot</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#counting"><span class="header-section-number">7.2</span> Counting and frequencies</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#table"><span class="header-section-number">7.2.1</span> table() and prop.table()</a></li>
+<li><a class="nav-link" href="#unique"><span class="header-section-number">7.2.2</span> Unique and duplicated values</a></li>
+<li><a class="nav-link" href="#cumsum"><span class="header-section-number">7.2.3</span> Cumulative sums, maximum and minimum</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#distributions"><span class="header-section-number">7.3</span> Distributions</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#normal-distribution"><span class="header-section-number">7.3.1</span> The normal distribution: rnorm() and friends</a></li>
+<li><a class="nav-link" href="#pnorm-qnorm"><span class="header-section-number">7.3.2</span> Probabilities and quantiles</a></li>
+<li><a class="nav-link" href="#other-distributions"><span class="header-section-number">7.3.3</span> Other distributions</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#sampling"><span class="header-section-number">7.4</span> Random numbers and sampling</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#set-seed"><span class="header-section-number">7.4.1</span> Reproducible randomness: set.seed()</a></li>
+<li><a class="nav-link" href="#sample"><span class="header-section-number">7.4.2</span> sample()</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#missing-values-more"><span class="header-section-number">7.5</span> Missing values: more tools</a></li>
+<li><a class="nav-link" href="#cut"><span class="header-section-number">7.6</span> From numbers to categories: cut()</a></li>
+<li><a class="nav-link" href="#formatting-numbers"><span class="header-section-number">7.7</span> Formatting numbers</a></li>
+<li>
+<a class="nav-link" href="#builtin-functions-key-points"><span class="header-section-number">7.8</span> Key points</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#builtin-functions-reference"><span class="header-section-number">7.8.1</span> Function reference</a></li></ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/07-statistics-functions.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/07-statistics-functions.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

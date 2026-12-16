@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>C Base R graphics | Data Analysis and Visualization using R</title>
+<meta name="author" content="Michiel Noback">
+<meta name="description" content="This appendix is a short reference of the plotting functions that come with R itself (“base graphics”). In this course you make your plots with ggplot2 (chapter 6), but base plots are quick for a...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="C Base R graphics | Data Analysis and Visualization using R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="This appendix is a short reference of the plotting functions that come with R itself (“base graphics”). In this course you make your plots with ggplot2 (chapter 6), but base plots are quick for a...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="C Base R graphics | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="This appendix is a short reference of the plotting functions that come with R itself (“base graphics”). In this course you make your plots with ggplot2 (chapter 6), but base plots are quick for a...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Data Analysis and Visualization using R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
+<li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
+<li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
+<li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="active" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="base-graphics" class="section level1" number="22">
+<h1>
+<span class="header-section-number">C</span> Base R graphics<a class="anchor" aria-label="anchor" href="#base-graphics"><i class="fas fa-link"></i></a>
+</h1>
+<div class="info">
+<p>This appendix is a short reference of the plotting functions that come with R itself (“base graphics”).
+In this course you make your plots with <code>ggplot2</code> (chapter <a href="ggplot2.html#ggplot2">6</a>), but base plots are quick for a first look
+at your data, and you will meet them in help pages, older code and some chapters of this book.</p>
+</div>
+<p>The main base plot functions:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="28%">
+<col width="31%">
+<col width="40%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Plot type</th>
+<th>Typical call</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code></td>
+<td>scatter or line plot</td>
+<td>
+<code>plot(x, y)</code>, <code>plot(y ~ x)</code>
+</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/graphics/barplot.html">barplot()</a></code></td>
+<td>bar chart</td>
+<td><code>barplot(table(groups))</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/graphics/hist.html">hist()</a></code></td>
+<td>histogram</td>
+<td><code>hist(x, breaks = 20)</code></td>
+</tr>
+<tr class="even">
+<td><code>plot(density())</code></td>
+<td>density plot</td>
+<td><code>plot(density(x))</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/graphics/boxplot.html">boxplot()</a></code></td>
+<td>boxplot(s)</td>
+<td><code>boxplot(values ~ groups)</code></td>
+</tr>
+<tr class="even">
+<td>
+<code><a href="https://rdrr.io/r/graphics/points.html">points()</a></code>, <code><a href="https://rdrr.io/r/graphics/lines.html">lines()</a></code>
+</td>
+<td>add data to an existing plot</td>
+<td><code>points(x, y2, col = "red")</code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="https://rdrr.io/r/graphics/abline.html">abline()</a></code></td>
+<td>add a helper line</td>
+<td>
+<code>abline(h = 0)</code>, <code>abline(lm(y ~ x))</code>
+</td>
+</tr>
+<tr class="even">
+<td><code><a href="https://rdrr.io/r/graphics/legend.html">legend()</a></code></td>
+<td>add a legend</td>
+<td><code>legend("topleft", legend = c("a", "b"), col = ..., pch = ...)</code></td>
+</tr>
+<tr class="odd">
+<td><code>par(mfrow = c(1, 2))</code></td>
+<td>put several plots side by side</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Base plots are built step by step: the first call (e.g. <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code>) creates the plot, and later calls (<code><a href="https://rdrr.io/r/graphics/points.html">points()</a></code>,
+<code><a href="https://rdrr.io/r/graphics/abline.html">abline()</a></code>, <code><a href="https://rdrr.io/r/graphics/legend.html">legend()</a></code>) draw on top of it.</p>
+<div id="base-plot" class="section level2" number="22.1">
+<h2>
+<span class="header-section-number">C.1</span> Scatter and line plots: <code>plot()</code><a class="anchor" aria-label="anchor" href="#base-plot"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb1534"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">6</span><span class="op">)</span></span>
+<span><span class="va">response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.09</span>, <span class="fl">0.30</span>, <span class="fl">0.41</span>, <span class="fl">0.48</span>, <span class="fl">0.72</span>, <span class="fl">1.12</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">response</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="DAVuR_files/figure-html/base-plot-1-1.png" alt="" width="70%" style="display: block; margin: auto;"></div>
+<p>Instead of <code>x =</code> and <code>y =</code> you can use the <strong><em>formula notation</em></strong> <code>plot(response ~ time)</code>,
+which reads as “response as a function of time”. Many modelling functions, such as <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>, only use the formula notation.</p>
+<p>A plot should always have axis labels with the quantity and its unit, and a title or caption.
+The most used arguments of <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code>:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="35%">
+<col width="32%">
+<col width="32%">
+</colgroup>
+<thead><tr class="header">
+<th>Argument</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>xlab</code>, <code>ylab</code>, <code>main</code>
+</td>
+<td>axis labels and title</td>
+<td><code>xlab = "Time (hours)"</code></td>
+</tr>
+<tr class="even">
+<td><code>type</code></td>
+<td>points <code>"p"</code>, lines <code>"l"</code>, both <code>"b"</code>, overplotted <code>"o"</code>
+</td>
+<td><code>type = "b"</code></td>
+</tr>
+<tr class="odd">
+<td><code>pch</code></td>
+<td>plot symbol (0–25)</td>
+<td><code>pch = 19</code></td>
+</tr>
+<tr class="even">
+<td><code>col</code></td>
+<td>color</td>
+<td><code>col = "blue"</code></td>
+</tr>
+<tr class="odd">
+<td><code>cex</code></td>
+<td>symbol size (1 is default)</td>
+<td><code>cex = 0.6</code></td>
+</tr>
+<tr class="even">
+<td>
+<code>lty</code>, <code>lwd</code>
+</td>
+<td>line type and width</td>
+<td><code>lty = 2, lwd = 2</code></td>
+</tr>
+<tr class="odd">
+<td>
+<code>xlim</code>, <code>ylim</code>
+</td>
+<td>axis ranges</td>
+<td><code>xlim = c(0, 8)</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="sourceCode" id="cb1535"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">response</span>, type <span class="op">=</span> <span class="st">"b"</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"blue"</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">8</span><span class="op">)</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Time (hours)"</span>, ylab <span class="op">=</span> <span class="st">"Systemic response (a.u.)"</span>,</span>
+<span>     main <span class="op">=</span> <span class="st">"Systemic response to agent X"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:base-plot-2"></span>
+<img src="DAVuR_files/figure-html/base-plot-2-1.png" alt="A finished base R scatter plot with lines, labels and a title." width="70%"><p class="caption">
+Figure C.1: A finished base R scatter plot with lines, labels and a title.
+</p>
+</div>
+<p>With many data points, use small symbols and a transparent color (<code><a href="https://rdrr.io/r/grDevices/rgb.html">rgb()</a></code> with <code>alpha =</code>, or <code><a href="https://rdrr.io/r/grDevices/adjustcolor.html">adjustcolor()</a></code>):</p>
+<div class="sourceCode" id="cb1536"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">1000</span>, mean <span class="op">=</span> <span class="fl">10</span>, sd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="va">x</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">1000</span>, mean <span class="op">=</span> <span class="fl">0.5</span>, sd <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, pch <span class="op">=</span> <span class="fl">19</span>, cex <span class="op">=</span> <span class="fl">0.6</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html">rgb</a></span><span class="op">(</span>red <span class="op">=</span> <span class="fl">0</span>, green <span class="op">=</span> <span class="fl">0</span>, blue <span class="op">=</span> <span class="fl">1</span>, alpha <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:base-plot-3"></span>
+<img src="DAVuR_files/figure-html/base-plot-3-1.png" alt="Many points: small, transparent symbols." width="70%"><p class="caption">
+Figure C.2: Many points: small, transparent symbols.
+</p>
+</div>
+</div>
+<div id="base-legend" class="section level2" number="22.2">
+<h2>
+<span class="header-section-number">C.2</span> More data, a legend and helper lines<a class="anchor" aria-label="anchor" href="#base-legend"><i class="fas fa-link"></i></a>
+</h2>
+<p>Add a second data series with <code><a href="https://rdrr.io/r/graphics/points.html">points()</a></code> (or <code><a href="https://rdrr.io/r/graphics/lines.html">lines()</a></code>), and explain the series with <code><a href="https://rdrr.io/r/graphics/legend.html">legend()</a></code>.
+<code><a href="https://rdrr.io/r/graphics/abline.html">abline()</a></code> draws helper lines: horizontal (<code>h =</code>), vertical (<code>v =</code>), with intercept and slope (<code>a =</code>, <code>b =</code>),
+or the regression line of a linear model fitted with <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>.</p>
+<div class="sourceCode" id="cb1537"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">response2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.07</span>, <span class="fl">0.10</span>, <span class="fl">0.17</span>, <span class="fl">0.28</span>, <span class="fl">0.46</span>, <span class="fl">0.61</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">response</span>, type <span class="op">=</span> <span class="st">"b"</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"blue"</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Time (hours)"</span>, ylab <span class="op">=</span> <span class="st">"Systemic response (a.u.)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">response2</span>, type <span class="op">=</span> <span class="st">"b"</span>, pch <span class="op">=</span> <span class="fl">19</span>, col <span class="op">=</span> <span class="st">"red"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html">legend</a></span><span class="op">(</span><span class="st">"topleft"</span>, legend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"agent X"</span>, <span class="st">"agent Y"</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"blue"</span>, <span class="st">"red"</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">0.3</span>, lty <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"darkgrey"</span><span class="op">)</span>              <span class="co"># a threshold</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">response</span> <span class="op">~</span> <span class="va">time</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"darkgreen"</span><span class="op">)</span> <span class="co"># linear regression line</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:base-legend-1"></span>
+<img src="DAVuR_files/figure-html/base-legend-1-1.png" alt="Two series with a legend, a threshold line and a regression line." width="70%"><p class="caption">
+Figure C.3: Two series with a legend, a threshold line and a regression line.
+</p>
+</div>
+</div>
+<div id="base-barplot" class="section level2" number="22.3">
+<h2>
+<span class="header-section-number">C.3</span> Bar charts: <code>barplot()</code><a class="anchor" aria-label="anchor" href="#base-barplot"><i class="fas fa-link"></i></a>
+</h2>
+<p><code><a href="https://rdrr.io/r/graphics/barplot.html">barplot()</a></code> takes a vector of bar heights, or a frequency table made with <code><a href="https://rdrr.io/r/base/table.html">table()</a></code>.
+(<code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code> on a factor also gives a bar chart of the level counts.)</p>
+<div class="sourceCode" id="cb1538"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">frequencies</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">22</span>, <span class="fl">54</span>, <span class="fl">12</span>, <span class="fl">29</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html">barplot</a></span><span class="op">(</span><span class="va">frequencies</span>, names.arg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"one"</span>, <span class="st">"two"</span>, <span class="st">"three"</span>, <span class="st">"four"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:base-barplot-1"></span>
+<img src="DAVuR_files/figure-html/base-barplot-1-1.png" alt="A bar chart of a vector of frequencies." width="70%"><p class="caption">
+Figure C.4: A bar chart of a vector of frequencies.
+</p>
+</div>
+<p>A two-way table gives a <strong>stacked</strong> bar chart; with <code>beside = TRUE</code> the bars are placed side by side:</p>
+<div class="sourceCode" id="cb1539"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
+<span><span class="va">course</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"biology"</span>, <span class="st">"chemistry"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="va">passed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Passed"</span>, <span class="st">"Failed"</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">20</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">passed</span>, <span class="va">course</span><span class="op">)</span> <span class="co"># the first variable gives the bar segments</span></span>
+<span><span class="va">tbl</span></span></code></pre></div>
+<pre><code>##         course
+## passed   biology chemistry
+##   Failed       6         8
+##   Passed       4         2</code></pre>
+<div class="sourceCode" id="cb1541"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="co"># two plots side by side</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html">barplot</a></span><span class="op">(</span><span class="va">tbl</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"darkblue"</span><span class="op">)</span>, legend.text <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">tbl</span><span class="op">)</span>, ylab <span class="op">=</span> <span class="st">"Number of students"</span>,</span>
+<span>        ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">16</span><span class="op">)</span><span class="op">)</span> <span class="co"># room above the bars for the legend</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html">barplot</a></span><span class="op">(</span><span class="va">tbl</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"darkblue"</span><span class="op">)</span>, beside <span class="op">=</span> <span class="cn">TRUE</span>, ylab <span class="op">=</span> <span class="st">"Number of students"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:base-barplot-2"></span>
+<img src="DAVuR_files/figure-html/base-barplot-2-1.png" alt="A stacked (left) and a side-by-side (right) bar chart of a two-way table." width="768"><p class="caption">
+Figure C.5: A stacked (left) and a side-by-side (right) bar chart of a two-way table.
+</p>
+</div>
+</div>
+<div id="base-hist" class="section level2" number="22.4">
+<h2>
+<span class="header-section-number">C.4</span> Distributions: <code>hist()</code> and <code>density()</code><a class="anchor" aria-label="anchor" href="#base-hist"><i class="fas fa-link"></i></a>
+</h2>
+<p>A histogram shows the distribution of a numeric variable. Always try a few values for <code>breaks</code> (the number of bins):
+the picture can change a lot.</p>
+<div class="sourceCode" id="cb1542"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="va">male_weights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">500</span>, mean <span class="op">=</span> <span class="fl">80</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">male_weights</span>, breaks <span class="op">=</span> <span class="fl">5</span>, col <span class="op">=</span> <span class="st">"gold"</span>, main <span class="op">=</span> <span class="st">"5 breaks"</span>, xlab <span class="op">=</span> <span class="st">"Weight (kg)"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">male_weights</span>, breaks <span class="op">=</span> <span class="fl">25</span>, col <span class="op">=</span> <span class="st">"gold"</span>, main <span class="op">=</span> <span class="st">"25 breaks"</span>, xlab <span class="op">=</span> <span class="st">"Weight (kg)"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:base-hist-1"></span>
+<img src="DAVuR_files/figure-html/base-hist-1-1.png" alt="The same data in histograms with 5 and 25 breaks." width="768"><p class="caption">
+Figure C.6: The same data in histograms with 5 and 25 breaks.
+</p>
+</div>
+<p>A density plot is a smoothed version of the histogram; <code><a href="https://rdrr.io/r/graphics/polygon.html">polygon()</a></code> fills the area under the curve:</p>
+<div class="sourceCode" id="cb1543"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/density.html">density</a></span><span class="op">(</span><span class="va">male_weights</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"Male weights"</span>, xlab <span class="op">=</span> <span class="st">"Weight (kg)"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/polygon.html">polygon</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/density.html">density</a></span><span class="op">(</span><span class="va">male_weights</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"lightblue"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:base-density-1"></span>
+<img src="DAVuR_files/figure-html/base-density-1-1.png" alt="A density plot, filled with `polygon()`." width="70%"><p class="caption">
+Figure C.7: A density plot, filled with <code><a href="https://rdrr.io/r/graphics/polygon.html">polygon()</a></code>.
+</p>
+</div>
+</div>
+<div id="base-boxplot" class="section level2" number="22.5">
+<h2>
+<span class="header-section-number">C.5</span> Boxplots: <code>boxplot()</code><a class="anchor" aria-label="anchor" href="#base-boxplot"><i class="fas fa-link"></i></a>
+</h2>
+<p>A boxplot summarizes a numeric variable: the box spans the first to the third quartile with the median as a line;
+the whiskers reach to the most extreme values within 1.5 × the box length (the IQR) from the box;
+values beyond that are drawn as separate points (outliers).
+With the formula notation you get one box per group:</p>
+<div class="sourceCode" id="cb1544"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">7</span><span class="op">)</span></span>
+<span><span class="va">sex</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"male"</span>, <span class="st">"female"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="va">weight</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">100</span>, mean <span class="op">=</span> <span class="fl">80</span>, sd <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">100</span>, mean <span class="op">=</span> <span class="fl">70</span>, sd <span class="op">=</span> <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/boxplot.html">boxplot</a></span><span class="op">(</span><span class="va">weight</span> <span class="op">~</span> <span class="va">sex</span>, ylab <span class="op">=</span> <span class="st">"Weight (kg)"</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"orange"</span>, <span class="st">"skyblue"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:base-boxplot-1"></span>
+<img src="DAVuR_files/figure-html/base-boxplot-1-1.png" alt="Boxplots per group with the formula notation `weight ~ sex`." width="70%"><p class="caption">
+Figure C.8: Boxplots per group with the formula notation <code>weight ~ sex</code>.
+</p>
+</div>
+<p>Use <code>varwidth = TRUE</code> to make the box widths show the group sizes, and <code>notch = TRUE</code> for a rough
+confidence interval of the median.</p>
+</div>
+<div id="base-parameters" class="section level2" number="22.6">
+<h2>
+<span class="header-section-number">C.6</span> Graphical parameters at a glance<a class="anchor" aria-label="anchor" href="#base-parameters"><i class="fas fa-link"></i></a>
+</h2>
+<p>The values of the most used graphical parameters:</p>
+<div class="sourceCode" id="cb1545"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">series</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span></span>
+<span><span class="va">colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html">hcl.colors</a></span><span class="op">(</span><span class="fl">20</span>, palette <span class="op">=</span> <span class="st">"viridis"</span>, alpha <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">20</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">7.5</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"white"</span>, yaxt <span class="op">=</span> <span class="st">"n"</span>, ylab <span class="op">=</span> <span class="st">""</span>, xlab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">series</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">20</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span>, cex <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>                    <span class="co"># pch</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">series</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">20</span><span class="op">)</span>, col <span class="op">=</span> <span class="va">colors</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>        <span class="co"># col</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">series</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">20</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"black"</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="va">series</span> <span class="op">*</span> <span class="fl">0.2</span><span class="op">)</span> <span class="co"># cex</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">series</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">20</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">21</span><span class="op">:</span><span class="fl">25</span>, cex <span class="op">=</span> <span class="fl">2.5</span>, col <span class="op">=</span> <span class="st">"blue"</span>, bg <span class="op">=</span> <span class="va">colors</span><span class="op">)</span> <span class="co"># pch 21-25 have a fill (bg)</span></span>
+<span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">)</span> <span class="op">{</span>                                                   <span class="co"># lty</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/lines.html">lines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span> <span class="op">+</span> <span class="va">i</span> <span class="op">*</span> <span class="fl">3</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">5</span><span class="op">)</span>, lty <span class="op">=</span> <span class="va">i</span>, lwd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="va">i</span> <span class="op">*</span> <span class="fl">3</span> <span class="op">-</span> <span class="fl">1</span>, <span class="fl">5.25</span>, <span class="va">i</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">type</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"p"</span>, <span class="st">"l"</span>, <span class="st">"b"</span>, <span class="st">"o"</span><span class="op">)</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>                                 <span class="co"># type</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4</span>, <span class="op">-</span><span class="fl">3</span>, <span class="op">-</span><span class="fl">2</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="va">i</span> <span class="op">*</span> <span class="fl">5</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">4</span><span class="op">)</span>, type <span class="op">=</span> <span class="va">type</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="va">i</span> <span class="op">*</span> <span class="fl">5</span> <span class="op">-</span> <span class="fl">2.5</span>, <span class="fl">6.4</span>, <span class="va">type</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/lines.html">lines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="va">i</span> <span class="op">*</span> <span class="fl">5</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">7</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"blue"</span>, lwd <span class="op">=</span> <span class="va">i</span><span class="op">)</span>          <span class="co"># lwd</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="va">i</span> <span class="op">*</span> <span class="fl">5</span> <span class="op">-</span> <span class="fl">2.5</span>, <span class="fl">7.25</span>, <span class="va">i</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/axis.html">axis</a></span><span class="op">(</span>side <span class="op">=</span> <span class="fl">2</span>, at <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">7</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"pch"</span>, <span class="st">"col"</span>, <span class="st">"cex"</span>, <span class="st">"pch 21-25"</span>, <span class="st">"lty"</span>, <span class="st">"type"</span>, <span class="st">"lwd"</span><span class="op">)</span>,</span>
+<span>     tick <span class="op">=</span> <span class="cn">FALSE</span>, las <span class="op">=</span> <span class="fl">1</span>, cex.axis <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="DAVuR_files/figure-html/base-parameters-1.png" alt="" width="768"></div>
+<p>Colors can be given by name (<code><a href="https://rdrr.io/r/grDevices/colors.html">colors()</a></code> lists all 657 names), as a hex code (<code>"#1F77B4"</code>), with <code><a href="https://rdrr.io/r/grDevices/rgb.html">rgb()</a></code>,
+or as a palette: <code>hcl.colors(n, palette = "viridis")</code>; <code><a href="https://rdrr.io/r/grDevices/palettes.html">hcl.pals()</a></code> lists the palettes.</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></div>
+<div class="next"><a href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#base-graphics"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="nav-link" href="#base-plot"><span class="header-section-number">C.1</span> Scatter and line plots: plot()</a></li>
+<li><a class="nav-link" href="#base-legend"><span class="header-section-number">C.2</span> More data, a legend and helper lines</a></li>
+<li><a class="nav-link" href="#base-barplot"><span class="header-section-number">C.3</span> Bar charts: barplot()</a></li>
+<li><a class="nav-link" href="#base-hist"><span class="header-section-number">C.4</span> Distributions: hist() and density()</a></li>
+<li><a class="nav-link" href="#base-boxplot"><span class="header-section-number">C.5</span> Boxplots: boxplot()</a></li>
+<li><a class="nav-link" href="#base-parameters"><span class="header-section-number">C.6</span> Graphical parameters at a glance</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/92-appendix-base-graphics.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/92-appendix-base-graphics.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

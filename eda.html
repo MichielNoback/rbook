@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 15 Exploratory Data Analysis | Data Analysis and Visualization using R</title>
+<meta name="author" content="Michiel Noback">
+<meta name="description" content="In this chapter you will learn what an Exploratory Data Analysis (EDA) is and why it should always serve the research question; a checklist of EDA steps, with the tidyverse functions for each...">
+<meta name="generator" content="bookdown 0.48 with bs4_book()">
+<meta property="og:title" content="Chapter 15 Exploratory Data Analysis | Data Analysis and Visualization using R">
+<meta property="og:type" content="book">
+<meta property="og:description" content="In this chapter you will learn what an Exploratory Data Analysis (EDA) is and why it should always serve the research question; a checklist of EDA steps, with the tidyverse functions for each...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 15 Exploratory Data Analysis | Data Analysis and Visualization using R">
+<meta name="twitter:description" content="In this chapter you will learn what an Exploratory Data Analysis (EDA) is and why it should always serve the research question; a checklist of EDA steps, with the tidyverse functions for each...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/plotly-binding-4.12.1/plotly.js"></script><script src="libs/typedarray-0.1/typedarray.min.js"></script><link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="libs/datatables-binding-0.34.0/datatables.js"></script><link href="libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="libs/nouislider-7.0.10/jquery.nouislider.min.css" rel="stylesheet">
+<script src="libs/nouislider-7.0.10/jquery.nouislider.min.js"></script><link href="libs/selectize-0.12.0/selectize.bootstrap3.css" rel="stylesheet">
+<script src="libs/selectize-0.12.0/selectize.min.js"></script><link href="libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
+<link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
+<link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Data Analysis and Visualization using R</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Getting started</a></li>
+<li><a class="" href="toolbox.html"><span class="header-section-number">2</span> The toolbox</a></li>
+<li><a class="" href="basic-r.html"><span class="header-section-number">3</span> Basic R</a></li>
+<li><a class="" href="complex-datatypes.html"><span class="header-section-number">4</span> Factors, Lists and Data Frames</a></li>
+<li><a class="" href="data-io.html"><span class="header-section-number">5</span> Reading and Writing Data</a></li>
+<li><a class="" href="ggplot2.html"><span class="header-section-number">6</span> Basics of the ggplot2 package</a></li>
+<li><a class="" href="builtin-functions.html"><span class="header-section-number">7</span> Statistics, Sampling and Other Functions</a></li>
+<li><a class="" href="flow-control.html"><span class="header-section-number">8</span> Flow control and scripting</a></li>
+<li><a class="" href="dplyr.html"><span class="header-section-number">9</span> Data wrangling with dplyr</a></li>
+<li><a class="" href="dplyr-advanced.html"><span class="header-section-number">10</span> Combining data and advanced dplyr</a></li>
+<li><a class="" href="tidyr.html"><span class="header-section-number">11</span> Tidying data with tidyr</a></li>
+<li><a class="" href="regex.html"><span class="header-section-number">12</span> Text processing with stringr and regex</a></li>
+<li><a class="" href="ggplot2-adv.html"><span class="header-section-number">13</span> Package ggplot2 revisited</a></li>
+<li><a class="" href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></li>
+<li><a class="active" href="eda.html"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="" href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></li>
+<li><a class="" href="packages.html"><span class="header-section-number">17</span> Packages and renv</a></li>
+<li><a class="" href="exercises.html"><span class="header-section-number">18</span> Exercises</a></li>
+<li><a class="" href="exercise-solutions.html"><span class="header-section-number">19</span> Exercise solutions</a></li>
+<li class="book-part">Appendix</li>
+<li><a class="" href="datasets.html"><span class="header-section-number">A</span> Datasets</a></li>
+<li><a class="" href="quarto.html"><span class="header-section-number">B</span> Migrating to Quarto</a></li>
+<li><a class="" href="base-graphics.html"><span class="header-section-number">C</span> Base R graphics</a></li>
+<li><a class="" href="base-wrangling.html"><span class="header-section-number">D</span> Base R data wrangling</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MichielNoback/davur_ebook">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="eda" class="section level1" number="15">
+<h1>
+<span class="header-section-number">15</span> Exploratory Data Analysis<a class="anchor" aria-label="anchor" href="#eda"><i class="fas fa-link"></i></a>
+</h1>
+<div class="info">
+<p><strong>In this chapter you will learn</strong></p>
+<ul>
+<li>what an Exploratory Data Analysis (EDA) is and why it should always serve the research question;</li>
+<li>a checklist of EDA steps, with the tidyverse functions for each step;</li>
+<li>how to read a messy dataset with the help of its codebook, and how to check it against its documentation;</li>
+<li>how to find missing data, impossible values, outliers, duplicates and constant columns;</li>
+<li>how to recode and transform variables: <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code>, log transformation, min-max and z-score normalisation;</li>
+<li>how to explore relations between variables, and between the variables and the dependent variable;</li>
+<li>how to get an overview of many numeric variables with a principal component analysis (PCA).</li>
+</ul>
+</div>
+<p>The purpose of an Exploratory Data Analysis (EDA) is to get to know a dataset: its main characteristics, its quality,
+and whether it can be used for the statistical analysis you have in mind. You use data summaries and visualisations,
+and you will often already clean and transform the data. There is no fixed recipe; each dataset poses its own questions
+and challenges.</p>
+<div class="attention">
+<p>Datasets are expensive and time-consuming to collect, so they are almost always collected with a specific goal. Do your
+EDA with that goal in mind: is the dataset of sufficient quality to answer the question it was collected for?</p>
+</div>
+<p>You also need <strong>domain knowledge</strong>: without it you won’t recognise strange, worrying or surprising results. Read the
+documentation of the data and, if needed, the original publication.</p>
+<p>An EDA is not a publication, but it is written for a reader (often your future self or a colleague). It has a short
+introduction, results with well-annotated figures, and a discussion of what the results mean for the planned analysis.
+Unlike a publication, an EDA report shows its code: that makes it transparent and reproducible. Write it in R Markdown
+(chapter <a href="toolbox.html#toolbox">2</a>) and describe every result in a sentence or two.</p>
+<p>This chapter demonstrates two EDAs. The first, on risk factors for cervical cancer, is a messy dataset with many
+lessons on data quality. The second, on protein localisation in yeast, shows how to explore many numeric variables
+in relation to a class.</p>
+<div id="eda-checklist" class="section level2" number="15.1">
+<h2>
+<span class="header-section-number">15.1</span> An EDA checklist<a class="anchor" aria-label="anchor" href="#eda-checklist"><i class="fas fa-link"></i></a>
+</h2>
+<p>This table lists the usual steps of an EDA. Not every step is needed for every dataset, and you will often go back to an
+earlier step when you discover something.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="17%">
+<col width="51%">
+<col width="31%">
+</colgroup>
+<thead><tr class="header">
+<th>Step</th>
+<th>Questions to ask</th>
+<th>Functions</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1. Describe the data</td>
+<td>How were the data collected? What does each variable mean, in which unit? Which variable is the dependent one?</td>
+<td>the documentation and codebook</td>
+</tr>
+<tr class="even">
+<td>2. Read the data</td>
+<td>Are all columns read with the right type? How are missing values coded?</td>
+<td>
+<code>read_csv(na = , col_types = )</code>, <code><a href="https://readr.tidyverse.org/reference/spec.html">spec()</a></code>, <code><a href="https://readr.tidyverse.org/reference/problems.html">problems()</a></code>, <code>glimpse()</code>
+</td>
+</tr>
+<tr class="odd">
+<td>3. Verify</td>
+<td>Do the numbers of rows, columns and cases per class match the documentation? Duplicates? Constant columns?</td>
+<td>
+<code><a href="https://rdrr.io/r/base/dim.html">dim()</a></code>, <code>count()</code>, <code>distinct()</code>, <code>n_distinct()</code>
+</td>
+</tr>
+<tr class="even">
+<td>4. Missing data</td>
+<td>How many values are missing, in which variables? Do they come in blocks?</td>
+<td>
+<code>summarise(across(everything(), \(x) sum(is.na(x))))</code>, <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code> (with care)</td>
+</tr>
+<tr class="odd">
+<td>5. One variable at a time</td>
+<td>What is the distribution? Skewed? Outliers? Impossible values?</td>
+<td>
+<code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>, <code>count()</code>, <code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram()</a></code>, <code><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot()</a></code>, <code><a href="https://ggplot2.tidyverse.org/reference/geom_density.html">geom_density()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>6. Recode and transform</td>
+<td>Factor instead of number? Log scale? Normalise?</td>
+<td>
+<code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code>, <code>case_when()</code>, <code><a href="https://rdrr.io/r/base/Log.html">log10()</a></code>, <code><a href="https://rdrr.io/r/base/scale.html">scale()</a></code>, <code>mutate(across())</code>
+</td>
+</tr>
+<tr class="odd">
+<td>7. Relations between variables</td>
+<td>Which variables are correlated or redundant?</td>
+<td>
+<code><a href="https://rdrr.io/r/stats/cor.html">cor()</a></code>, <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> / <code><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter()</a></code>, heatmap with <code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile()</a></code>, <code><a href="https://ggobi.github.io/ggally/reference/ggpairs.html">GGally::ggpairs()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>8. Relations with the dependent variable</td>
+<td>Which variables differ between the classes?</td>
+<td>
+<code>summarise(.by = )</code>, <code>count()</code> (contingency table), boxplots or density plots per class</td>
+</tr>
+<tr class="odd">
+<td>9. Overview</td>
+<td>Is there structure in all numeric variables together?</td>
+<td><code><a href="https://rdrr.io/r/stats/prcomp.html">prcomp()</a></code></td>
+</tr>
+<tr class="even">
+<td>10. Report</td>
+<td>What did you find, and what does it mean for the analysis?</td>
+<td>text, figures with captions, R Markdown</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="eda-cervical" class="section level2" number="15.2">
+<h2>
+<span class="header-section-number">15.2</span> Case study: risk factors for cervical cancer<a class="anchor" aria-label="anchor" href="#eda-cervical"><i class="fas fa-link"></i></a>
+</h2>
+<div id="eda-codebook" class="section level3" number="15.2.1">
+<h3>
+<span class="header-section-number">15.2.1</span> The data and the codebook<a class="anchor" aria-label="anchor" href="#eda-codebook"><i class="fas fa-link"></i></a>
+</h3>
+<p>The dataset “Cervical cancer (Risk Factors)” comes from the
+<a href="https://archive.ics.uci.edu/dataset/383/cervical+cancer+risk+factors">UCI Machine Learning Repository</a>; a copy is in
+<code>data/</code> (see appendix <a href="datasets.html#datasets">A</a>). Its abstract:</p>
+<blockquote>
+<p>“… collected at ‘Hospital Universitario de Caracas’ in Caracas, Venezuela. The dataset comprises demographic
+information, habits, and historic medical records of 858 patients. Several patients decided not to answer some of
+the questions because of privacy concerns.”</p>
+</blockquote>
+<p>The goal was to find variables that are related to cervical cancer. The last four variables are the results of four
+diagnostic tests for cervical cancer: these are the <em>dependent</em> (target) variables.</p>
+<p>A <strong>codebook</strong> describes every variable of a dataset. A good codebook entry has</p>
+<ul>
+<li>the <strong>name</strong> of the column (<code>num_partners</code>);</li>
+<li>the <strong>full name</strong> (“Number of sexual partners”), which can double as a label in plots and tables;</li>
+<li>the <strong>data type</strong>: integer, numeric, logical, factor (with its levels), date, …;</li>
+<li>the <strong>unit</strong> of measurement (“years”, “mg/l plasma”);</li>
+<li>a <strong>description</strong> of what was measured and how (questionnaire, lab protocol, …), including how missing values
+are coded.</li>
+</ul>
+<p>This is part of the “Attribute information” given with the data:</p>
+<pre><code>(int) Age
+(int) Number of sexual partners
+(int) First sexual intercourse (age)
+(int) Num of pregnancies
+(bool) Smokes
+(bool) Smokes (years)
+(bool) Smokes (packs/year)
+...
+(bool) Biopsy: target variable</code></pre>
+<p>It is not a good codebook: there are no column names, no units and no descriptions, and “Smokes (years)” is surely not a
+boolean. When a codebook is missing or incomplete, read the original publication and its supplements, contact the
+researchers, and only as a last resort deduce the meaning from the data and your domain knowledge.</p>
+<p>I turned the attribute information into a codebook file with a short name (in snake_case), the type and the full name
+of each variable. It is still not perfect: how would you improve it?</p>
+<div class="sourceCode" id="cb891"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">codebook</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/risk_factors_cervical_cancer_codebook.csv"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">codebook</span></span></code></pre></div>
+<pre><code>## # A tibble: 36 × 3
+##   name         type    full_name                     
+##   &lt;chr&gt;        &lt;chr&gt;   &lt;chr&gt;                         
+## 1 age          int     Age                           
+## 2 num_partners int     Number of sexual partners     
+## 3 first_sex    int     First sexual intercourse (age)
+## 4 num_preg     int     Num of pregnancies            
+## 5 smoker       logical Smokes                        
+## 6 smoke_years  int     Smokes (years)                
+## # ℹ 30 more rows</code></pre>
+</div>
+<div id="eda-read-cervical" class="section level3" number="15.2.2">
+<h3>
+<span class="header-section-number">15.2.2</span> Reading the data<a class="anchor" aria-label="anchor" href="#eda-read-cervical"><i class="fas fa-link"></i></a>
+</h3>
+<p>Get the reading right in a few iterations, and inspect the result each time (chapter <a href="data-io.html#data-io">5</a>). Here is a first
+attempt:</p>
+<div class="sourceCode" id="cb893"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical_file</span> <span class="op">&lt;-</span> <span class="st">"data/risk_factors_cervical_cancer.csv"</span></span>
+<span><span class="va">cervical</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">cervical_file</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="fu">where</span><span class="op">(</span><span class="va">is.character</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  [1] "Number of sexual partners"          "First sexual intercourse"          
+##  [3] "Num of pregnancies"                 "Smokes"                            
+##  [5] "Smokes (years)"                     "Smokes (packs/year)"               
+##  [7] "Hormonal Contraceptives"            "Hormonal Contraceptives (years)"   
+##  [9] "IUD"                                "IUD (years)"                       
+## [11] "STDs"                               "STDs (number)"                     
+## [13] "STDs:condylomatosis"                "STDs:cervical condylomatosis"      
+## [15] "STDs:vaginal condylomatosis"        "STDs:vulvo-perineal condylomatosis"
+## [17] "STDs:syphilis"                      "STDs:pelvic inflammatory disease"  
+## [19] "STDs:genital herpes"                "STDs:molluscum contagiosum"        
+## [21] "STDs:AIDS"                          "STDs:HIV"                          
+## [23] "STDs:Hepatitis B"                   "STDs:HPV"                          
+## [25] "STDs: Time since first diagnosis"   "STDs: Time since last diagnosis"</code></pre>
+<p>26 of the 36 columns were read as text, although the codebook says they are numbers or booleans. Looking at the
+data shows why: missing values are coded with a question mark.</p>
+<div class="sourceCode" id="cb895"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">`STDs: Time since first diagnosis`</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 1
+##   `STDs: Time since first diagnosis`
+##   &lt;chr&gt;                             
+## 1 ?                                 
+## 2 ?                                 
+## 3 ?</code></pre>
+<p>Unusual codes for missing data are one of the most common causes of wrong analyses (besides data entry errors and
+sample swaps). The second attempt gives <code>na = "?"</code>, and replaces the long column names by the names from the codebook:</p>
+<div class="sourceCode" id="cb897"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">cervical_file</span>,</span>
+<span>                     na <span class="op">=</span> <span class="st">"?"</span>,</span>
+<span>                     skip <span class="op">=</span> <span class="fl">1</span>,                    <span class="co"># skip the header line ...</span></span>
+<span>                     col_names <span class="op">=</span> <span class="va">codebook</span><span class="op">$</span><span class="va">name</span>,   <span class="co"># ... and use the codebook names</span></span>
+<span>                     show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="fu">where</span><span class="op">(</span><span class="va">is.character</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## character(0)</code></pre>
+<p>All columns are now numeric. The logical columns contain zeros and ones; before converting them, check that they
+contain nothing else:</p>
+<div class="sourceCode" id="cb899"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">logical_cols</span> <span class="op">&lt;-</span> <span class="va">codebook</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">type</span> <span class="op">==</span> <span class="st">"logical"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">pull</span><span class="op">(</span><span class="va">name</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu">if_any</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html">all_of</a></span><span class="op">(</span><span class="va">logical_cols</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">!</span><span class="va">x</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<p>No row has another value, so they can safely become <code>TRUE</code>/<code>FALSE</code>:</p>
+<div class="sourceCode" id="cb901"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">&lt;-</span> <span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html">all_of</a></span><span class="op">(</span><span class="va">logical_cols</span><span class="op">)</span>, <span class="va">as.logical</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cervical</span></span></code></pre></div>
+<pre><code>## # A tibble: 858 × 36
+##     age num_partners first_sex num_preg smoker smoke_years smoke_packs_year
+##   &lt;dbl&gt;        &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;lgl&gt;        &lt;dbl&gt;            &lt;dbl&gt;
+## 1    18            4        15        1 FALSE            0                0
+## 2    15            1        14        1 FALSE            0                0
+## 3    34            1        NA        1 FALSE            0                0
+## 4    52            5        16        4 TRUE            37               37
+## 5    46            3        21        4 FALSE            0                0
+## 6    42            3        23        2 FALSE            0                0
+## # ℹ 852 more rows
+## # ℹ 29 more variables: hc_ever &lt;lgl&gt;, hc_years &lt;dbl&gt;, iud_ever &lt;lgl&gt;,
+## #   iud_years &lt;dbl&gt;, std_ever &lt;lgl&gt;, std_number &lt;dbl&gt;,
+## #   std_condylomatosis &lt;lgl&gt;, std_cervical_cond &lt;lgl&gt;, std_vaginal_cond &lt;lgl&gt;,
+## #   std_vulvo_perineal_cond &lt;lgl&gt;, std_syphilis &lt;lgl&gt;, std_pid &lt;lgl&gt;,
+## #   std_genital_herpes &lt;lgl&gt;, std_molluscum &lt;lgl&gt;, std_aids &lt;lgl&gt;,
+## #   std_hiv &lt;lgl&gt;, std_hepatitis_b &lt;lgl&gt;, std_hpv &lt;lgl&gt;, …</code></pre>
+<p>The codebook makes labels for plots easy as well. A named vector maps each column name to its full name:</p>
+<div class="sourceCode" id="cb903"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cc_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="va">codebook</span><span class="op">$</span><span class="va">full_name</span>, <span class="va">codebook</span><span class="op">$</span><span class="va">name</span><span class="op">)</span></span>
+<span><span class="va">cc_labels</span><span class="op">[[</span><span class="st">"first_sex"</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
+<pre><code>## [1] "First sexual intercourse (age)"</code></pre>
+<div class="tip">
+<p>Data loading is the first place where an analysis goes wrong. Take your time, and always check the column types and
+the number of missing values.</p>
+</div>
+</div>
+<div id="eda-verify-cervical" class="section level3" number="15.2.3">
+<h3>
+<span class="header-section-number">15.2.3</span> Verifying the data<a class="anchor" aria-label="anchor" href="#eda-verify-cervical"><i class="fas fa-link"></i></a>
+</h3>
+<p>The documentation promised 858 patients and 36 variables:</p>
+<div class="sourceCode" id="cb905"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">cervical</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 858  36</code></pre>
+<p>The codebook says that the columns with years (<code>smoke_years</code>, <code>hc_years</code>, <code>iud_years</code>) are integers. Are they?</p>
+<div class="sourceCode" id="cb907"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">smoke_years</span>, <span class="va">hc_years</span>, <span class="va">iud_years</span><span class="op">)</span>,</span>
+<span>                   \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">x</span> <span class="op">!=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   smoke_years hc_years iud_years
+##         &lt;int&gt;    &lt;int&gt;     &lt;int&gt;
+## 1          19      156        12</code></pre>
+<p>No: many values have decimals (e.g. 0.16 years). They are numeric, which is fine, but the codebook is wrong. Next, look for
+<strong>constant columns</strong>: a variable with a single value carries no information.</p>
+<div class="sourceCode" id="cb909"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="fu">where</span><span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu">n_distinct</span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "std_cervical_cond" "std_aids"</code></pre>
+<p>Nobody in the study had cervical condylomatosis or AIDS. These two columns can be removed:</p>
+<div class="sourceCode" id="cb911"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">&lt;-</span> <span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="op">-</span><span class="va">std_cervical_cond</span>, <span class="op">-</span><span class="va">std_aids</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="eda-missing-cervical" class="section level3" number="15.2.4">
+<h3>
+<span class="header-section-number">15.2.4</span> Missing data<a class="anchor" aria-label="anchor" href="#eda-missing-cervical"><i class="fas fa-link"></i></a>
+</h3>
+<p>Count the missing values per variable, and show only the variables that have any:</p>
+<div class="sourceCode" id="cb912"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">missing_per_column</span> <span class="op">&lt;-</span> <span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"variable"</span>, values_to <span class="op">=</span> <span class="st">"n_missing"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">n_missing</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">n_missing</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">missing_per_column</span></span></code></pre></div>
+<pre><code>## # A tibble: 24 × 2
+##   variable       n_missing
+##   &lt;chr&gt;              &lt;int&gt;
+## 1 std_time_first       787
+## 2 std_time_last        787
+## 3 iud_ever             117
+## 4 iud_years            117
+## 5 hc_ever              108
+## 6 hc_years             108
+## # ℹ 18 more rows</code></pre>
+<p>Two things stand out. First, the two “time since diagnosis” columns are missing for 787
+of the 858 patients. That is not necessarily a problem: they only apply to patients who had an STD.
+Second, the numbers of missing values come in <strong>blocks</strong>: many variables are missing for exactly the same number of
+patients. Counting them shows this clearly:</p>
+<div class="sourceCode" id="cb914"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">missing_per_column</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">n_missing</span>, name <span class="op">=</span> <span class="st">"n_variables"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 8 × 2
+##   n_missing n_variables
+##       &lt;int&gt;       &lt;int&gt;
+## 1         7           1
+## 2        13           3
+## 3        26           1
+## 4        56           1
+## 5       105          12
+## 6       108           2
+## 7       117           2
+## 8       787           2</code></pre>
+<p>Probably the same patients skipped a whole block of questions (e.g. on STDs: privacy concerns!). Missing data are not
+always random, and that matters: patients who did not answer may differ from those who did.</p>
+<div class="attention">
+<p><strong>Don’t throw away all incomplete rows.</strong> <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code> without column names removes every row with at least one missing
+value:</p>
+<div class="sourceCode" id="cb916"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na</a></span><span class="op">(</span><span class="va">cervical</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 59</code></pre>
+<p>Only 59 of the 858 patients are left, because of the two sparse STD time
+columns. Always name the columns that must be complete: <code>drop_na(first_sex, num_partners)</code>.</p>
+</div>
+</div>
+<div id="eda-univariate" class="section level3" number="15.2.5">
+<h3>
+<span class="header-section-number">15.2.5</span> One variable at a time<a class="anchor" aria-label="anchor" href="#eda-univariate"><i class="fas fa-link"></i></a>
+</h3>
+<p>Start with <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> of a few variables:</p>
+<div class="sourceCode" id="cb918"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">age</span>, <span class="va">num_partners</span>, <span class="va">first_sex</span>, <span class="va">num_preg</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##       age        num_partners     first_sex     num_preg    
+##  Min.   :13.0   Min.   : 1.00   Min.   :10   Min.   : 0.00  
+##  1st Qu.:20.0   1st Qu.: 2.00   1st Qu.:15   1st Qu.: 1.00  
+##  Median :25.0   Median : 2.00   Median :17   Median : 2.00  
+##  Mean   :26.8   Mean   : 2.53   Mean   :17   Mean   : 2.28  
+##  3rd Qu.:32.0   3rd Qu.: 3.00   3rd Qu.:18   3rd Qu.: 3.00  
+##  Max.   :84.0   Max.   :28.00   Max.   :32   Max.   :11.00  
+##                 NAs    :26      NAs    :7    NAs    :56</code></pre>
+<p>Patients are between 13 and 84 years old, with a median age of 25. Ask yourself for each variable: is this what I would
+expect? Is there a minimum or maximum that is impossible, or a value that is suspicious? The maximum of 28 sexual
+partners, for instance, is far from the median of 2. A boxplot with all observations shows the distributions:</p>
+<div class="sourceCode" id="cb920"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p_partners</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">cervical</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>, y <span class="op">=</span> <span class="va">num_partners</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>outlier.shape <span class="op">=</span> <span class="cn">NA</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.2</span>, height <span class="op">=</span> <span class="fl">0.1</span>, alpha <span class="op">=</span> <span class="fl">0.3</span>, colour <span class="op">=</span> <span class="st">"blue"</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"num_partners"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_first_sex</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">cervical</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>, y <span class="op">=</span> <span class="va">first_sex</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>outlier.shape <span class="op">=</span> <span class="cn">NA</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.2</span>, height <span class="op">=</span> <span class="fl">0.1</span>, alpha <span class="op">=</span> <span class="fl">0.3</span>, colour <span class="op">=</span> <span class="st">"blue"</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"first_sex"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_partners</span> <span class="op">+</span> <span class="va">p_first_sex</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-partners-boxplots"></span>
+<img src="DAVuR_files/figure-html/eda-partners-boxplots-1.png" alt="Number of sexual partners (left) and age of first intercourse (right). Each dot is a patient." width="90%"><p class="caption">
+Figure 15.1: Number of sexual partners (left) and age of first intercourse (right). Each dot is a patient.
+</p>
+</div>
+<p><code>outlier.shape = NA</code> keeps <code><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot()</a></code> from drawing the outliers a second time on top of the jittered points. Both
+variables are discrete and right-skewed. Which patients have extreme values?</p>
+<div class="sourceCode" id="cb921"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">num_partners</span> <span class="op">&gt;</span> <span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">age</span>, <span class="va">num_partners</span>, <span class="va">first_sex</span>, <span class="va">num_preg</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 4
+##     age num_partners first_sex num_preg
+##   &lt;dbl&gt;        &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+## 1    25           15        16        2
+## 2    16           28        10        1</code></pre>
+<p>A 16-year-old with 28 partners since age 10 is possible, but it may also be a data-entry error. In a real analysis you
+would ask the researchers. Also ask yourself whether sensitive questions like these were answered truthfully.</p>
+<div id="which-values-are-outliers" class="section level4 unnumbered">
+<h4>Which values are outliers?<a class="anchor" aria-label="anchor" href="#which-values-are-outliers"><i class="fas fa-link"></i></a>
+</h4>
+<p>A boxplot draws as outliers the points more than 1.5 times the interquartile range (IQR) beyond the box (the first or the
+third quartile). A function with the same rule lets you select those points:</p>
+<div class="sourceCode" id="cb923"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">is_outlier</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">x</span>, probs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.75</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="va">iqr</span> <span class="op">&lt;-</span> <span class="va">q</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span> <span class="op">-</span> <span class="va">q</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span>  <span class="va">x</span> <span class="op">&lt;</span> <span class="va">q</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span> <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> <span class="va">iqr</span> <span class="op">|</span> <span class="va">x</span> <span class="op">&gt;</span> <span class="va">q</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> <span class="va">iqr</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>With discrete data the outliers overlap completely. A trick is to jitter <em>only</em> the outliers: give <code><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter()</a></code> a
+function as <code>data</code> argument, which receives the plot data and returns the rows to draw. Here the years of hormonal
+contraceptive use are split on the biopsy result:</p>
+<div class="sourceCode" id="cb924"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na</a></span><span class="op">(</span><span class="va">hc_years</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>outlier <span class="op">=</span> <span class="fu">is_outlier</span><span class="op">(</span><span class="va">hc_years</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">target_biopsy</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">target_biopsy</span>, y <span class="op">=</span> <span class="va">hc_years</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>outlier.shape <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter</a></span><span class="op">(</span>data <span class="op">=</span> \<span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">d</span>, <span class="va">outlier</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">0.2</span>, height <span class="op">=</span> <span class="fl">0</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Biopsy positive"</span>, y <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"hc_years"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-outliers-jittered"></span>
+<img src="DAVuR_files/figure-html/eda-outliers-jittered-1.png" alt="Years of hormonal contraceptive use per biopsy result; only the outliers are jittered." width="70%"><p class="caption">
+Figure 15.2: Years of hormonal contraceptive use per biopsy result; only the outliers are jittered.
+</p>
+</div>
+<p>The outliers are computed per group (<code>.by = target_biopsy</code>), just like the boxplots. An outlier is not an error by
+definition: 20 years of contraceptive use is quite possible for a woman of 40. Remove outliers only when you have a
+reason to think the value is wrong, and report it.</p>
+</div>
+<div id="smoking-is-the-data-corrupt" class="section level4 unnumbered">
+<h4>Smoking: is the data corrupt?<a class="anchor" aria-label="anchor" href="#smoking-is-the-data-corrupt"><i class="fas fa-link"></i></a>
+</h4>
+<p>Three variables describe smoking:</p>
+<div class="sourceCode" id="cb925"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">smoker</span>, <span class="va">smoke_years</span>, <span class="va">smoke_packs_year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##    smoker         smoke_years    smoke_packs_year
+##  Mode :logical   Min.   : 0.00   Min.   : 0.000  
+##  FALSE:722       1st Qu.: 0.00   1st Qu.: 0.000  
+##  TRUE :123       Median : 0.00   Median : 0.000  
+##  NAs  :13        Mean   : 1.22   Mean   : 0.453  
+##                  3rd Qu.: 0.00   3rd Qu.: 0.000  
+##                  Max.   :37.00   Max.   :37.000  
+##                  NAs    :13      NAs    :13</code></pre>
+<p>What percentage of the patients smoke? The mean of a logical is the fraction <code>TRUE</code>:</p>
+<div class="sourceCode" id="cb927"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>n_answered <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            n_smokers <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">smoker</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            percentage <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">smoker</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   n_answered n_smokers percentage
+##        &lt;int&gt;     &lt;int&gt;      &lt;dbl&gt;
+## 1        845       123       14.6</code></pre>
+<p>Are the three variables consistent? Smokers should have smoked for more than zero years, non-smokers for zero years:</p>
+<div class="sourceCode" id="cb929"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">smoker</span>, smoked_years <span class="op">=</span> <span class="va">smoke_years</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 3
+##   smoker smoked_years     n
+##   &lt;lgl&gt;  &lt;lgl&gt;        &lt;int&gt;
+## 1 FALSE  FALSE          722
+## 2 TRUE   TRUE           123
+## 3 NA     NA              13</code></pre>
+<p>They are. Note that the 722 non-smokers make up most of the distribution of
+<code>smoke_years</code>. That is why plots of the smokers alone are more informative:</p>
+<div class="sourceCode" id="cb931"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">smokers</span> <span class="op">&lt;-</span> <span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smokers</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">smoke_years</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"smoke_years"</span><span class="op">]</span><span class="op">]</span>, y <span class="op">=</span> <span class="st">"Number of smokers"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_packs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smokers</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">smoke_packs_year</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"smoke_packs_year"</span><span class="op">]</span><span class="op">]</span>, y <span class="op">=</span> <span class="st">"Number of smokers"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_years</span> <span class="op">+</span> <span class="va">p_packs</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:eda-smoking-histograms"></span>
+<img src="DAVuR_files/figure-html/eda-smoking-histograms-1.png" alt="Years of smoking (left) and 'packs per year' (right), smokers only." width="100%"><p class="caption">
+Figure 15.3: Years of smoking (left) and ‘packs per year’ (right), smokers only.
+</p>
+</div>
+<div class="attention">
+<p><strong>Zooming with <code><a href="https://ggplot2.tidyverse.org/reference/lims.html">ylim()</a></code> removes data.</strong> To see the low bars in a histogram that is dominated by one high bar (such as
+the zeros of the non-smokers), you might try <code>ylim(0, 50)</code>. That doesn’t zoom: it <em>removes</em> every bar higher than 50, here
+the bar of the non-smokers, and the plot suggests that there are no zeros at all. Use <code>coord_cartesian(ylim = c(0, 50))</code>
+to zoom (chapter <a href="ggplot2.html#scales-basic">6.6.2</a>).</p>
+</div>
+<p>The “packs per year” are strange: half of the smokers smoke at most 1.2 packs a year, which is almost nothing for a
+smoker. With some domain knowledge you can solve this: in epidemiology smoking is usually measured in <strong>pack-years</strong>,
+the number of packs per day times the number of years smoked. One pack-year is a pack a day for a year, or half a pack a
+day for two years. If the column holds pack-years, dividing it by the years smoked gives the packs per day:</p>
+<div class="sourceCode" id="cb932"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">smokers</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>packs_per_day <span class="op">=</span> <span class="va">smoke_packs_year</span> <span class="op">/</span> <span class="va">smoke_years</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">pull</span><span class="op">(</span><span class="va">packs_per_day</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##  0.0015  0.1000  0.2500  0.3771  0.5000  2.2100</code></pre>
+<p>A median of a quarter pack (five cigarettes) a day and a maximum of two packs a day are very plausible. The column is
+most likely in pack-years and is wrongly described in the documentation: the data are not corrupt. Without that
+knowledge you might have “corrected” or thrown away a perfectly good variable. When an important variable looks wrong,
+check with the people who collected the data before you change anything.</p>
+</div>
+</div>
+<div id="eda-transform" class="section level3" number="15.2.6">
+<h3>
+<span class="header-section-number">15.2.6</span> Recoding and transforming variables<a class="anchor" aria-label="anchor" href="#eda-transform"><i class="fas fa-link"></i></a>
+</h3>
+<p>Often you will recode or transform variables:</p>
+<ul>
+<li>
+<strong>into categories</strong>, to compare groups instead of values on a continuous scale;</li>
+<li>
+<strong>by a log transformation</strong>, to make skewed data more symmetric;</li>
+<li>
+<strong>by normalisation</strong>, to make variables with different units comparable.</li>
+</ul>
+<div id="numbers-into-categories" class="section level4 unnumbered">
+<h4>Numbers into categories<a class="anchor" aria-label="anchor" href="#numbers-into-categories"><i class="fas fa-link"></i></a>
+</h4>
+<p>For plots and tables, a factor is often handier than a number. <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> (chapter <a href="builtin-functions.html#cut">7.6</a>) splits a number into
+intervals. Here the smoking variables become a single factor:</p>
+<div class="sourceCode" id="cb934"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">&lt;-</span> <span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>smoking <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">smoke_years</span>,</span>
+<span>                       breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="cn">Inf</span>, <span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">12</span>, <span class="cn">Inf</span><span class="op">)</span>,</span>
+<span>                       labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"never"</span>, <span class="st">"short"</span>, <span class="st">"medium"</span>, <span class="st">"long"</span><span class="op">)</span>,</span>
+<span>                       ordered_result <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">smoking</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+##   smoking     n
+##   &lt;ord&gt;   &lt;int&gt;
+## 1 never     722
+## 2 short      55
+## 3 medium     38
+## 4 long       30
+## 5 &lt;NA&gt;       13</code></pre>
+<p>The first interval, <code>(-Inf, 0]</code>, contains only the zeros: the non-smokers. With breaks <code>c(0, 1, 5, ...)</code> and
+<code>right = FALSE</code> (an earlier version of this chapter did that), the smokers with less than one year would have ended up as
+“never”.</p>
+</div>
+<div id="log-transformation" class="section level4 unnumbered">
+<h4>Log transformation<a class="anchor" aria-label="anchor" href="#log-transformation"><i class="fas fa-link"></i></a>
+</h4>
+<p>Right-skewed data (a long tail to the right) become more symmetric on a log scale. The number of sexual partners is
+an example:</p>
+<div class="sourceCode" id="cb936"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p_linear</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">cervical</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">num_partners</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">1</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Number of sexual partners"</span>, y <span class="op">=</span> <span class="st">"Number of patients"</span><span class="op">)</span></span>
+<span><span class="va">p_log</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">cervical</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log10</a></span><span class="op">(</span><span class="va">num_partners</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">15</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"log10(number of sexual partners)"</span>, y <span class="op">=</span> <span class="st">"Number of patients"</span><span class="op">)</span></span>
+<span><span class="va">p_linear</span> <span class="op">+</span> <span class="va">p_log</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:eda-log-transform"></span>
+<img src="DAVuR_files/figure-html/eda-log-transform-1.png" alt="Number of sexual partners on a linear (left) and a log10 scale (right)." width="100%"><p class="caption">
+Figure 15.4: Number of sexual partners on a linear (left) and a log10 scale (right).
+</p>
+</div>
+<p>Zero has no logarithm (<code>log10(0)</code> is <code>-Inf</code>). For counts that include zero (e.g. pregnancies) a common trick is
+<code>log10(x + 1)</code>. For a plot only, use <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_log10()</a></code>: the axis then keeps the original values.</p>
+</div>
+<div id="normalisation" class="section level4 unnumbered">
+<h4>Normalisation<a class="anchor" aria-label="anchor" href="#normalisation"><i class="fas fa-link"></i></a>
+</h4>
+<p>Variables with different units and ranges are hard to compare: one year of contraceptive use is not “the same” as one
+pregnancy. Normalisation puts them on a common scale. Two methods are common:</p>
+<ul>
+<li>
+<strong>min-max normalisation</strong> scales the values to the range 0 to 1: the lowest value becomes 0, the highest 1. It is easy
+to understand, but one extreme value squeezes all the others together, and new data can fall outside 0 to 1.</li>
+<li>
+<strong>z-score normalisation</strong> (standardisation, scaling) gives every variable a mean of 0 and a standard deviation of 1:
+<span class="math inline">\(z = \frac{x - \bar{x}}{s}\)</span>. A value of 2 means “two standard deviations above the mean”.</li>
+</ul>
+<div class="sourceCode" id="cb937"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">min_max</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="op">(</span><span class="va">x</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">z_score</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="op">(</span><span class="va">x</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">num_preg</span>, <span class="va">hc_years</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">num_preg</span>, <span class="va">hc_years</span><span class="op">)</span>,</span>
+<span>                <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mm <span class="op">=</span> <span class="va">min_max</span>, z <span class="op">=</span> <span class="va">z_score</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 4 × 6
+##   num_preg hc_years num_preg_mm num_preg_z hc_years_mm hc_years_z
+##      &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;
+## 1        1        0      0.0909     -0.881         0       -0.599
+## 2        1        0      0.0909     -0.881         0       -0.599
+## 3        1        0      0.0909     -0.881         0       -0.599
+## 4        4        3      0.364       1.19          0.1      0.198</code></pre>
+<p><code>across()</code> with a named list of functions adds one column per function, named <code>&lt;column&gt;_&lt;function name&gt;</code>. Base R has
+<code>scale(x)</code> for z-scores, but it returns a matrix; use <code>as.numeric(scale(x))</code> inside <code>mutate()</code>. Normalisation is
+needed for methods that compare variables with each other, such as PCA (section <a href="eda.html#eda-pca">15.3.6</a>) and clustering.</p>
+<div class="note">
+<p>Some modelling methods need numbers instead of categories. A factor is then converted into <strong>dummy variables</strong>:
+one 0/1 column per level. Modelling packages do this for you; it belongs to a statistics course.</p>
+</div>
+</div>
+</div>
+<div id="eda-targets" class="section level3" number="15.2.7">
+<h3>
+<span class="header-section-number">15.2.7</span> The dependent variables<a class="anchor" aria-label="anchor" href="#eda-targets"><i class="fas fa-link"></i></a>
+</h3>
+<p>There are four target variables: the results of four diagnostic tests. Which one should you use? First count the
+positive results:</p>
+<div class="sourceCode" id="cb939"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span><span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"target_"</span><span class="op">)</span>, <span class="va">sum</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 4
+##   target_hinselmann target_schiller target_cytology target_biopsy
+##               &lt;int&gt;           &lt;int&gt;           &lt;int&gt;         &lt;int&gt;
+## 1                35              74              44            55</code></pre>
+<p>Correlation coefficients show how well the tests agree. For 0/1 data the correlation is the phi coefficient. A
+correlation matrix is easiest to plot as a heatmap after making it long:</p>
+<div class="sourceCode" id="cb941"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">target_cor</span> <span class="op">&lt;-</span> <span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"target_"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">target_cor_long</span> <span class="op">&lt;-</span> <span class="va">target_cor</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span>rownames <span class="op">=</span> <span class="st">"test_1"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">test_1</span>, names_to <span class="op">=</span> <span class="st">"test_2"</span>, values_to <span class="op">=</span> <span class="st">"r"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">target_cor_long</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">test_1</span>, y <span class="op">=</span> <span class="va">test_2</span>, fill <span class="op">=</span> <span class="va">r</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">r</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_fill_gradient2</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">30</span>, hjust <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-target-heatmap"></span>
+<img src="DAVuR_files/figure-html/eda-target-heatmap-1.png" alt="Correlations between the four diagnostic tests." width="70%"><p class="caption">
+Figure 15.5: Correlations between the four diagnostic tests.
+</p>
+</div>
+<p>The Schiller test and the biopsy agree best (<span class="math inline">\(r\)</span> = 0.73);
+cytology agrees poorly with all others. A <strong>contingency table</strong> shows the agreement in counts:</p>
+<div class="sourceCode" id="cb942"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">target_schiller</span>, <span class="va">target_biopsy</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">target_biopsy</span>, values_from <span class="op">=</span> <span class="va">n</span>, names_prefix <span class="op">=</span> <span class="st">"biopsy_"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 3
+##   target_schiller biopsy_FALSE biopsy_TRUE
+##   &lt;lgl&gt;                  &lt;int&gt;       &lt;int&gt;
+## 1 FALSE                    777           7
+## 2 TRUE                      26          48</code></pre>
+<p>Of the 55 patients with a positive biopsy,
+48 also had a positive Schiller test. Base R’s <code><a href="https://rdrr.io/r/base/table.html">table()</a></code> gives the
+same as a compact table: <code>table(cervical$target_schiller, cervical$target_biopsy)</code>. In medicine, a biopsy (looking at
+the tissue under the microscope) is usually the reference test, so the rest of this EDA uses <code>target_biopsy</code> as the
+dependent variable.</p>
+</div>
+<div id="eda-relations" class="section level3" number="15.2.8">
+<h3>
+<span class="header-section-number">15.2.8</span> Relations between variables<a class="anchor" aria-label="anchor" href="#eda-relations"><i class="fas fa-link"></i></a>
+</h3>
+<p>A scatter plot is the default for two numeric variables. Does the age of first intercourse relate to the number of
+partners?</p>
+<div class="sourceCode" id="cb944"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sex_plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">cervical</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">first_sex</span>, y <span class="op">=</span> <span class="va">num_partners</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"first_sex"</span><span class="op">]</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"num_partners"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">sex_plot</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-scatter-1"></span>
+<img src="DAVuR_files/figure-html/eda-scatter-1-1.png" alt="Age of first intercourse against the number of partners." width="70%"><p class="caption">
+Figure 15.6: Age of first intercourse against the number of partners.
+</p>
+</div>
+<p>Both variables are discrete, so many points lie on top of each other: only about 130 points are visible, while there are
+827 patients with both values. Transparency and a bit of jitter (not
+too much, so the discreteness stays visible) show the real density. A smoother helps the reader to see a trend:</p>
+<div class="sourceCode" id="cb945"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">jitter_smooth</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.2</span>, height <span class="op">=</span> <span class="fl">0.2</span>, alpha <span class="op">=</span> <span class="fl">0.2</span>, shape <span class="op">=</span> <span class="fl">16</span>, size <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>              colour <span class="op">=</span> <span class="st">"darkgreen"</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"loess"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">sex_plot</span> <span class="op">+</span> <span class="va">jitter_smooth</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-scatter-2"></span>
+<img src="DAVuR_files/figure-html/eda-scatter-2-1.png" alt="The same data with transparency, jitter and a smoother." width="70%"><p class="caption">
+Figure 15.7: The same data with transparency, jitter and a smoother.
+</p>
+</div>
+<p>The layers are stored in a list, so they can be reused: a list of layers can be added to a plot with <code>+</code>.</p>
+<p>Look at the smoother at the left: is that a real pattern? It is pulled up by the single patient with 28 partners, at age
+10. Without that one patient the curve is much flatter:</p>
+<div class="sourceCode" id="cb946"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">num_partners</span> <span class="op">&lt;</span> <span class="fl">25</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">first_sex</span>, y <span class="op">=</span> <span class="va">num_partners</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="va">jitter_smooth</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"first_sex"</span><span class="op">]</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">cc_labels</span><span class="op">[[</span><span class="st">"num_partners"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-scatter-3"></span>
+<img src="DAVuR_files/figure-html/eda-scatter-3-1.png" alt="Without the patient with 28 partners." width="70%"><p class="caption">
+Figure 15.8: Without the patient with 28 partners.
+</p>
+</div>
+<p>The correlation confirms that the relation is weak:</p>
+<div class="sourceCode" id="cb947"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>r_all <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">first_sex</span>, <span class="va">num_partners</span>, use <span class="op">=</span> <span class="st">"complete.obs"</span><span class="op">)</span>,</span>
+<span>            r_without_extreme <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">first_sex</span><span class="op">[</span><span class="va">num_partners</span> <span class="op">&lt;</span> <span class="fl">25</span><span class="op">]</span>, <span class="va">num_partners</span><span class="op">[</span><span class="va">num_partners</span> <span class="op">&lt;</span> <span class="fl">25</span><span class="op">]</span>,</span>
+<span>                                    use <span class="op">=</span> <span class="st">"complete.obs"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 2
+##    r_all r_without_extreme
+##    &lt;dbl&gt;             &lt;dbl&gt;
+## 1 -0.150            -0.124</code></pre>
+<p>So, contrary to common belief, there is hardly any relation between the age of first intercourse and the number of
+partners in these data. Note how much one extreme point can change the <em>impression</em> a smoother gives. For large
+datasets, binning is an alternative to transparency (section <a href="ggplot2-adv.html#binning">13.1</a>).</p>
+<p>To see all pairwise correlations of the numeric variables at once, use a heatmap as above, or <code><a href="https://ggobi.github.io/ggally/reference/ggpairs.html">GGally::ggpairs()</a></code>
+(section <a href="ggplot2-adv.html#ggally">13.7.3</a>). The yeast case study below shows an example.</p>
+</div>
+<div id="eda-cervical-target" class="section level3" number="15.2.9">
+<h3>
+<span class="header-section-number">15.2.9</span> Relations with the dependent variable<a class="anchor" aria-label="anchor" href="#eda-cervical-target"><i class="fas fa-link"></i></a>
+</h3>
+<p>The dependent variable is what the study is about, so check every variable against it. Making the data long lets you
+plot many numeric variables in one go (section <a href="ggplot2-adv.html#many-variables">13.5</a>):</p>
+<div class="sourceCode" id="cb949"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">target_biopsy</span>, <span class="va">age</span>, <span class="va">num_partners</span>, <span class="va">first_sex</span>, <span class="va">num_preg</span>, <span class="va">hc_years</span>, <span class="va">iud_years</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">target_biopsy</span>, names_to <span class="op">=</span> <span class="st">"variable"</span>, values_to <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">target_biopsy</span>, y <span class="op">=</span> <span class="va">value</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">variable</span>, scales <span class="op">=</span> <span class="st">"free_y"</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html">as_labeller</a></span><span class="op">(</span><span class="va">cc_labels</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Biopsy positive"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:eda-numeric-vs-biopsy"></span>
+<img src="DAVuR_files/figure-html/eda-numeric-vs-biopsy-1.png" alt="Numeric variables per biopsy result." width="100%"><p class="caption">
+Figure 15.9: Numeric variables per biopsy result.
+</p>
+</div>
+<p><code>as_labeller(cc_labels)</code> puts the full names from the codebook in the facet strips. The distributions are almost the
+same for both groups. For logical variables, compare the percentage <code>TRUE</code> per group:</p>
+<div class="sourceCode" id="cb950"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">cervical</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>            <span class="fu">across</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">smoker</span>, <span class="va">hc_ever</span>, <span class="va">iud_ever</span>, <span class="va">std_ever</span><span class="op">)</span>,</span>
+<span>                   \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            .by <span class="op">=</span> <span class="va">target_biopsy</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 6
+##   target_biopsy     n smoker hc_ever iud_ever std_ever
+##   &lt;lgl&gt;         &lt;int&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+## 1 FALSE           803   14.3    64       10.7      9.6
+## 2 TRUE             55   18.5    65.5     17.3     22.6</code></pre>
+<p>Patients with a positive biopsy have had an STD more often
+(23% versus
+10%) and use an IUD a bit more often. But with
+only 55 positive patients these percentages are uncertain, and they don’t prove a cause.
+Overall, no single variable separates the groups well: not a hopeful result if the goal is to predict cervical cancer.
+That is a valid outcome of an EDA too.</p>
+</div>
+</div>
+<div id="eda-yeast" class="section level2" number="15.3">
+<h2>
+<span class="header-section-number">15.3</span> Case study: protein localisation in yeast<a class="anchor" aria-label="anchor" href="#eda-yeast"><i class="fas fa-link"></i></a>
+</h2>
+<p>The second case study shows how to explore many numeric variables in relation to a class. The
+<a href="https://archive.ics.uci.edu/dataset/110/yeast">“Yeast” dataset</a> of the UCI Machine Learning Repository (copy in <code>data/</code>)
+has a very short abstract: <em>“Predicting the Cellular Localization Sites of Proteins”</em>. For each protein it gives the
+scores of eight prediction methods and the place in the cell where the protein is found. That place, the class, is the
+dependent variable.</p>
+<div id="eda-yeast-data" class="section level3" number="15.3.1">
+<h3>
+<span class="header-section-number">15.3.1</span> The data<a class="anchor" aria-label="anchor" href="#eda-yeast-data"><i class="fas fa-link"></i></a>
+</h3>
+<p>The documentation (the file <code>yeast.names</code>) describes the columns. I put the column names, their descriptions and a
+short label in a text file, with <code>:</code> as the delimiter:</p>
+<div class="sourceCode" id="cb952"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast_attributes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/yeast_attribute_info.txt"</span>, delim <span class="op">=</span> <span class="st">":"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">yeast_attributes</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">attribute</span>, <span class="va">label</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 10 × 2
+##    attribute label            
+##    &lt;chr&gt;     &lt;chr&gt;            
+##  1 accno     Accession        
+##  2 mcg       McGeoch signal   
+##  3 gvh       VonHeijne signal 
+##  4 alm       Membrane spanning
+##  5 mit       Mitochondrial    
+##  6 erl       ER-retention     
+##  7 pox       Peroxisomal      
+##  8 vac       Vacuolar         
+##  9 nuc       Nuclear          
+## 10 loc       Localization</code></pre>
+<p>Two methods (<code>mcg</code> and <code>gvh</code>) predict the same thing: a signal sequence, the N-terminal part of a protein that tells
+the cell to export it. The others score a signal for one location each: the membrane, mitochondria, the ER lumen,
+peroxisomes, the vacuole or the nucleus. <code>erl</code> is a binary attribute: the presence of the “HDEL” signal. The
+documentation also lists the number of proteins per class:</p>
+<pre><code>  CYT (cytosolic or cytoskeletal)                    463
+  NUC (nuclear)                                      429
+  MIT (mitochondrial)                                244
+  ME3 (membrane protein, no N-terminal signal)       163
+  ME2 (membrane protein, uncleaved signal)            51
+  ME1 (membrane protein, cleaved signal)              44
+  EXC (extracellular)                                 37
+  VAC (vacuolar)                                      30
+  POX (peroxisomal)                                   20
+  ERL (endoplasmic reticulum lumen)                    5</code></pre>
+<p>The classes are far from balanced: most proteins are cytosolic or nuclear, and there are only five ER-lumen proteins.</p>
+<p>The data file has no header, so the column names come from the attribute file:</p>
+<div class="sourceCode" id="cb955"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/yeast.data"</span>,</span>
+<span>                  col_names <span class="op">=</span> <span class="va">yeast_attributes</span><span class="op">$</span><span class="va">attribute</span>,</span>
+<span>                  show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">yeast</span></span></code></pre></div>
+<pre><code>## # A tibble: 1,484 × 10
+##   accno        mcg   gvh   alm   mit   erl   pox   vac   nuc loc  
+##   &lt;chr&gt;      &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;
+## 1 ADT1_YEAST  0.58  0.61  0.47  0.13   0.5   0    0.48  0.22 MIT  
+## 2 ADT2_YEAST  0.43  0.67  0.48  0.27   0.5   0    0.53  0.22 MIT  
+## 3 ADT3_YEAST  0.64  0.62  0.49  0.15   0.5   0    0.53  0.22 MIT  
+## 4 AAR2_YEAST  0.58  0.44  0.57  0.13   0.5   0    0.54  0.22 NUC  
+## 5 AATM_YEAST  0.42  0.44  0.48  0.54   0.5   0    0.48  0.22 MIT  
+## 6 AATC_YEAST  0.51  0.4   0.56  0.17   0.5   0.5  0.49  0.22 CYT  
+## # ℹ 1,478 more rows</code></pre>
+</div>
+<div id="eda-yeast-verify" class="section level3" number="15.3.2">
+<h3>
+<span class="header-section-number">15.3.2</span> Verifying the data<a class="anchor" aria-label="anchor" href="#eda-yeast-verify"><i class="fas fa-link"></i></a>
+</h3>
+<p>The documentation says 1484 proteins, no missing values, and gives the class counts above. Check all three:</p>
+<div class="sourceCode" id="cb957"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">yeast</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 1484   10</code></pre>
+<div class="sourceCode" id="cb959"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">yeast</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<div class="sourceCode" id="cb961"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">loc</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 10 × 2
+##    loc       n
+##    &lt;chr&gt; &lt;int&gt;
+##  1 CYT     463
+##  2 NUC     429
+##  3 MIT     244
+##  4 ME3     163
+##  5 ME2      51
+##  6 ME1      44
+##  7 EXC      35
+##  8 VAC      30
+##  9 POX      20
+## 10 ERL       5</code></pre>
+<p>The class counts add up to 1484, but EXC has 35 proteins where the documentation says 37. The numbers in the
+documentation add up to 1486, so the documentation contains an error. Are there duplicates?</p>
+<div class="sourceCode" id="cb963"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">accno</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 22</code></pre>
+<div class="sourceCode" id="cb965"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="fu">distinct</span><span class="op">(</span><span class="va">yeast</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 1462</code></pre>
+<p>Twenty-two proteins occur twice, and the two rows are completely identical (<code>distinct()</code> removes exactly 22 rows). They
+may be proteins encoded by two genes, or an error; either way they would count twice in an analysis per protein.
+Here they are removed:</p>
+<div class="sourceCode" id="cb967"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">&lt;-</span> <span class="fu">distinct</span><span class="op">(</span><span class="va">yeast</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="eda-yeast-distributions" class="section level3" number="15.3.3">
+<h3>
+<span class="header-section-number">15.3.3</span> Distributions<a class="anchor" aria-label="anchor" href="#eda-yeast-distributions"><i class="fas fa-link"></i></a>
+</h3>
+<p>All scores lie between 0 and 1. A histogram per variable, made in one go by making the data long:</p>
+<div class="sourceCode" id="cb968"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="va">yeast_attributes</span><span class="op">$</span><span class="va">label</span>, <span class="va">yeast_attributes</span><span class="op">$</span><span class="va">attribute</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">yeast_long</span> <span class="op">&lt;-</span> <span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="va">mcg</span><span class="op">:</span><span class="va">nuc</span>, names_to <span class="op">=</span> <span class="st">"variable"</span>, values_to <span class="op">=</span> <span class="st">"score"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">yeast_long</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">score</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">30</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">variable</span>, nrow <span class="op">=</span> <span class="fl">2</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html">as_labeller</a></span><span class="op">(</span><span class="va">yeast_labels</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span>   <span class="co"># no ticks at 0 and 1: there the labels of neighbouring panels touch</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Score"</span>, y <span class="op">=</span> <span class="st">"Number of proteins"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:eda-yeast-histograms"></span>
+<img src="DAVuR_files/figure-html/eda-yeast-histograms-1.png" alt="Distributions of the eight prediction scores." width="100%"><p class="caption">
+Figure 15.10: Distributions of the eight prediction scores.
+</p>
+</div>
+<p><code>erl</code> (ER-retention) and <code>pox</code> (peroxisomal) are almost constant:</p>
+<div class="sourceCode" id="cb969"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">erl</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 2 × 2
+##     erl     n
+##   &lt;dbl&gt; &lt;int&gt;
+## 1   0.5  1448
+## 2   1      14</code></pre>
+<div class="sourceCode" id="cb971"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">count</span><span class="op">(</span><span class="va">pox</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 2
+##     pox     n
+##   &lt;dbl&gt; &lt;int&gt;
+## 1  0     1447
+## 2  0.5      4
+## 3  0.83    11</code></pre>
+<p>They are informative only for the very few proteins in these rare classes. Note that the binary <code>erl</code> is coded as 0.5 and
+1 instead of 0 and 1, and that none of the other scores shows the two peaks (signal or no signal) you might naively
+expect.</p>
+</div>
+<div id="eda-yeast-relations" class="section level3" number="15.3.4">
+<h3>
+<span class="header-section-number">15.3.4</span> Relations between the scores<a class="anchor" aria-label="anchor" href="#eda-yeast-relations"><i class="fas fa-link"></i></a>
+</h3>
+<p><code><a href="https://ggobi.github.io/ggally/reference/ggpairs.html">GGally::ggpairs()</a></code> shows all pairwise scatter plots, the distributions and the correlations (without <code>erl</code> and <code>pox</code>):</p>
+<div class="sourceCode" id="cb973"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">pair_vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"mcg"</span>, <span class="st">"gvh"</span>, <span class="st">"alm"</span>, <span class="st">"mit"</span>, <span class="st">"vac"</span>, <span class="st">"nuc"</span><span class="op">)</span></span>
+<span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html">all_of</a></span><span class="op">(</span><span class="va">pair_vars</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">GGally</span><span class="fu">::</span><span class="fu"><a href="https://ggobi.github.io/ggally/reference/ggpairs.html">ggpairs</a></span><span class="op">(</span>progress <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                  columnLabels <span class="op">=</span> <span class="va">yeast_labels</span><span class="op">[</span><span class="va">pair_vars</span><span class="op">]</span>,</span>
+<span>                  labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labellers.html">label_wrap_gen</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>,</span>
+<span>                  lower <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>continuous <span class="op">=</span> <span class="fu">GGally</span><span class="fu">::</span><span class="fu"><a href="https://ggobi.github.io/ggally/reference/wrap.html">wrap</a></span><span class="op">(</span><span class="st">"points"</span>, alpha <span class="op">=</span> <span class="fl">0.2</span>, size <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.75</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span>   <span class="co"># applies to every panel; no labels at the panel edges</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">7</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:eda-yeast-pairs"></span>
+<img src="DAVuR_files/figure-html/eda-yeast-pairs-1.png" alt="Pairwise relations between six prediction scores." width="100%"><p class="caption">
+Figure 15.11: Pairwise relations between six prediction scores.
+</p>
+</div>
+<p>The only clear correlation is between <code>mcg</code> and <code>gvh</code>, the two methods that predict the same signal. It would be
+surprising if they did <em>not</em> correlate. Still, the correlation is moderate:</p>
+<div class="sourceCode" id="cb974"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">mcg</span>, <span class="va">gvh</span><span class="op">)</span>,</span>
+<span>            r_squared <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">mcg</span>, <span class="va">gvh</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 2
+##       r r_squared
+##   &lt;dbl&gt;     &lt;dbl&gt;
+## 1 0.583     0.340</code></pre>
+<p>One score explains only a third of the variation in the other (<span class="math inline">\(R^2\)</span> = 0.34): the two methods disagree quite often.</p>
+</div>
+<div id="eda-yeast-classes" class="section level3" number="15.3.5">
+<h3>
+<span class="header-section-number">15.3.5</span> Scores per class<a class="anchor" aria-label="anchor" href="#eda-yeast-classes"><i class="fas fa-link"></i></a>
+</h3>
+<p>The real question is which scores separate the classes. Boxplots per class, with the classes in order of frequency
+(<code>fct_infreq()</code>, section <a href="ggplot2-adv.html#fct-order">13.3</a>):</p>
+<div class="sourceCode" id="cb976"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast_long</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="va">variable</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"erl"</span>, <span class="st">"pox"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>loc <span class="op">=</span> <span class="fu">fct_infreq</span><span class="op">(</span><span class="va">loc</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">loc</span>, y <span class="op">=</span> <span class="va">score</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span>outlier.size <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="va">variable</span>, ncol <span class="op">=</span> <span class="fl">2</span>, labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html">as_labeller</a></span><span class="op">(</span><span class="va">yeast_labels</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Localisation"</span>, y <span class="op">=</span> <span class="st">"Score"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">90</span>, vjust <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:eda-yeast-boxplots"></span>
+<img src="DAVuR_files/figure-html/eda-yeast-boxplots-1.png" alt="Prediction scores per localisation class, most frequent class first." width="100%"><p class="caption">
+Figure 15.12: Prediction scores per localisation class, most frequent class first.
+</p>
+</div>
+<p>Several scores separate some classes: <code>alm</code> (membrane spanning) is low for the membrane classes ME1-ME3, <code>mit</code> is high
+for mitochondrial proteins, and <code>mcg</code>/<code>gvh</code> are high for the classes with a signal sequence (ME1, ME2, EXC, ERL). <code>nuc</code> is only a little
+higher for nuclear proteins, and <code>vac</code> separates nothing. A table of means per class gives the same in numbers:</p>
+<div class="sourceCode" id="cb977"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>, <span class="fu">across</span><span class="op">(</span><span class="va">mcg</span><span class="op">:</span><span class="va">nuc</span>, <span class="va">mean</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">loc</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 10 × 10
+##    loc       n   mcg   gvh   alm   mit   erl     pox   vac   nuc
+##    &lt;chr&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+##  1 CYT     444 0.481 0.471 0.533 0.224 0.505 0.00113 0.502 0.259
+##  2 NUC     426 0.453 0.457 0.529 0.228 0.504 0       0.495 0.333
+##  3 MIT     244 0.521 0.533 0.517 0.404 0.5   0.00885 0.502 0.241
+##  4 ME3     163 0.431 0.490 0.364 0.213 0.503 0       0.510 0.27 
+##  5 ME2      51 0.722 0.603 0.415 0.283 0.510 0       0.510 0.245
+##  6 ME1      44 0.789 0.757 0.376 0.312 0.5   0       0.513 0.268
+##  7 EXC      35 0.735 0.717 0.493 0.292 0.5   0       0.456 0.227
+##  8 VAC      30 0.548 0.526 0.465 0.201 0.5   0       0.525 0.251
+##  9 POX      20 0.521 0.508 0.506 0.248 0.5   0.424   0.503 0.234
+## 10 ERL       5 0.792 0.772 0.482 0.336 1     0       0.546 0.246</code></pre>
+<p>A density plot per class shows the overlap well. To keep it readable, the small classes are lumped together with
+<code>fct_lump_n()</code>:</p>
+<div class="sourceCode" id="cb979"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>loc <span class="op">=</span> <span class="fu">fct_lump_n</span><span class="op">(</span><span class="va">loc</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">mit</span>, colour <span class="op">=</span> <span class="va">loc</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_density.html">geom_density</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Mitochondrial score"</span>, y <span class="op">=</span> <span class="st">"Density"</span>, colour <span class="op">=</span> <span class="st">"Localisation"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-yeast-density"></span>
+<img src="DAVuR_files/figure-html/eda-yeast-density-1.png" alt="Density of the mitochondrial score per class." width="90%"><p class="caption">
+Figure 15.13: Density of the mitochondrial score per class.
+</p>
+</div>
+<p>Mitochondrial proteins tend to score higher, but the overlap with the other classes is large: on this score alone
+you can’t predict the localisation of a protein.</p>
+<div class="attention">
+<p><strong>One variable at a time can miss a pattern.</strong> Density plots and boxplots look at one variable at a time. Two variables
+that are useless on their own can separate classes perfectly <em>together</em>. This simulated example follows an
+“exclusive or” (XOR) rule: patients are sick when exactly one of the two variables is positive.</p>
+<div class="sourceCode" id="cb980"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="va">xor_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>dosage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">600</span>, min <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, max <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
+<span>                   response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">600</span>, min <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, max <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
+<span>                   patient <span class="op">=</span> <span class="fu">if_else</span><span class="op">(</span><span class="op">(</span><span class="va">dosage</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">!=</span> <span class="op">(</span><span class="va">response</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span>, <span class="st">"sick"</span>, <span class="st">"healthy"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_density</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">xor_data</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">dosage</span>, colour <span class="op">=</span> <span class="va">patient</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_density.html">geom_density</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Dosage"</span>, y <span class="op">=</span> <span class="st">"Density"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span></span>
+<span><span class="va">p_scatter</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">xor_data</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">dosage</span>, y <span class="op">=</span> <span class="va">response</span>, colour <span class="op">=</span> <span class="va">patient</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Dosage"</span>, y <span class="op">=</span> <span class="st">"Response"</span>, colour <span class="op">=</span> <span class="st">"Patient"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p_density</span> <span class="op">+</span> <span class="va">p_scatter</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:eda-xor"></span>
+<img src="DAVuR_files/figure-html/eda-xor-1.png" alt="Simulated XOR data: the dosage alone separates nothing (left); dosage and response together separate the patients perfectly (right)." width="100%"><p class="caption">
+Figure 15.14: Simulated XOR data: the dosage alone separates nothing (left); dosage and response together separate the patients perfectly (right).
+</p>
+</div>
+<p>The density plot (left) suggests that <code>dosage</code> is useless; the scatter plot (right) shows the perfect pattern. So also
+look at pairs of variables coloured by class.</p>
+</div>
+</div>
+<div id="eda-pca" class="section level3" number="15.3.6">
+<h3>
+<span class="header-section-number">15.3.6</span> An overview of all scores: PCA<a class="anchor" aria-label="anchor" href="#eda-pca"><i class="fas fa-link"></i></a>
+</h3>
+<p>With many numeric variables you can’t look at all combinations. A <strong>principal component analysis</strong> (PCA) combines the
+variables into new axes, the <em>principal components</em>: PC1 is the direction in which the data vary most, PC2 the direction
+with the most remaining variation (perpendicular to PC1), and so on. A plot of the first two components is then the
+most informative 2D view of all variables together.</p>
+<p>PCA compares variables with each other, so they must be on the same scale: <code>scale. = TRUE</code> normalises them to
+z-scores first. <code>erl</code> and <code>pox</code> are left out (almost constant):</p>
+<div class="sourceCode" id="cb981"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">yeast_pca</span> <span class="op">&lt;-</span> <span class="va">yeast</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="va">mcg</span>, <span class="va">gvh</span>, <span class="va">alm</span>, <span class="va">mit</span>, <span class="va">vac</span>, <span class="va">nuc</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/prcomp.html">prcomp</a></span><span class="op">(</span>scale. <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">yeast_pca</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Importance of components:
+##                          PC1   PC2   PC3   PC4   PC5    PC6
+## Standard deviation     1.343 1.104 0.979 0.915 0.881 0.6371
+## Proportion of Variance 0.301 0.203 0.160 0.139 0.129 0.0677
+## Cumulative Proportion  0.301 0.504 0.664 0.803 0.932 1.0000</code></pre>
+<p>The “Proportion of Variance” row shows how much of the total variation each component captures. A plot of it (a “scree
+plot”) helps to decide how many components matter:</p>
+<div class="sourceCode" id="cb983"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>component <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">yeast_pca</span><span class="op">$</span><span class="va">sdev</span><span class="op">)</span>,</span>
+<span>       variance <span class="op">=</span> <span class="va">yeast_pca</span><span class="op">$</span><span class="va">sdev</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">yeast_pca</span><span class="op">$</span><span class="va">sdev</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">component</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">variance</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Principal component"</span>, y <span class="op">=</span> <span class="st">"Proportion of variance"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-pca-variance"></span>
+<img src="DAVuR_files/figure-html/eda-pca-variance-1.png" alt="Proportion of the variance per principal component." width="60%"><p class="caption">
+Figure 15.15: Proportion of the variance per principal component.
+</p>
+</div>
+<p>The variance is spread over all components (PC1 has 30%): the scores are largely independent of each other, as the
+correlations already showed. The <strong>loadings</strong> (in <code>rotation</code>) tell how much each original variable contributes to a
+component:</p>
+<div class="sourceCode" id="cb984"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">yeast_pca</span><span class="op">$</span><span class="va">rotation</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##       PC1   PC2
+## mcg -0.62  0.09
+## gvh -0.64  0.01
+## alm  0.34  0.47
+## mit -0.22  0.49
+## vac -0.13 -0.62
+## nuc  0.19 -0.38</code></pre>
+<p>PC1 is mainly <code>mcg</code> and <code>gvh</code> (the signal sequence), PC2 mainly <code>mit</code>, <code>alm</code> against <code>vac</code> and <code>nuc</code>. The new
+coordinates of the proteins (the <em>scores</em>) are in <code>yeast_pca$x</code>; plot the first two, coloured by class:</p>
+<div class="sourceCode" id="cb986"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">yeast_pca</span><span class="op">$</span><span class="va">x</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>loc <span class="op">=</span> <span class="fu">fct_lump_n</span><span class="op">(</span><span class="va">yeast</span><span class="op">$</span><span class="va">loc</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">PC1</span>, y <span class="op">=</span> <span class="va">PC2</span>, colour <span class="op">=</span> <span class="va">loc</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.5</span>, size <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"Localisation"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:eda-pca-plot"></span>
+<img src="DAVuR_files/figure-html/eda-pca-plot-1.png" alt="The proteins on the first two principal components." width="80%"><p class="caption">
+Figure 15.16: The proteins on the first two principal components.
+</p>
+</div>
+<p>The lumped small classes (“Other”: mostly ME1, ME2 and EXC) lie on the left. The loadings explain why: a low PC1
+means high <code>mcg</code> and <code>gvh</code> scores, and these classes have a signal sequence. Mitochondrial proteins lean upwards (PC2
+is partly <code>mit</code>). But the large classes CYT, NUC and ME3 overlap almost completely. Separating all classes will need all variables together and a real classification model, and will not be perfect. Other ways to look
+for structure, such as clustering (k-means, hierarchical clustering), belong to a statistics or machine learning
+course.</p>
+</div>
+</div>
+<div id="eda-key-points" class="section level2" number="15.4">
+<h2>
+<span class="header-section-number">15.4</span> Key points<a class="anchor" aria-label="anchor" href="#eda-key-points"><i class="fas fa-link"></i></a>
+</h2>
+<div class="definitions">
+<ul>
+<li>An EDA checks whether a dataset can answer the question it was collected for. Follow the checklist
+(section <a href="eda.html#eda-checklist">15.1</a>), describe every result in text and show your code.</li>
+<li>Read with care: unusual missing-value codes (<code>na = "?"</code>), names and types from a codebook, and check the result
+(<code><a href="https://readr.tidyverse.org/reference/spec.html">spec()</a></code>, <code>select(where(is.character))</code>).</li>
+<li>Verify the data against the documentation: dimensions, counts per class, value ranges. Documentation can be wrong too.</li>
+<li>Look for duplicates (<code>distinct()</code>), constant columns (<code>n_distinct() == 1</code>) and impossible values.</li>
+<li>Count missing values per column: <code>summarise(across(everything(), \(x) sum(is.na(x))))</code>. Missing data often come in
+blocks. Never <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code> without naming the columns that must be complete.</li>
+<li>Outliers: the boxplot rule is 1.5 × IQR beyond the first or third quartile. An outlier is not an error by definition.</li>
+<li>Use domain knowledge before you call data corrupt (packs per year were pack-years).</li>
+<li>
+<code><a href="https://ggplot2.tidyverse.org/reference/lims.html">ylim()</a></code> removes data; zoom with <code><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian()</a></code>.</li>
+<li>Recode: <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> for categories, <code><a href="https://rdrr.io/r/base/Log.html">log10()</a></code> for right-skewed data, min-max or z-scores to compare variables.</li>
+<li>Relations: scatter plots with jitter and <code>alpha</code>, correlation heatmaps (<code><a href="https://rdrr.io/r/stats/cor.html">cor()</a></code> + <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> + <code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile()</a></code>),
+<code><a href="https://ggobi.github.io/ggally/reference/ggpairs.html">GGally::ggpairs()</a></code>. One extreme point can change a smoother completely.</li>
+<li>Compare every variable with the dependent variable: boxplots per class with <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> + <code><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap()</a></code>,
+percentages with <code>summarise(.by = )</code>, contingency tables with <code>count()</code>. Also look at pairs of variables (XOR).</li>
+<li>PCA: <code>prcomp(scale. = TRUE)</code>; <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> for the variance per component, <code>rotation</code> for the loadings, <code>x</code> for the scores.</li>
+</ul>
+</div>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="date-time.html"><span class="header-section-number">14</span> Working with date-time data</a></div>
+<div class="next"><a href="interactivity.html"><span class="header-section-number">16</span> Adding interactivity</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#eda"><span class="header-section-number">15</span> Exploratory Data Analysis</a></li>
+<li><a class="nav-link" href="#eda-checklist"><span class="header-section-number">15.1</span> An EDA checklist</a></li>
+<li>
+<a class="nav-link" href="#eda-cervical"><span class="header-section-number">15.2</span> Case study: risk factors for cervical cancer</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#eda-codebook"><span class="header-section-number">15.2.1</span> The data and the codebook</a></li>
+<li><a class="nav-link" href="#eda-read-cervical"><span class="header-section-number">15.2.2</span> Reading the data</a></li>
+<li><a class="nav-link" href="#eda-verify-cervical"><span class="header-section-number">15.2.3</span> Verifying the data</a></li>
+<li><a class="nav-link" href="#eda-missing-cervical"><span class="header-section-number">15.2.4</span> Missing data</a></li>
+<li><a class="nav-link" href="#eda-univariate"><span class="header-section-number">15.2.5</span> One variable at a time</a></li>
+<li><a class="nav-link" href="#eda-transform"><span class="header-section-number">15.2.6</span> Recoding and transforming variables</a></li>
+<li><a class="nav-link" href="#eda-targets"><span class="header-section-number">15.2.7</span> The dependent variables</a></li>
+<li><a class="nav-link" href="#eda-relations"><span class="header-section-number">15.2.8</span> Relations between variables</a></li>
+<li><a class="nav-link" href="#eda-cervical-target"><span class="header-section-number">15.2.9</span> Relations with the dependent variable</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#eda-yeast"><span class="header-section-number">15.3</span> Case study: protein localisation in yeast</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#eda-yeast-data"><span class="header-section-number">15.3.1</span> The data</a></li>
+<li><a class="nav-link" href="#eda-yeast-verify"><span class="header-section-number">15.3.2</span> Verifying the data</a></li>
+<li><a class="nav-link" href="#eda-yeast-distributions"><span class="header-section-number">15.3.3</span> Distributions</a></li>
+<li><a class="nav-link" href="#eda-yeast-relations"><span class="header-section-number">15.3.4</span> Relations between the scores</a></li>
+<li><a class="nav-link" href="#eda-yeast-classes"><span class="header-section-number">15.3.5</span> Scores per class</a></li>
+<li><a class="nav-link" href="#eda-pca"><span class="header-section-number">15.3.6</span> An overview of all scores: PCA</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#eda-key-points"><span class="header-section-number">15.4</span> Key points</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MichielNoback/davur_ebook/blob/main/15-eda.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MichielNoback/davur_ebook/edit/main/15-eda.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
