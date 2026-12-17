@@ -14,7 +14,29 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Chapter 13 Package ggplot2 revisited | Data Analysis and Visualization using R">
 <meta name="twitter:description" content="In this chapter you will learn what to do when a scatter plot has too many points, or when there are many measurements per x value; how to put categories in a meaningful order with forcats; how to...">
-<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- JS --><script src="libs/vendor/clipboard.min.js"></script><script src="libs/vendor/fuse.js"></script><link rel="stylesheet" href="libs/fontawesome/css/all.min.css">
+<script>
+    /* Offline search: bs4_book.js loads its index with fetch('search.json'), which browsers block under file://.
+       There the index comes from search_index.js (window.BOOK_SEARCH_INDEX), loaded on the first search. */
+    (function () {
+      if (location.protocol !== "file:") return;
+      var realFetch = window.fetch;
+      window.fetch = function (url) {
+        if (String(url) !== "search.json") return realFetch.apply(this, arguments);
+        return new Promise(function (resolve, reject) {
+          function done() {
+            resolve({ json: function () { return Promise.resolve(window.BOOK_SEARCH_INDEX); } });
+          }
+          if (window.BOOK_SEARCH_INDEX) return done();
+          var s = document.createElement("script");
+          s.src = "search_index.js";
+          s.onload = done;
+          s.onerror = function () { reject(new Error("search_index.js not found")); };
+          document.head.appendChild(s);
+        });
+      };
+    })();
+  </script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.12.0/transition.js"></script><script src="libs/bs3compat-0.12.0/tabs.js"></script><script src="libs/bs3compat-0.12.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
@@ -29,7 +51,7 @@
 <script src="libs/girafe-binding-0.9.9/girafe.js"></script><link href="libs/liberation-sans-0.6.0/css/liberation-sans.css" rel="stylesheet">
 <link href="libs/liberation-serif-0.6.0/css/liberation-serif.css" rel="stylesheet">
 <link href="libs/liberation-mono-0.6.0/css/liberation-mono.css" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+<script src="libs/vendor/autocomplete.jquery.min.js"></script><script src="libs/vendor/mark.min.js"></script><!-- CSS --><style type="text/css">
     
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
   </style>
@@ -826,7 +848,7 @@ control group.</p>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-16.</p>
+    <p>"<strong>Data Analysis and Visualization using R</strong>" was written by Michiel Noback. It was last built on 2026-12-17.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">
@@ -834,34 +856,28 @@ control group.</p>
   </div>
 
 </div></div>
-</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    var src = "true";
-    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
-    if (location.protocol !== "file:")
-      if (/^https?:/.test(src))
-        src = src.replace(/^https?:/, '');
-    script.src = src;
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
-for (let popover of popovers) {
-  const div = document.createElement('div');
-  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
-  div.innerHTML = popover.getAttribute('data-content');
-
-  var has_math = div.querySelector("span.math");
-  if (has_math) {
-    document.body.appendChild(div);
-    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
-    MathJax.Hub.Queue(function() {
-      popover.setAttribute('data-content', div.innerHTML);
-      document.body.removeChild(div);
-    })
-  }
-}
-</script>
+</footer><!-- MathJax 3, local copy (DAVuR offline change 3). Footnote popovers with math are typeset once the page is ready
+     (port of bookdown's MathJax 2 code). --><script>
+  window.MathJax = {
+    startup: {
+      pageReady: function () {
+        return MathJax.startup.defaultPageReady().then(function () {
+          var popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+          popovers.forEach(function (popover) {
+            var div = document.createElement("div");
+            div.setAttribute("style", "position: absolute; top: 0; left: 0; width: 0; height: 0; overflow: hidden; visibility: hidden;");
+            div.innerHTML = popover.getAttribute("data-content");
+            if (!div.querySelector("span.math")) return;
+            document.body.appendChild(div);
+            MathJax.typesetPromise([div]).then(function () {
+              popover.setAttribute("data-content", div.innerHTML);
+              document.body.removeChild(div);
+            });
+          });
+        });
+      }
+    }
+  };
+</script><script id="MathJax-script" async src="libs/vendor/mathjax/tex-svg.js"></script>
 </body>
 </html>
