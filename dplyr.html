@@ -239,7 +239,7 @@ with <code>|&gt;</code> (section <a href="basic-r.html#pipe-intro">3.12</a>).</p
 <p>The main example of this chapter is <code>penguins</code>: measurements of 344 penguins of three species, on three islands in
 the Palmer Archipelago (Antarctica). This dataset has been part of R since version 4.5, so you don’t need to load
 anything. <code>glimpse()</code> (from dplyr) shows its structure, like <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code>:</p>
-<div class="sourceCode" id="cb564"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb567"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">glimpse</span><span class="op">(</span><span class="va">penguins</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Rows: 344
 ## Columns: 8
@@ -256,7 +256,7 @@ missing values (<code>NA</code>): real data is rarely complete. (You may also se
 <code>bill_length_mm</code>, from the package <code>palmerpenguins</code>; the data is the same.)</p>
 <p><code>penguins</code> is a regular data frame. dplyr verbs return a <strong>tibble</strong> (section <a href="complex-datatypes.html#data-frame-creation">4.3.1</a>), the tidyverse version
 of a data frame that prints more compactly. Convert it once, so the examples print nicely:</p>
-<div class="sourceCode" id="cb566"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb569"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">penguins</span><span class="op">)</span></span>
 <span><span class="va">penguins_tbl</span></span></code></pre></div>
 <pre><code>## # A tibble: 344 × 8
@@ -271,7 +271,7 @@ of a data frame that prints more compactly. Convert it once, so the examples pri
 ## # ℹ 338 more rows</code></pre>
 <p>The second example is the dose-response data of chapter <a href="ggplot2.html#ggplot2">6</a>, in long (tidy) format with one row
 per patient per dose. The code is the same as in section <a href="ggplot2.html#ggplot-tidy-data">6.2.2</a>, with readr to read the file:</p>
-<div class="sourceCode" id="cb568"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb571"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://readr.tidyverse.org">readr</a></span><span class="op">)</span></span>
 <span><span class="va">dose_response_long</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/dose_response.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>,</span>
 <span>                                 col_types <span class="op">=</span> <span class="st">"cfiiii"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -298,7 +298,7 @@ per patient per dose. The code is the same as in section <a href="ggplot2.html#g
 </h2>
 <p>A data analysis is a series of steps. Suppose you want the mean body mass of the female penguins per species.
 Without a pipe, you either store every intermediate result in a variable:</p>
-<div class="sourceCode" id="cb570"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb573"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">females</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">penguins_tbl</span>, <span class="va">sex</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span></span>
 <span><span class="fu">summarise</span><span class="op">(</span><span class="va">females</span>, mean_mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">body_mass</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">species</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 3 × 2
@@ -308,11 +308,11 @@ Without a pipe, you either store every intermediate result in a variable:</p>
 ## 2 Gentoo        4680.
 ## 3 Chinstrap     3527.</code></pre>
 <p>or nest the function calls, which has to be read from the inside out:</p>
-<div class="sourceCode" id="cb572"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb575"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">summarise</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">penguins_tbl</span>, <span class="va">sex</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span>, mean_mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">body_mass</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">species</span><span class="op">)</span></span></code></pre></div>
 <p>With the pipe, the code reads from top to bottom, like a recipe: <em>take the penguins, then keep the females, then
 calculate the mean mass per species</em>:</p>
-<div class="sourceCode" id="cb573"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb576"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">sex</span> <span class="op">==</span> <span class="st">"female"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span>mean_mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">body_mass</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">species</span><span class="op">)</span></span></code></pre></div>
@@ -325,7 +325,7 @@ calculate the mean mass per species</em>:</p>
 <p>Put each step on its own line, with the <code>|&gt;</code> at the end of the line. The verbs used here are explained below.
 A pipeline can end in a plot: the data frame then goes into the <code>data</code> argument of <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot()</a></code>. Note that within
 ggplot2 the layers are added with <code>+</code>, not with <code>|&gt;</code>:</p>
-<div class="sourceCode" id="cb575"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb578"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">species</span>, y <span class="op">=</span> <span class="va">body_mass</span>, fill <span class="op">=</span> <span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -352,7 +352,7 @@ For everything in this book they do the same.</p>
 </h3>
 <p><code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code> keeps the rows for which a condition is <code>TRUE</code>. You can use all comparison and logical operators of
 section <a href="basic-r.html#operators">3.7</a>:</p>
-<div class="sourceCode" id="cb576"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb579"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">species</span> <span class="op">==</span> <span class="st">"Gentoo"</span>, <span class="va">body_mass</span> <span class="op">&gt;</span> <span class="fl">6000</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 2 × 8
@@ -362,7 +362,7 @@ section <a href="basic-r.html#operators">3.7</a>:</p>
 ## 2 Gentoo  Biscoe     59.6     17           230      6050 male   2007</code></pre>
 <p>Several conditions separated by commas must <em>all</em> be <code>TRUE</code> (the same as <code>&amp;</code>). For “or”, use <code>|</code>; to compare with
 several values, use <code>%in%</code>:</p>
-<div class="sourceCode" id="cb578"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb581"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">island</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Dream"</span>, <span class="st">"Torgersen"</span><span class="op">)</span>, <span class="va">bill_len</span> <span class="op">&gt;</span> <span class="fl">48</span> <span class="op">|</span> <span class="va">bill_dep</span> <span class="op">&lt;</span> <span class="fl">16</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 43 × 8
@@ -376,7 +376,7 @@ several values, use <code>%in%</code>:</p>
 ## 6 Chinstrap Dream         51.3     18.2         197      3750 male    2007
 ## # ℹ 37 more rows</code></pre>
 <p>More helpers: <code>between(x, low, high)</code> (both ends included) and <code><a href="https://rdrr.io/r/base/NA.html">is.na()</a></code>:</p>
-<div class="sourceCode" id="cb580"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb583"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu">between</span><span class="op">(</span><span class="va">flipper_len</span>, <span class="fl">200</span>, <span class="fl">205</span><span class="op">)</span>, <span class="va">year</span> <span class="op">==</span> <span class="fl">2009</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 11 × 8
@@ -389,7 +389,7 @@ several values, use <code>%in%</code>:</p>
 ## 5 Gentoo    Biscoe        48.4     14.4         203      4625 female  2009
 ## 6 Chinstrap Dream         50.8     18.5         201      4450 male    2009
 ## # ℹ 5 more rows</code></pre>
-<div class="sourceCode" id="cb582"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb585"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 11 × 8
@@ -413,7 +413,7 @@ penguins of unknown sex are dropped as well. Use <code>filter(sex != "male" | is
 </h3>
 <p><code>arrange()</code> sorts the rows by one or more columns, from low to high. Wrap a column in <code>desc()</code> to sort from high to
 low. With more columns, the next column breaks the ties of the previous one. Missing values always end up last.</p>
-<div class="sourceCode" id="cb584"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb587"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">species</span>, <span class="fu">desc</span><span class="op">(</span><span class="va">body_mass</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 344 × 8
@@ -432,7 +432,7 @@ low. With more columns, the next column breaks the ties of the previous one. Mis
 <span class="header-section-number">9.3.3</span> Unique rows with <code>distinct()</code><a class="anchor" aria-label="anchor" href="#distinct"><i class="fas fa-link"></i></a>
 </h3>
 <p><code>distinct()</code> keeps the unique combinations of the given columns, or the unique rows if you give no columns:</p>
-<div class="sourceCode" id="cb586"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb589"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">distinct</span><span class="op">(</span><span class="va">species</span>, <span class="va">island</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 2
@@ -484,7 +484,7 @@ low. With more columns, the next column breaks the ties of the previous one. Mis
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb588"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb591"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">slice_max</span><span class="op">(</span><span class="va">bill_len</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 3 × 8
@@ -506,7 +506,7 @@ exactly <code>n</code>. <code>slice_min()</code> and <code>slice_max()</code> ig
 <span class="header-section-number">9.4.1</span> Keep columns with <code>select()</code><a class="anchor" aria-label="anchor" href="#select"><i class="fas fa-link"></i></a>
 </h3>
 <p><code>select()</code> keeps the columns you name, in that order. A minus sign drops a column, and a colon selects a range:</p>
-<div class="sourceCode" id="cb590"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb593"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">species</span>, <span class="va">island</span>, <span class="va">body_mass</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 344 × 3
@@ -519,7 +519,7 @@ exactly <code>n</code>. <code>slice_min()</code> and <code>slice_max()</code> ig
 ## 5 Adelie  Torgersen      3450
 ## 6 Adelie  Torgersen      3650
 ## # ℹ 338 more rows</code></pre>
-<div class="sourceCode" id="cb592"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb595"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">species</span>, <span class="va">bill_len</span><span class="op">:</span><span class="va">flipper_len</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 344 × 4
@@ -578,7 +578,7 @@ also in <code>across()</code> (chapter <a href="dplyr-advanced.html#dplyr-advanc
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb594"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb597"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">species</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">ends_with</a></span><span class="op">(</span><span class="st">"_len"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 344 × 3
@@ -591,7 +591,7 @@ also in <code>across()</code> (chapter <a href="dplyr-advanced.html#dplyr-advanc
 ## 5 Adelie      36.7         193
 ## 6 Adelie      39.3         190
 ## # ℹ 338 more rows</code></pre>
-<div class="sourceCode" id="cb596"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb599"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="fu">where</span><span class="op">(</span><span class="va">is.factor</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 344 × 3
@@ -611,7 +611,7 @@ also in <code>across()</code> (chapter <a href="dplyr-advanced.html#dplyr-advanc
 </h3>
 <p><code>rename(new_name = old_name)</code> renames columns and keeps all others. <code>rename_with()</code> applies a function to the names
 of (selected) columns. <code>relocate()</code> moves columns to the front, or to a place given with <code>.before</code> or <code>.after</code>:</p>
-<div class="sourceCode" id="cb598"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb601"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">rename</span><span class="op">(</span>mass_g <span class="op">=</span> <span class="va">body_mass</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">rename_with</span><span class="op">(</span><span class="va">toupper</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"bill"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -633,7 +633,7 @@ of (selected) columns. <code>relocate()</code> moves columns to the front, or to
 </h3>
 <p><code>mutate()</code> calculates new columns from existing ones. It is vectorised: the calculation is done for all rows at once.
 A new column can be used immediately in the next one:</p>
-<div class="sourceCode" id="cb600"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb603"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>mass_kg <span class="op">=</span> <span class="va">body_mass</span> <span class="op">/</span> <span class="fl">1000</span>,</span>
 <span>         bill_ratio <span class="op">=</span> <span class="va">bill_len</span> <span class="op">/</span> <span class="va">bill_dep</span>,</span>
@@ -654,7 +654,7 @@ end; use <code>.before</code> or <code>.after</code> to place them elsewhere. Wi
 are kept, and with <code>.keep = "none"</code> only the new ones.</p>
 <p>You can use any vectorised function in <code>mutate()</code>, also your own (chapter <a href="flow-control.html#writing-functions">8.3</a>). Here a z-score:
 how many standard deviations a value lies from the mean:</p>
-<div class="sourceCode" id="cb602"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb605"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">z_score</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="op">(</span><span class="va">x</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
@@ -744,7 +744,7 @@ every z-score.</p>
 <span class="header-section-number">9.4.4</span> Extract a column with <code>pull()</code><a class="anchor" aria-label="anchor" href="#pull"><i class="fas fa-link"></i></a>
 </h3>
 <p><code>pull()</code> gives one column as a vector, like <code>df$col</code>, but at the end of a pipeline:</p>
-<div class="sourceCode" id="cb604"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb607"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">island</span> <span class="op">==</span> <span class="st">"Torgersen"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">pull</span><span class="op">(</span><span class="va">body_mass</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -763,7 +763,7 @@ every z-score.</p>
 <p><code>summarise()</code> reduces a data frame to a single row of summary values. Each summary is a function that turns a
 vector into one value, such as <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html">median()</a></code>, <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code>, <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code>, or <code>n()</code> (the number of
 rows) and <code>n_distinct()</code> (the number of unique values):</p>
-<div class="sourceCode" id="cb606"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb609"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span>n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>            n_islands <span class="op">=</span> <span class="fu">n_distinct</span><span class="op">(</span><span class="va">island</span><span class="op">)</span>,</span>
@@ -781,7 +781,7 @@ rows) and <code>n_distinct()</code> (the number of unique values):</p>
 </h3>
 <p>Summaries become really useful per group. Add <code>.by =</code> with one or more grouping columns, and you get one row per
 group (or per combination of groups):</p>
-<div class="sourceCode" id="cb608"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb611"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span>n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>            mean_mass <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">body_mass</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
@@ -792,7 +792,7 @@ group (or per combination of groups):</p>
 ## 1 Adelie      152     3701.
 ## 2 Gentoo      124     5076.
 ## 3 Chinstrap    68     3733.</code></pre>
-<div class="sourceCode" id="cb610"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb613"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span>n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
@@ -809,7 +809,7 @@ group (or per combination of groups):</p>
 ## 6 Chinstrap male      34     3939.</code></pre>
 <p><code>.by =</code> works in <code>mutate()</code>, <code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code> and the <code>slice_*()</code> functions as well. For instance, the heaviest penguin of
 each species:</p>
-<div class="sourceCode" id="cb612"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb615"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">slice_max</span><span class="op">(</span><span class="va">body_mass</span>, n <span class="op">=</span> <span class="fl">1</span>, by <span class="op">=</span> <span class="va">species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">species</span>, <span class="va">island</span>, <span class="va">sex</span>, <span class="va">body_mass</span><span class="op">)</span></span></code></pre></div>
@@ -827,7 +827,7 @@ each species:</p>
 </h3>
 <p>With <code>.by =</code> in <code>mutate()</code>, a calculation is done separately within every group, while all rows stay. For example,
 the body mass relative to the mean of the same species and sex:</p>
-<div class="sourceCode" id="cb614"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb617"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>mass_vs_mean <span class="op">=</span> <span class="va">body_mass</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">body_mass</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
@@ -845,7 +845,7 @@ the body mass relative to the mean of the same species and sex:</p>
 ## # ℹ 327 more rows</code></pre>
 <p>This matters especially with functions such as <code><a href="https://rdrr.io/r/stats/lag.html">lag()</a></code>. The <code>ChickWeight</code> dataset holds the weight of 50 chicks,
 measured over time. What is the weight gain since the previous weighing?</p>
-<div class="sourceCode" id="cb616"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb619"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">chicks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">ChickWeight</span><span class="op">)</span></span>
 <span><span class="va">chicks</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>gain <span class="op">=</span> <span class="va">weight</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lag.html">lag</a></span><span class="op">(</span><span class="va">weight</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -859,7 +859,7 @@ measured over time. What is the weight gain since the previous weighing?</p>
 ## 4     49     2 2     1         9</code></pre>
 <p>The third row shown (row 13 of the data) is wrong: it compares the first weight of chick 2 with the last weight of
 chick 1. Calculated per chick, the first measurement of every chick correctly gets <code>NA</code>:</p>
-<div class="sourceCode" id="cb618"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb621"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">chicks</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>gain <span class="op">=</span> <span class="va">weight</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lag.html">lag</a></span><span class="op">(</span><span class="va">weight</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">Chick</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">slice</span><span class="op">(</span><span class="fl">11</span><span class="op">:</span><span class="fl">14</span><span class="op">)</span></span></code></pre></div>
@@ -880,7 +880,7 @@ are; otherwise, sort first with <code>arrange(Time)</code>.</p>
 <p><code>.by =</code> groups for one operation only. The older way is <code>group_by()</code>, which you will see in most existing code and
 online answers. It adds grouping information to the data frame, and all following verbs work per group, until you
 call <code>ungroup()</code>:</p>
-<div class="sourceCode" id="cb620"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb623"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">species</span>, <span class="va">sex</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -908,7 +908,7 @@ results in later steps. So:</p>
 <li>prefer <code>.by =</code> for a single grouped step;</li>
 <li>when you use <code>group_by()</code>, end with <code>summarise(..., .groups = "drop")</code> or with <code>ungroup()</code>.</li>
 </ul>
-<div class="sourceCode" id="cb623"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb626"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">species</span>, <span class="va">sex</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -930,7 +930,7 @@ results in later steps. So:</p>
 </h2>
 <p>Counting rows per group is so common that it has its own verb, <code>count()</code>. It is short for
 <code>summarise(n = n(), .by = ...)</code>, with the result sorted by the groups:</p>
-<div class="sourceCode" id="cb625"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb628"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">count</span><span class="op">(</span><span class="va">species</span>, <span class="va">island</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 3
@@ -943,7 +943,7 @@ results in later steps. So:</p>
 ## 5 Gentoo    Biscoe      124</code></pre>
 <p>Use <code>sort = TRUE</code> to put the largest groups first, and <code>name =</code> to give the count column another name than <code>n</code>.
 To get proportions, add a <code>mutate()</code>:</p>
-<div class="sourceCode" id="cb627"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb630"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">count</span><span class="op">(</span><span class="va">island</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>proportion <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -955,7 +955,7 @@ To get proportions, add a <code>mutate()</code>:</p>
 ## 3 Torgersen    52      0.151</code></pre>
 <p>Within <code>summarise()</code>, <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code> of a condition counts how often it is <code>TRUE</code> (section <a href="basic-r.html#logical-math">3.7.3</a>), and <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>
 gives the proportion. So you can count the missing values per species:</p>
-<div class="sourceCode" id="cb629"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb632"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">penguins_tbl</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span>n <span class="op">=</span> <span class="fu">n</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>            missing_sex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span><span class="op">)</span>,</span>

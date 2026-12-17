@@ -191,19 +191,19 @@ them easy. It is installed with the tidyverse, but has to be loaded separately: 
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb827"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb830"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">today</span><span class="op">(</span><span class="op">)</span>   <span class="co"># the output depends on when you run it</span></span></code></pre></div>
 <pre><code>## [1] "2026-12-17"</code></pre>
-<div class="sourceCode" id="cb829"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb832"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">now</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## [1] "2026-12-17 10:37:26 CET"</code></pre>
-<div class="sourceCode" id="cb831"><pre class="downlit sourceCode r">
+<pre><code>## [1] "2026-12-17 16:50:13 CET"</code></pre>
+<div class="sourceCode" id="cb834"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="fu">today</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "Date"</code></pre>
-<div class="sourceCode" id="cb833"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb836"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="fu">now</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "POSIXct" "POSIXt"</code></pre>
-<div class="sourceCode" id="cb835"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb838"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">ymd</span><span class="op">(</span><span class="st">"2025-10-24"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># days since 1970-01-01</span></span></code></pre></div>
 <pre><code>## [1] 20385</code></pre>
 <p>Use a date when the time of day doesn’t matter, and a date-time when it does. Calculations work the way you expect:
@@ -219,7 +219,7 @@ them easy. It is installed with the tidyverse, but has to be loaded separately: 
 </h3>
 <p>File <code>data/time_series_drug_test.txt</code> contains a (fictitious) drug test: 12 subjects, of which 4 controls, were
 measured four times a day for four days, in the Netherlands.</p>
-<div class="sourceCode" id="cb837"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb840"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/time_series_drug_test.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">drug_test</span></span></code></pre></div>
 <pre><code>## # A tibble: 192 × 5
@@ -241,26 +241,26 @@ automatically only in the international notation year-month-day (2025-10-24), an
 </h3>
 <p>The names of the lubridate parsing functions describe the order of the parts: <code>y</code> year, <code>m</code> month, <code>d</code> day,
 <code>h</code> hour, <code>m</code> minute, <code>s</code> second. The separators (<code>/</code>, <code>-</code>, <code>.</code>, space) don’t matter:</p>
-<div class="sourceCode" id="cb839"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb842"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dmy</span><span class="op">(</span><span class="st">"24/10/2025"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-24"</code></pre>
-<div class="sourceCode" id="cb841"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb844"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ymd</span><span class="op">(</span><span class="st">"2025-10-24"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-24"</code></pre>
-<div class="sourceCode" id="cb843"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb846"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">mdy</span><span class="op">(</span><span class="st">"October 24, 2025"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-24"</code></pre>
-<div class="sourceCode" id="cb845"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb848"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:22"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-24 07:22:00 UTC"</code></pre>
-<div class="sourceCode" id="cb847"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb850"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ymd_hms</span><span class="op">(</span><span class="st">"2025-10-24 07:22:31"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-24 07:22:31 UTC"</code></pre>
 <p>Text that doesn’t fit the order becomes <code>NA</code>, with a warning (“failed to parse”). Always check for that.</p>
 <p>The drug test data has the date and the time in two columns. Paste them together and parse the result. The <code>time</code>
 column is printed with seconds (<code>"24/10/2025 07:22:00"</code>), so the function is <code>dmy_hms()</code>. The time zone (<code>tz</code>) is
 explained in section <a href="date-time.html#time-zones">14.3</a>:</p>
-<div class="sourceCode" id="cb849"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb852"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="va">drug_test</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>date <span class="op">=</span> <span class="fu">dmy</span><span class="op">(</span><span class="va">date</span><span class="op">)</span>,</span>
 <span>         date_time <span class="op">=</span> <span class="fu">dmy_hms</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">time</span><span class="op">)</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -272,7 +272,7 @@ explained in section <a href="date-time.html#time-zones">14.3</a>:</p>
 <p>Oops: <code>date</code> was changed first, so <code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code> now gets the new <code>date</code> in the notation 2025-10-24, and <code>dmy_hms()</code>
 fails: all <code>date_time</code> values are <code>NA</code>. Within <code>mutate()</code>, every new column is available to the next one.
 Parse the date-time first:</p>
-<div class="sourceCode" id="cb851"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb854"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/time_series_drug_test.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>date_time <span class="op">=</span> <span class="fu">dmy_hms</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">time</span><span class="op">)</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span>,</span>
 <span>         date <span class="op">=</span> <span class="fu">dmy</span><span class="op">(</span><span class="va">date</span><span class="op">)</span>,</span>
@@ -338,7 +338,7 @@ Its argument <code>orders</code> takes one or more formats, written with these l
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb853"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb856"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mixed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"24/10/2025 07:22"</span>, <span class="st">"2025-10-24 12:45"</span>, <span class="st">"24 Oct 2025 17:32"</span><span class="op">)</span></span>
 <span><span class="fu">parse_date_time</span><span class="op">(</span><span class="va">mixed</span>, orders <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"dmy HM"</span>, <span class="st">"ymd HM"</span><span class="op">)</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-24 07:22:00 CEST" "2025-10-24 12:45:00 CEST"
@@ -351,7 +351,7 @@ Its argument <code>orders</code> takes one or more formats, written with these l
 </h3>
 <p>When year, month and day are in separate columns, <code>make_date()</code> builds the date, and <code>make_datetime()</code> a date-time.
 The built-in <code>airquality</code> data has the columns <code>Month</code> and <code>Day</code> of the year 1973:</p>
-<div class="sourceCode" id="cb855"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb858"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">airquality</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>date <span class="op">=</span> <span class="fu">make_date</span><span class="op">(</span>year <span class="op">=</span> <span class="fl">1973</span>, month <span class="op">=</span> <span class="va">Month</span>, day <span class="op">=</span> <span class="va">Day</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -365,7 +365,7 @@ The built-in <code>airquality</code> data has the columns <code>Month</code> and
 <span class="header-section-number">14.2.5</span> Parsing while reading<a class="anchor" aria-label="anchor" href="#readr-dates"><i class="fas fa-link"></i></a>
 </h3>
 <p>readr can parse dates while reading, when you give the format with <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_date()</a></code> (or <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_datetime()</a></code>, <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_time()</a></code>):</p>
-<div class="sourceCode" id="cb857"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb860"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/time_series_drug_test.txt"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>           col_types <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/cols.html">cols</a></span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_date</a></span><span class="op">(</span>format <span class="op">=</span> <span class="st">"%d/%m/%Y"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -390,12 +390,12 @@ zone of Greenwich without summer time) unless you give <code>tz =</code>. Time z
 Netherlands, summer time ended on Sunday 26 October 2025: at 03:00 the clocks were set back to 02:00. So the night of
 25 to 26 October lasted one hour longer. The drug test spans that night. Compare the time between the last measurement
 of 25 October and the first of 26 October, parsed in UTC and in the Dutch time zone:</p>
-<div class="sourceCode" id="cb859"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb862"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">evening</span> <span class="op">&lt;-</span> <span class="st">"25/10/2025 22:19"</span></span>
 <span><span class="va">morning</span> <span class="op">&lt;-</span> <span class="st">"26/10/2025 07:07"</span></span>
 <span><span class="fu">dmy_hm</span><span class="op">(</span><span class="va">morning</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="va">evening</span><span class="op">)</span>                                                 <span class="co"># UTC: wrong</span></span></code></pre></div>
 <pre><code>## Time difference of 8.8 hours</code></pre>
-<div class="sourceCode" id="cb861"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb864"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="va">morning</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="va">evening</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span>  <span class="co"># right</span></span></code></pre></div>
 <pre><code>## Time difference of 9.8 hours</code></pre>
 <p>In UTC the extra hour is missing. So: when you calculate time spans with local clock times, give the local time zone.</p>
@@ -407,14 +407,14 @@ of 25 October and the first of 26 October, parsed in UTC and in the Dutch time z
 <code>force_tz(x, tz)</code>: the <em>same clock time</em>, in another time zone, so a different moment. Use it to correct a date-time
 that was parsed with the wrong time zone.</li>
 </ul>
-<div class="sourceCode" id="cb863"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb866"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">measured</span> <span class="op">&lt;-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="va">evening</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span></span>
 <span><span class="va">measured</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-25 22:19:00 CEST"</code></pre>
-<div class="sourceCode" id="cb865"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb868"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">with_tz</span><span class="op">(</span><span class="va">measured</span>, <span class="st">"UTC"</span><span class="op">)</span>     <span class="co"># 22:19 in Amsterdam (summer time) is 20:19 UTC</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-25 20:19:00 UTC"</code></pre>
-<div class="sourceCode" id="cb867"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb870"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">force_tz</span><span class="op">(</span><span class="va">measured</span>, <span class="st">"UTC"</span><span class="op">)</span>    <span class="co"># 22:19 UTC: another moment</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-25 22:19:00 UTC"</code></pre>
 </div>
@@ -483,7 +483,7 @@ that was parsed with the wrong time zone.</li>
 </table></div>
 <p>Use them inside <code>mutate()</code>, <code>summarise()</code> or <code>count()</code>. On which days of the week were the samples taken, and what was
 the mean response per time of day for the control and treated subjects? One response is missing, so <code>na.rm = TRUE</code>:</p>
-<div class="sourceCode" id="cb869"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb872"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">count</span><span class="op">(</span><span class="va">drug_test</span>, day <span class="op">=</span> <span class="fu">wday</span><span class="op">(</span><span class="va">date_time</span>, label <span class="op">=</span> <span class="cn">TRUE</span>, week_start <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 4 × 2
 ##   day       n
@@ -492,7 +492,7 @@ the mean response per time of day for the control and treated subjects? One resp
 ## 2 Fri      48
 ## 3 Sat      48
 ## 4 Sun      48</code></pre>
-<div class="sourceCode" id="cb871"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb874"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>hour <span class="op">=</span> <span class="fu">hour</span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">summarise</span><span class="op">(</span>mean_response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">response</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, .by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">hour</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -515,13 +515,13 @@ the mean response per time of day for the control and treated subjects? One resp
 </h3>
 <p>Subtracting two date-times gives a <code>difftime</code>: a number with a unit. R chooses the unit itself, depending on the size of
 the difference:</p>
-<div class="sourceCode" id="cb873"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb876"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:22"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:07"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Time difference of 15 mins</code></pre>
-<div class="sourceCode" id="cb875"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb878"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 22:19"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:07"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Time difference of 15.2 hours</code></pre>
-<div class="sourceCode" id="cb877"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb880"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"27/10/2025 22:19"</span><span class="op">)</span> <span class="op">-</span> <span class="fu">dmy_hm</span><span class="op">(</span><span class="st">"24/10/2025 07:07"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Time difference of 3.63 days</code></pre>
 <div class="attention">
@@ -531,7 +531,7 @@ same unit, but in another dataset it may be another unit. Always convert a diffe
 or, in base R, <code>as.numeric(x, units = "hours")</code>.</p>
 </div>
 <p>The time since the first measurement of each subject, in hours, and the time since the previous measurement:</p>
-<div class="sourceCode" id="cb879"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb882"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">drug_test</span> <span class="op">&lt;-</span> <span class="va">drug_test</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">arrange</span><span class="op">(</span><span class="va">subject</span>, <span class="va">date_time</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>hours <span class="op">=</span> <span class="fu">time_length</span><span class="op">(</span><span class="va">date_time</span> <span class="op">-</span> <span class="fu">first</span><span class="op">(</span><span class="va">date_time</span><span class="op">)</span>, unit <span class="op">=</span> <span class="st">"hour"</span><span class="op">)</span>,</span>
@@ -552,7 +552,7 @@ or, in base R, <code>as.numeric(x, units = "hours")</code>.</p>
 ## # ℹ 10 more rows</code></pre>
 <p>The night of 25 to 26 October is one hour longer than the other nights (section <a href="date-time.html#time-zones">14.3</a>).</p>
 <p>The response over time, with a line per subject:</p>
-<div class="sourceCode" id="cb881"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb884"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">drug_test</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">hours</span>, y <span class="op">=</span> <span class="va">response</span>, group <span class="op">=</span> <span class="va">subject</span>, color <span class="op">=</span> <span class="va">group</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Hours since the first measurement"</span>, y <span class="op">=</span> <span class="st">"Response"</span>, color <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
@@ -577,14 +577,14 @@ Figure 14.1: Response over time, one line per subject, colored by group.
 </ul>
 <p>Usually they give the same result, but not when summer time starts or ends in between, or for months and years
 (which have different lengths):</p>
-<div class="sourceCode" id="cb882"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb885"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">noon</span> <span class="op">&lt;-</span> <span class="fu">ymd_hm</span><span class="op">(</span><span class="st">"2025-10-25 12:00"</span>, tz <span class="op">=</span> <span class="st">"Europe/Amsterdam"</span><span class="op">)</span></span>
 <span><span class="va">noon</span> <span class="op">+</span> <span class="fu">ddays</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>   <span class="co"># exactly 24 hours later: 11:00, because the night was one hour longer</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-26 11:00:00 CET"</code></pre>
-<div class="sourceCode" id="cb884"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb887"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">noon</span> <span class="op">+</span> <span class="fu">days</span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>    <span class="co"># the next day at the same clock time: 12:00</span></span></code></pre></div>
 <pre><code>## [1] "2025-10-26 12:00:00 CET"</code></pre>
-<div class="sourceCode" id="cb886"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb889"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ymd</span><span class="op">(</span><span class="st">"2025-01-31"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/weekday.POSIXt.html">months</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>   <span class="co"># 31 February doesn't exist: NA</span></span></code></pre></div>
 <pre><code>## [1] NA</code></pre>
 <p>Use periods for “the same time tomorrow” or “one month later”, durations for “exactly 24 hours later”.
@@ -658,7 +658,7 @@ in the ISO notation:</p>
 </tbody>
 </table></div>
 <p><code><a href="https://rdrr.io/r/base/format.html">format()</a></code> works on both and is the way to show a date-time as text in any layout:</p>
-<div class="sourceCode" id="cb888"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb891"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="fu">ymd_hm</span><span class="op">(</span><span class="st">"2025-10-24 07:22"</span><span class="op">)</span>, <span class="st">"%A %d %B %Y, %H:%M"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "Friday 24 October 2025, 07:22"</code></pre>
 </div>

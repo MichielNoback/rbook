@@ -159,10 +159,10 @@ read more.</p>
 </h2>
 <p>You need two packages for package development: <code>devtools</code> (which builds, documents, checks and installs packages)
 and <code>usethis</code> (which creates files and settings for you):</p>
-<div class="sourceCode" id="cb999"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1002"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"devtools"</span>, <span class="st">"usethis"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="https://usethis.r-lib.org/reference/create_package.html">usethis::create_package()</a></code> creates a new package in a new folder and opens it as an RStudio project:</p>
-<div class="sourceCode" id="cb1000"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1003"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/create_package.html">create_package</a></span><span class="op">(</span><span class="st">"~/projects/demopackage"</span><span class="op">)</span></span></code></pre></div>
 <p>In this chapter functions are written with their package (<code><a href="https://usethis.r-lib.org/reference/create_package.html">usethis::create_package()</a></code>), to make clear where each
 function comes from. You can also load the packages with <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> (in the console, not in package code).</p>
@@ -183,7 +183,7 @@ See the chapter “The Whole Game” of R Packages for a complete first package.
 <span class="header-section-number">17.2</span> A function and its documentation<a class="anchor" aria-label="anchor" href="#package-function"><i class="fas fa-link"></i></a>
 </h2>
 <p><code>usethis::use_r("plot_growth_curves")</code> creates the file <code>R/plot_growth_curves.R</code>. Put the function in it:</p>
-<div class="sourceCode" id="cb1002"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1005"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plot_growth_curves</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">growth_data</span>, <span class="va">add_smoother</span> <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">plt</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">growth_data</span>,</span>
 <span>                         mapping <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">minutes</span>, y <span class="op">=</span> <span class="va">OD600</span>,</span>
@@ -216,20 +216,20 @@ the console. Change the code, <code>load_all()</code> again, try again: that is 
 </h3>
 <p>The help page of a function is written in comments above the function, with special <code>#'</code> lines (the <em>roxygen</em>
 format). Each <code>@tag</code> starts a part of the help page:</p>
-<div class="sourceCode" id="cb1003"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1003-1"><a href="packages.html#cb1003-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Plot bacterial growth curves</span></span>
-<span id="cb1003-2"><a href="packages.html#cb1003-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
-<span id="cb1003-3"><a href="packages.html#cb1003-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' Plots OD600 against time, coloured by condition, with a different symbol per duplo.</span></span>
-<span id="cb1003-4"><a href="packages.html#cb1003-4" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
-<span id="cb1003-5"><a href="packages.html#cb1003-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param growth_data A data frame in long format with the columns `minutes`,</span></span>
-<span id="cb1003-6"><a href="packages.html#cb1003-6" aria-hidden="true" tabindex="-1"></a><span class="co">#'   `condition`, `duplo` and `OD600`, like [growth_data].</span></span>
-<span id="cb1003-7"><a href="packages.html#cb1003-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param add_smoother Add a smoothed line per condition and duplo? Default `FALSE`.</span></span>
-<span id="cb1003-8"><a href="packages.html#cb1003-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @returns A ggplot object.</span></span>
-<span id="cb1003-9"><a href="packages.html#cb1003-9" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
-<span id="cb1003-10"><a href="packages.html#cb1003-10" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
-<span id="cb1003-11"><a href="packages.html#cb1003-11" aria-hidden="true" tabindex="-1"></a><span class="co">#' plot_growth_curves(growth_data)</span></span>
-<span id="cb1003-12"><a href="packages.html#cb1003-12" aria-hidden="true" tabindex="-1"></a><span class="co">#' plot_growth_curves(growth_data, add_smoother = TRUE)</span></span>
-<span id="cb1003-13"><a href="packages.html#cb1003-13" aria-hidden="true" tabindex="-1"></a>plot_growth_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(growth_data, <span class="at">add_smoother =</span> <span class="cn">FALSE</span>) {</span>
-<span id="cb1003-14"><a href="packages.html#cb1003-14" aria-hidden="true" tabindex="-1"></a>  ...</span></code></pre></div>
+<div class="sourceCode" id="cb1006"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1006-1"><a href="packages.html#cb1006-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Plot bacterial growth curves</span></span>
+<span id="cb1006-2"><a href="packages.html#cb1006-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb1006-3"><a href="packages.html#cb1006-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' Plots OD600 against time, coloured by condition, with a different symbol per duplo.</span></span>
+<span id="cb1006-4"><a href="packages.html#cb1006-4" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
+<span id="cb1006-5"><a href="packages.html#cb1006-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param growth_data A data frame in long format with the columns `minutes`,</span></span>
+<span id="cb1006-6"><a href="packages.html#cb1006-6" aria-hidden="true" tabindex="-1"></a><span class="co">#'   `condition`, `duplo` and `OD600`, like [growth_data].</span></span>
+<span id="cb1006-7"><a href="packages.html#cb1006-7" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param add_smoother Add a smoothed line per condition and duplo? Default `FALSE`.</span></span>
+<span id="cb1006-8"><a href="packages.html#cb1006-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @returns A ggplot object.</span></span>
+<span id="cb1006-9"><a href="packages.html#cb1006-9" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb1006-10"><a href="packages.html#cb1006-10" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
+<span id="cb1006-11"><a href="packages.html#cb1006-11" aria-hidden="true" tabindex="-1"></a><span class="co">#' plot_growth_curves(growth_data)</span></span>
+<span id="cb1006-12"><a href="packages.html#cb1006-12" aria-hidden="true" tabindex="-1"></a><span class="co">#' plot_growth_curves(growth_data, add_smoother = TRUE)</span></span>
+<span id="cb1006-13"><a href="packages.html#cb1006-13" aria-hidden="true" tabindex="-1"></a>plot_growth_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(growth_data, <span class="at">add_smoother =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb1006-14"><a href="packages.html#cb1006-14" aria-hidden="true" tabindex="-1"></a>  ...</span></code></pre></div>
 <p><code>@export</code> makes the function available to the users of the package; functions without it are internal helpers.
 <code><a href="https://devtools.r-lib.org/reference/document.html">devtools::document()</a></code> (Ctrl/Cmd + Shift + D) turns the comments into a help file <code>man/plot_growth_curves.Rd</code> and
 updates <code>NAMESPACE</code>. Then <code>?plot_growth_curves</code> shows the help page. In RStudio, <em>Code → Insert Roxygen Skeleton</em> writes
@@ -243,7 +243,7 @@ the tags for you. More in the chapter “Function documentation” of R Packages
 <p>Many packages come with data, for examples and tests. <code>usethis::use_data_raw("growth_data")</code> creates the script
 <code>data-raw/growth_data.R</code> for the code that makes the dataset (the folder is not part of the built package). Here it
 makes a tidy table from a few measured series:</p>
-<div class="sourceCode" id="cb1004"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1007"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">growth_wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  minutes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">160</span>, by <span class="op">=</span> <span class="fl">16</span><span class="op">)</span>,</span>
 <span>  OD600_control_A <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.023</span>, <span class="fl">0.035</span>, <span class="fl">0.059</span>, <span class="fl">0.099</span>, <span class="fl">0.167</span>, <span class="fl">0.256</span>, <span class="fl">0.349</span>, <span class="fl">0.491</span>, <span class="fl">0.684</span>, <span class="fl">0.821</span>, <span class="fl">0.916</span><span class="op">)</span>,</span>
@@ -261,7 +261,7 @@ data are available as <code>growth_data</code>. tidyr is only needed to <em>make
 added to <code>Imports</code>.</p>
 <p>Datasets are documented in <code>R/data.R</code>: the roxygen comments are followed by the name of the dataset, in quotes.
 Datasets need no <code>@export</code>:</p>
-<div class="sourceCode" id="cb1005"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1008"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#' Bacterial growth data</span></span>
 <span><span class="co">#'</span></span>
 <span><span class="co">#' A small fictitious dataset: the growth of a bacterium in a control medium and</span></span>
@@ -281,7 +281,7 @@ Datasets need no <code>@export</code>:</p>
 <img src="figures/growth_data_help.png" alt=""><p class="caption">The help page of <code>growth_data</code></p>
 </div>
 <p>And the function works on the data:</p>
-<div class="sourceCode" id="cb1006"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1009"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">plot_growth_curves</span><span class="op">(</span><span class="va">growth_data</span>, add_smoother <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <span style="display:block;" id="fig:growth-plot"></span>
@@ -309,7 +309,7 @@ and <strong>NOTE</strong> (fix it if you can; CRAN requires zero). For our packa
 <p>R sees the names <code>minutes</code>, <code>OD600</code>, … in the function, but no variables with these names: it doesn’t know that
 <code><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes()</a></code> looks for them in the data. In package code, write them as <code>.data$minutes</code>: <code>.data</code> (from the package
 <code>rlang</code>) means “the column of the data”. Make <code>.data</code> available in the package with</p>
-<div class="sourceCode" id="cb1008"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1011"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/use_package_doc.html">use_package_doc</a></span><span class="op">(</span><span class="op">)</span>                  <span class="co"># a file for package-level documentation</span></span>
 <span><span class="fu">usethis</span><span class="fu">::</span><span class="fu"><a href="https://usethis.r-lib.org/reference/use_import_from.html">use_import_from</a></span><span class="op">(</span><span class="st">"rlang"</span>, <span class="st">".data"</span><span class="op">)</span>  <span class="co"># adds rlang to Imports and imports .data</span></span></code></pre></div>
 <p>and change the mapping to <code>aes(x = .data$minutes, y = .data$OD600, colour = .data$condition, shape = .data$duplo)</code>
@@ -321,7 +321,7 @@ and <strong>NOTE</strong> (fix it if you can; CRAN requires zero). For our packa
 <p>A test is code that checks that a function does what it should, automatically, every time you change something.
 <code><a href="https://usethis.r-lib.org/reference/use_testthat.html">usethis::use_testthat()</a></code> sets up the package <code>testthat</code>; <code>usethis::use_test("plot_growth_curves")</code> creates the file
 <code>tests/testthat/test-plot_growth_curves.R</code>. A test is a <code>test_that()</code> call with a description and <em>expectations</em>:</p>
-<div class="sourceCode" id="cb1009"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1012"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">test_that</span><span class="op">(</span><span class="st">"plot_growth_curves() returns a ggplot with the right layers"</span>, <span class="op">{</span></span>
 <span>  <span class="va">plt</span> <span class="op">&lt;-</span> <span class="fu">plot_growth_curves</span><span class="op">(</span><span class="va">growth_data</span><span class="op">)</span></span>
 <span>  <span class="fu">expect_true</span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/is_tests.html">is_ggplot</a></span><span class="op">(</span><span class="va">plt</span><span class="op">)</span><span class="op">)</span></span>
@@ -456,7 +456,7 @@ your projects normally share one package library, so updating a package for one 
 colleague who runs your analysis probably has other versions installed.</p>
 <p>The package <code>renv</code> gives each project its own package library and records the exact versions in a file. Work in an
 RStudio project (section <a href="data-io.html#rstudio-projects">5.1.2</a>) and run:</p>
-<div class="sourceCode" id="cb1011"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1014"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/init.html">init</a></span><span class="op">(</span><span class="op">)</span>        <span class="co"># once: give the project its own library and create renv.lock</span></span>
 <span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/install.html">install</a></span><span class="op">(</span><span class="st">"dplyr"</span><span class="op">)</span>  <span class="co"># install packages in the project library (or install.packages())</span></span>
 <span><span class="fu">renv</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/renv/reference/snapshot.html">snapshot</a></span><span class="op">(</span><span class="op">)</span>    <span class="co"># record the installed versions in renv.lock</span></span>

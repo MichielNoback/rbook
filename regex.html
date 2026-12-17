@@ -159,14 +159,14 @@ regex overview;</li>
 <span class="header-section-number">12.1</span> Why patterns?<a class="anchor" aria-label="anchor" href="#regex-why"><i class="fas fa-link"></i></a>
 </h2>
 <p>It is easy enough to look for the word “Chimpanzee” in a vector of species names:</p>
-<div class="sourceCode" id="cb719"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb722"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">animals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Chimpanzee"</span>, <span class="st">"Chimp"</span>, <span class="st">"chimpanzee"</span>, <span class="st">"Camel"</span><span class="op">)</span></span>
 <span><span class="va">animals</span> <span class="op">==</span> <span class="st">"Chimpanzee"</span></span></code></pre></div>
 <pre><code>## [1]  TRUE FALSE FALSE FALSE</code></pre>
 <p>But you want all three variants. You could compare with every variant (<code>animals == "Chimpanzee" | animals == "Chimp" | ...</code>), but it is better to describe the <strong><em>pattern</em></strong>: “a C in upper or lower case, then ‘himp’, optionally followed
 by ‘anzee’”. As a regular expression, that is <code>[Cc]himp(anzee)?</code>. <code>str_detect()</code> tells you which elements contain
 the pattern:</p>
-<div class="sourceCode" id="cb721"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb724"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_detect</span><span class="op">(</span><span class="va">animals</span>, <span class="st">"[Cc]himp(anzee)?"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1]  TRUE  TRUE  TRUE FALSE</code></pre>
 <div class="definitions">
@@ -181,12 +181,12 @@ every programming language and in many tools (editors, command line, databases).
 </h2>
 <p>When you write a regex, check what it matches with <code>str_view()</code>. It shows only the elements with a match, and puts the
 matching parts between <code>&lt;</code> and <code>&gt;</code>:</p>
-<div class="sourceCode" id="cb723"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb726"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_view</span><span class="op">(</span><span class="va">animals</span>, <span class="st">"[Cc]himp(anzee)?"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] │ &lt;Chimpanzee&gt;
 ## [2] │ &lt;Chimp&gt;
 ## [3] │ &lt;chimpanzee&gt;</code></pre>
-<div class="sourceCode" id="cb725"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb728"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_view</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"banana"</span>, <span class="st">"apple"</span>, <span class="st">"cherry"</span><span class="op">)</span>, <span class="st">"an"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] │ b&lt;an&gt;&lt;an&gt;a</code></pre>
 <p>Use <code>str_view()</code> to try every example in this chapter with your own variations: it is the fastest way to learn regex.</p>
@@ -265,7 +265,7 @@ matching parts between <code>&lt;</code> and <code>&gt;</code>:</p>
 <p>A character class, between square brackets, matches one character from a list. The <em>HincII</em> restriction enzyme
 recognises <code>GTYRAC</code>, where <code>Y</code> is a pyrimidine (C or T) and <code>R</code> a purine (A or G)
 (see the <a href="data/ambiguity-codes.html">ambiguity codes</a>):</p>
-<div class="sourceCode" id="cb727"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb730"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sequences</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"GTCAAC"</span>, <span class="st">"GTCGAC"</span>, <span class="st">"GTTGAC"</span>, <span class="st">"aGTTAACa"</span>, <span class="st">"GTGCAC"</span><span class="op">)</span></span>
 <span><span class="fu">str_view</span><span class="op">(</span><span class="va">sequences</span>, <span class="st">"GT[CT][AG]AC"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] │ &lt;GTCAAC&gt;
@@ -385,7 +385,7 @@ recognises <code>GTYRAC</code>, where <code>Y</code> is a pyrimidine (C or T) an
 (it works in base R); write <code>{0,4}</code>.</p>
 </div>
 <p>Dutch dates are written as day, month and year, separated by <code>/</code> or <code>-</code>, with one or two digits for the day and month:</p>
-<div class="sourceCode" id="cb729"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb732"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"15/2/2019"</span>, <span class="st">"15-2-2019"</span>, <span class="st">"15-02-2019"</span>, <span class="st">"015/2/20191"</span>, <span class="st">"15/2/20191"</span><span class="op">)</span></span>
 <span><span class="fu">str_view</span><span class="op">(</span><span class="va">dates</span>, <span class="st">"[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{4}"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] │ &lt;15/2/2019&gt;
@@ -401,7 +401,7 @@ recognises <code>GTYRAC</code>, where <code>Y</code> is a pyrimidine (C or T) an
 </h3>
 <p>To match the whole string, anchor the pattern: <code>^</code> matches the start of the string, and <code>$</code> the end.
 Now the wrong dates no longer match:</p>
-<div class="sourceCode" id="cb731"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb734"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_detect</span><span class="op">(</span><span class="va">dates</span>, <span class="st">"^[0-9]{1,2}[/-][0-9]{1,2}[/-][0-9]{4}$"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1]  TRUE  TRUE  TRUE FALSE FALSE</code></pre>
 <p>Anchors are also useful on their own: <code>"^ATG"</code> finds sequences that start with a start codon, <code>"\\.csv$"</code> file names
@@ -412,7 +412,7 @@ that end in <code>.csv</code>.</p>
 <span class="header-section-number">12.3.4</span> Alternatives and groups<a class="anchor" aria-label="anchor" href="#regex-alternatives"><i class="fas fa-link"></i></a>
 </h3>
 <p>The pipe symbol <code>|</code> separates alternatives. Parentheses limit the alternatives to part of the pattern:</p>
-<div class="sourceCode" id="cb733"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb736"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">column_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"subject"</span>, <span class="st">"age"</span>, <span class="st">"T0_creatine"</span>, <span class="st">"T0_calcium"</span>, <span class="st">"T1_creatine"</span>, <span class="st">"T1_glucose"</span><span class="op">)</span></span>
 <span><span class="fu">str_subset</span><span class="op">(</span><span class="va">column_names</span>, <span class="st">"T[01]_(creatine|calcium)"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "T0_creatine" "T0_calcium"  "T1_creatine"</code></pre>
@@ -428,14 +428,14 @@ put a backslash before it: <code>\.</code> matches a dot, <code>\(</code> an ope
 <p>There is a catch: in an R string the backslash is itself an escape character (as in <code>"\n"</code>, a newline). To get one
 backslash into the regex, you must type two in the R string. So the regex <code>\.</code> is written as <code>"\\."</code> in R,
 and <code>\d</code> as <code>"\\d"</code>. <code><a href="https://rdrr.io/r/base/writeLines.html">writeLines()</a></code> shows the string as the regex engine sees it:</p>
-<div class="sourceCode" id="cb735"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb738"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html">writeLines</a></span><span class="op">(</span><span class="st">"\\d+\\.\\d+"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## \d+\.\d+</code></pre>
-<div class="sourceCode" id="cb737"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb740"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"data.csv"</span>, <span class="st">"data_csv.txt"</span>, <span class="st">"results.csv"</span><span class="op">)</span></span>
 <span><span class="fu">str_detect</span><span class="op">(</span><span class="va">files</span>, <span class="st">".csv"</span><span class="op">)</span>     <span class="co"># wrong: . matches any character, so "_csv" matches too</span></span></code></pre></div>
 <pre><code>## [1] TRUE TRUE TRUE</code></pre>
-<div class="sourceCode" id="cb739"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb742"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_detect</span><span class="op">(</span><span class="va">files</span>, <span class="st">"\\.csv$"</span><span class="op">)</span>  <span class="co"># right: a real dot, at the end</span></span></code></pre></div>
 <pre><code>## [1]  TRUE FALSE  TRUE</code></pre>
 <p>Inside square brackets most special characters lose their meaning: <code>[.]</code> also matches a literal dot.
@@ -448,7 +448,7 @@ When you don’t need a pattern at all, use <code>fixed()</code>: <code>str_dete
 </h2>
 <p>All stringr functions start with <code>str_</code>, take the string(s) as the first argument and the pattern as the second,
 so they work well with the pipe. These are the most important ones:</p>
-<div class="sourceCode" id="cb741"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb744"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fruits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Banana"</span>, <span class="st">"Apple"</span>, <span class="st">"Orange"</span>, <span class="st">"Cherry"</span><span class="op">)</span></span></code></pre></div>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
@@ -509,10 +509,10 @@ so they work well with the pipe. These are the most important ones:</p>
 <p>The functions that work on the first match have an <code>_all</code> variant for all matches: <code>str_locate_all()</code>,
 <code>str_extract_all()</code>, <code>str_replace_all()</code> and <code>str_remove_all()</code>. Because an element can have any number of matches,
 <code>str_locate_all()</code> and <code>str_extract_all()</code> return a list.</p>
-<div class="sourceCode" id="cb742"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb745"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_extract</span><span class="op">(</span><span class="va">fruits</span>, <span class="st">"[aeiou]+"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "a" "e" "a" "e"</code></pre>
-<div class="sourceCode" id="cb744"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb747"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_extract_all</span><span class="op">(</span><span class="va">fruits</span>, <span class="st">"[aeiou]"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [[1]]
 ## [1] "a" "a" "a"
@@ -525,14 +525,14 @@ so they work well with the pipe. These are the most important ones:</p>
 ## 
 ## [[4]]
 ## [1] "e"</code></pre>
-<div class="sourceCode" id="cb746"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb749"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_replace_all</span><span class="op">(</span><span class="va">fruits</span>, <span class="st">"[aeiou]"</span>, <span class="st">"-"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "B-n-n-" "Appl-"  "Or-ng-" "Ch-rry"</code></pre>
-<div class="sourceCode" id="cb748"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb751"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_remove_all</span><span class="op">(</span><span class="va">fruits</span>, <span class="st">"[aeiou]"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "Bnn"   "Appl"  "Orng"  "Chrry"</code></pre>
 <p>Matching is case sensitive. To ignore case, wrap the pattern in <code>regex()</code>:</p>
-<div class="sourceCode" id="cb750"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb753"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_detect</span><span class="op">(</span><span class="va">fruits</span>, <span class="fu">regex</span><span class="op">(</span><span class="st">"a"</span>, ignore_case <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1]  TRUE  TRUE  TRUE FALSE</code></pre>
 </div>
@@ -542,7 +542,7 @@ so they work well with the pipe. These are the most important ones:</p>
 </h2>
 <p>Parentheses do more than group: they <strong><em>capture</em></strong> the text they match. <code>str_match()</code> returns a matrix with the
 whole match in the first column and each captured group in the next columns:</p>
-<div class="sourceCode" id="cb752"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb755"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">phones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"+31-6-23415239"</span>, <span class="st">"+49-51-55523146"</span>, <span class="st">"+31-50-5956566"</span><span class="op">)</span></span>
 <span><span class="va">parts</span> <span class="op">&lt;-</span> <span class="fu">str_match</span><span class="op">(</span><span class="va">phones</span>, <span class="st">"\\+(\\d{2})-(\\d{1,2})-(\\d+)"</span><span class="op">)</span></span>
 <span><span class="va">parts</span></span></code></pre></div>
@@ -550,12 +550,12 @@ whole match in the first column and each captured group in the next columns:</p>
 ## [1,] "+31-6-23415239"  "31" "6"  "23415239"
 ## [2,] "+49-51-55523146" "49" "51" "55523146"
 ## [3,] "+31-50-5956566"  "31" "50" "5956566"</code></pre>
-<div class="sourceCode" id="cb754"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb757"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">parts</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>   <span class="co"># the country codes</span></span></code></pre></div>
 <pre><code>## [1] "31" "49" "31"</code></pre>
 <p>In <code>str_replace()</code>, <code>\\1</code>, <code>\\2</code>, … refer back to the captured groups (<strong><em>backreferences</em></strong>). This turns
 Dutch dates into the international (ISO) notation year-month-day:</p>
-<div class="sourceCode" id="cb756"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb759"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_replace</span><span class="op">(</span><span class="st">"15-02-2019"</span>, <span class="st">"(\\d{2})-(\\d{2})-(\\d{4})"</span>, <span class="st">"\\3-\\2-\\1"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "2019-02-15"</code></pre>
 <div id="regex-lazy" class="section level3" number="12.5.1">
@@ -564,17 +564,17 @@ Dutch dates into the international (ISO) notation year-month-day:</p>
 </h3>
 <p>The quantifiers <code>*</code>, <code>+</code> and <code>{n,}</code> are <strong><em>greedy</em></strong>: they match as much as possible. A <code>?</code> after the quantifier
 makes it <strong><em>lazy</em></strong>: it matches as little as possible.</p>
-<div class="sourceCode" id="cb758"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb761"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">header</span> <span class="op">&lt;-</span> <span class="st">"&gt;sp|P49789|FHIT_HUMAN Bis(5'-adenosyl)-triphosphatase OS=Homo sapiens OX=9606 GN=FHIT"</span></span>
 <span><span class="fu">str_match</span><span class="op">(</span><span class="va">header</span>, <span class="st">"^&gt;(.+)\\|"</span><span class="op">)</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>            <span class="co"># greedy: up to the last |</span></span></code></pre></div>
 <pre><code>## [1] "sp|P49789"</code></pre>
-<div class="sourceCode" id="cb760"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb763"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_match</span><span class="op">(</span><span class="va">header</span>, <span class="st">"^&gt;(.+?)\\|"</span><span class="op">)</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>           <span class="co"># lazy: up to the first |</span></span></code></pre></div>
 <pre><code>## [1] "sp"</code></pre>
-<div class="sourceCode" id="cb762"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb765"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_match</span><span class="op">(</span><span class="va">header</span>, <span class="st">"OS=(.+) [A-Z]{2}="</span><span class="op">)</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>    <span class="co"># greedy: up to the last "XX="</span></span></code></pre></div>
 <pre><code>## [1] "Homo sapiens OX=9606"</code></pre>
-<div class="sourceCode" id="cb764"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb767"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_match</span><span class="op">(</span><span class="va">header</span>, <span class="st">"OS=(.+?) [A-Z]{2}="</span><span class="op">)</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span>   <span class="co"># lazy: the organism, up to the next "XX="</span></span></code></pre></div>
 <pre><code>## [1] "Homo sapiens"</code></pre>
 </div>
@@ -585,34 +585,34 @@ makes it <strong><em>lazy</em></strong>: it matches as little as possible.</p>
 </h2>
 <p><code>str_c()</code> glues strings together; <code>sep</code> goes between the vectors, <code>collapse</code> combines all elements into one string.
 <code>str_glue()</code> puts the values of R expressions between <code><a href="https://rdrr.io/r/base/Paren.html">{}</a></code> into a text:</p>
-<div class="sourceCode" id="cb766"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb769"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_c</span><span class="op">(</span><span class="st">"sample"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, sep <span class="op">=</span> <span class="st">"_"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "sample_1" "sample_2" "sample_3"</code></pre>
-<div class="sourceCode" id="cb768"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb771"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_c</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"G"</span>, <span class="st">"T"</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "ACGT"</code></pre>
-<div class="sourceCode" id="cb770"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb773"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n_samples</span> <span class="op">&lt;-</span> <span class="fl">12</span></span>
 <span><span class="fu">str_glue</span><span class="op">(</span><span class="st">"We measured {n_samples} samples, {n_samples / 4} per treatment."</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## We measured 12 samples, 3 per treatment.</code></pre>
 <p><code>str_split()</code> splits strings at a pattern. It returns a list, because each string can give a different number of
 pieces; for a single string, <code>str_split_1()</code> returns a plain vector:</p>
-<div class="sourceCode" id="cb772"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb775"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_split</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"WT_rep1_24h"</span>, <span class="st">"mut_rep2_48h"</span><span class="op">)</span>, <span class="st">"_"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [[1]]
 ## [1] "WT"   "rep1" "24h" 
 ## 
 ## [[2]]
 ## [1] "mut"  "rep2" "48h"</code></pre>
-<div class="sourceCode" id="cb774"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb777"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_split_1</span><span class="op">(</span><span class="st">"The quick brown fox, it jumps."</span>, <span class="st">"[[:punct:][:space:]]+"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "The"   "quick" "brown" "fox"   "it"    "jumps" ""</code></pre>
 <p><code>str_sub()</code> extracts characters by position; negative positions count from the end:</p>
-<div class="sourceCode" id="cb776"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb779"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nucleotides</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Adenine"</span>, <span class="st">"Guanine"</span>, <span class="st">"Cytosine"</span>, <span class="st">"Thymine"</span><span class="op">)</span></span>
 <span><span class="fu">str_sub</span><span class="op">(</span><span class="va">nucleotides</span>, start <span class="op">=</span> <span class="fl">1</span>, end <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "Ade" "Gua" "Cyt" "Thy"</code></pre>
-<div class="sourceCode" id="cb778"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb781"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">str_sub</span><span class="op">(</span><span class="va">nucleotides</span>, start <span class="op">=</span> <span class="op">-</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "ine" "ine" "ine" "ine"</code></pre>
 <p>To split a data frame column into several columns with a regex, use tidyr’s <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_regex()</a></code>
@@ -741,12 +741,12 @@ functions such as <code>str_to_upper()</code> and <code>str_sort()</code> have a
 </h2>
 <p>The stringr functions work on vectors, so they fit inside <code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code>, <code>mutate()</code> and the other dplyr verbs.
 The measles data (section <a href="tidyr.html#pivot-longer">11.1</a>) has a column with country names, some of them long official names:</p>
-<div class="sourceCode" id="cb780"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb783"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/measles_cases_by_month.csv"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">distinct</span><span class="op">(</span><span class="va">Region</span>, <span class="va">ISO3</span>, <span class="va">Country</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">countries</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 193</code></pre>
-<div class="sourceCode" id="cb782"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb785"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu">str_detect</span><span class="op">(</span><span class="va">Country</span>, <span class="st">"\\("</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 5 × 3
 ##   Region ISO3  Country                           
@@ -757,7 +757,7 @@ The measles data (section <a href="tidyr.html#pivot-longer">11.1</a>) has a colu
 ## 4 EUR    NLD   Netherlands (Kingdom of the)      
 ## 5 WPR    FSM   Micronesia (Federated States of)</code></pre>
 <p>Which countries have “Republic” in their name, and how many are there per WHO region?</p>
-<div class="sourceCode" id="cb784"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb787"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu">str_detect</span><span class="op">(</span><span class="va">Country</span>, <span class="st">"Republic"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">count</span><span class="op">(</span><span class="va">Region</span><span class="op">)</span></span></code></pre></div>
@@ -771,7 +771,7 @@ The measles data (section <a href="tidyr.html#pivot-longer">11.1</a>) has a colu
 ## 5 SEAR       1
 ## 6 WPR        2</code></pre>
 <p>A short name without the part between parentheses, and the length of the names:</p>
-<div class="sourceCode" id="cb786"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb789"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="va">countries</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>short_name <span class="op">=</span> <span class="fu">str_remove</span><span class="op">(</span><span class="va">Country</span>, <span class="st">" \\(.+\\)$"</span><span class="op">)</span>,</span>
 <span>         name_length <span class="op">=</span> <span class="fu">str_length</span><span class="op">(</span><span class="va">short_name</span><span class="op">)</span><span class="op">)</span></span>
@@ -788,7 +788,7 @@ The measles data (section <a href="tidyr.html#pivot-longer">11.1</a>) has a colu
 ## 5 LAO   Lao People's Democratic Republic                              32</code></pre>
 <p>With <code>str_match()</code> inside <code>mutate()</code> you take out a captured group: here the text between the parentheses.
 Countries without parentheses get <code>NA</code>:</p>
-<div class="sourceCode" id="cb788"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb791"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span>official <span class="op">=</span> <span class="fu">str_match</span><span class="op">(</span><span class="va">Country</span>, <span class="st">"\\((.+)\\)"</span><span class="op">)</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">official</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -803,7 +803,7 @@ Countries without parentheses get <code>NA</code>:</p>
 ## 5 FSM   Micronesia  Federated States of</code></pre>
 <p>tidyr’s <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_regex()</a></code> does this in one step: you name the parts of the pattern that become columns
 (unnamed parts are dropped), and <code>too_few = "align_start"</code> gives <code>NA</code> for the countries without parentheses:</p>
-<div class="sourceCode" id="cb790"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb793"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="fu">str_starts</span><span class="op">(</span><span class="va">Country</span>, <span class="st">"Bo"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">Country</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -923,13 +923,13 @@ the <em>first</em> argument, and the string the second (<code>x</code> or <code>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb792"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb795"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"[Cc]himp(anzee)?"</span>, <span class="va">animals</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1]  TRUE  TRUE  TRUE FALSE</code></pre>
-<div class="sourceCode" id="cb794"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb797"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"[Cc]himp(anzee)?"</span>, <span class="va">animals</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "Chimpanzee" "Chimp"      "chimpanzee"</code></pre>
-<div class="sourceCode" id="cb796"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb799"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">gsub</a></span><span class="op">(</span><span class="st">"[aeiou]"</span>, <span class="st">"-"</span>, <span class="va">fruits</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "B-n-n-" "Appl-"  "Or-ng-" "Ch-rry"</code></pre>
 <p>The regex syntax is almost the same. One difference: in base R, <code>{,n}</code> works, and <code>\\d</code> and <code>[[:digit:]]</code> are both

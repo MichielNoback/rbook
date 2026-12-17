@@ -238,7 +238,7 @@ Experiment with other usages of <code><a href="https://rdrr.io/r/base/c.html">c(
 What does the function <code><a href="https://rdrr.io/r/utils/install.packages.html">install.packages()</a></code> do? Use it to install the package <code>RColorBrewer</code>. We’ll have a look at this package later on.</p>
 <p><strong>E</strong> [❋]<br>
 Type <code><a href="https://rdrr.io/r/base/Round.html">?round</a></code> in the console. There are several functions related to rounding numbers. Give this vector:</p>
-<div class="sourceCode" id="cb1013"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1016"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">numberz</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1.33</span>, <span class="op">-</span><span class="fl">1.55239</span>, <span class="fl">0.4432</span>, <span class="fl">0.5000001</span>, <span class="fl">1.98765</span><span class="op">)</span></span></code></pre></div>
 <p>generate these -exact- outputs using one of the listed functions:</p>
 <pre><code>[1] -1 -1  1  1  2
@@ -247,7 +247,7 @@ Type <code><a href="https://rdrr.io/r/base/Round.html">?round</a></code> in the 
 [1] -2 -2  0  0  1</code></pre>
 <p><strong>F</strong> [❋]<br>
 Using the <a href="figures/R_cheatsheet.pdf">base R cheat sheet</a>, find the String manipulation function that will convert this vector of author names</p>
-<div class="sourceCode" id="cb1015"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1018"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"William Shakespeare"</span>, <span class="st">"Agatha Christie"</span>, <span class="st">"J. K. Rowling"</span><span class="op">)</span></span></code></pre></div>
 <p>into this:</p>
 <pre><code>[[1]]
@@ -261,7 +261,7 @@ Using the <a href="figures/R_cheatsheet.pdf">base R cheat sheet</a>, find the St
 <p>(The output type is a list, a data type that we’ll see later on)</p>
 <p><strong>G</strong> [❋]</p>
 <p>Using the <a href="figures/R_cheatsheet.pdf">base R cheat sheet</a>, find the data selection function that will accept this vector of bird names and returns a vector with all duplicates removed.</p>
-<div class="sourceCode" id="cb1017"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1020"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">birds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"robin"</span>, <span class="st">"wagtail"</span>, <span class="st">"blackbird"</span>, <span class="st">"robin"</span>, <span class="st">"blackbird"</span>, <span class="st">"buzzard"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div id="variables-1" class="section level3" number="18.3.3">
@@ -287,7 +287,7 @@ F. <span class="math inline">\(\log_{10}{(x \times y)}\)</span></p>
 <p>The circumference of a circle with radius <span class="math inline">\(r\)</span> is <span class="math inline">\(2\pi r\)</span> and its area is <span class="math inline">\(\pi r^2\)</span>.
 A sphere with radius <span class="math inline">\(r\)</span> has a surface area of <span class="math inline">\(4\pi r^2\)</span> and a volume of <span class="math inline">\(\frac{4}{3} \pi r^3\)</span>.
 Given this vector of radiuses,</p>
-<div class="sourceCode" id="cb1018"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1021"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">radiuses</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="va">pi</span>, <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong> [❋]<br>
 Calculate the circumference of circles with these radiuses.</p>
@@ -319,7 +319,7 @@ precedence table in section <a href="basic-r.html#operators">3.7</a>.</p>
 <h4>Selecting elements<a class="anchor" aria-label="anchor" href="#selecting-elements"><i class="fas fa-link"></i></a>
 </h4>
 <p>These are the resting heart rates (in beats per minute) of ten participants of a study:</p>
-<div class="sourceCode" id="cb1019"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1022"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">heart_rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">72</span>, <span class="fl">85</span>, <span class="fl">64</span>, <span class="fl">90</span>, <span class="fl">101</span>, <span class="fl">58</span>, <span class="fl">77</span>, <span class="fl">69</span>, <span class="fl">95</span>, <span class="fl">80</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong> [❋]<br>
 Select the third value, and the third to fifth values.</p>
@@ -341,7 +341,7 @@ What is the mean heart rate of the other participants?</p>
 <h4>Missing values<a class="anchor" aria-label="anchor" href="#missing-values-1"><i class="fas fa-link"></i></a>
 </h4>
 <p>These are the fasting blood glucose values (mmol/L) of seven patients; two values are missing:</p>
-<div class="sourceCode" id="cb1020"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1023"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">glucose</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5.2</span>, <span class="fl">6.1</span>, <span class="cn">NA</span>, <span class="fl">4.8</span>, <span class="fl">7.3</span>, <span class="cn">NA</span>, <span class="fl">5.9</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong> [❋]<br>
 Why does <code>mean(glucose)</code> return <code>NA</code>? Calculate the mean of the available values.</p>
@@ -356,7 +356,7 @@ Create a new vector in which the missing values are replaced by the mean of the 
 <h4>Is it in there? <code>%in%</code><a class="anchor" aria-label="anchor" href="#is-it-in-there-in"><i class="fas fa-link"></i></a>
 </h4>
 <p>In an experiment, the expression of these genes was measured:</p>
-<div class="sourceCode" id="cb1021"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1024"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">measured_genes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"EGFR"</span>, <span class="st">"MYC"</span>, <span class="st">"KRAS"</span>, <span class="st">"PTEN"</span><span class="op">)</span></span>
 <span><span class="va">cancer_panel</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"KRAS"</span>, <span class="st">"TP53"</span>, <span class="st">"ALK"</span>, <span class="st">"PTEN"</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong> [❋]<br>
@@ -390,7 +390,7 @@ Use the pipe to calculate the mean of the squares of the numbers 1 to 10.</p>
 </h3>
 <p><strong>A</strong> [❋]
 Given this vector:</p>
-<div class="sourceCode" id="cb1022"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1025"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">animal_risk</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p>and these possible levels:
 1: harmless
@@ -400,7 +400,7 @@ Given this vector:</p>
 <p>Create a factor from this data where the levels have order.</p>
 <p><strong>B</strong> [❋❋]<br>
 Given this simulated data set of wealth distribution. The letters represent the following labels: “a” = “poor”, “b” = “middle class”, “c” = “wealthy” and “d” = “rich”:</p>
-<div class="sourceCode" id="cb1023"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1026"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1234</span><span class="op">)</span></span>
 <span><span class="va">wealth_male</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, </span>
 <span>                 size <span class="op">=</span> <span class="fl">1000</span>,</span>
@@ -419,7 +419,7 @@ Next, combine these two factors into a single one. Finally, report the percentag
 <span class="header-section-number">18.4.2</span> List actions<a class="anchor" aria-label="anchor" href="#list-actions"><i class="fas fa-link"></i></a>
 </h3>
 <p>Given the list below,</p>
-<div class="sourceCode" id="cb1024"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1027"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">house_admin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>John <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>cooking <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Sunday"</span>, <span class="st">"Wednesday"</span><span class="op">)</span>,</span>
 <span>                                 tasks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"vacuuming"</span>, <span class="st">"fridge"</span><span class="op">)</span>,</span>
 <span>                                 rent <span class="op">=</span> <span class="fl">350</span><span class="op">)</span>,</span>
@@ -512,7 +512,7 @@ $Rose$rent
 </h3>
 <p>Almost all programming languages know the (hash)map / dictionary data structure storing so-called “key-and-value” pairs. They make it possible to “look up” the value belonging to a “key”. That is where the term dictionary comes from. A dictionary holds keys (the words) and their meaning (values). R does not have a dictionary type but you could make a dict-like structure using a <strong><em>vector with named elements</em></strong>. Here follows an example.</p>
 <p>If I wanted to create and use a DNA codon translation table, and use it to translate a piece of DNA, I could do something like what is shown below (there are only 4 of the 64 codons included to keep it simple). See if you can figure out what is going on there. The <code>for</code> loop repeats the code between the curly braces for every value of <code>i</code>; loops are explained in chapter <a href="flow-control.html#flow-control">8</a>. <code>substr(x, start, stop)</code> takes a part of a text.</p>
-<div class="sourceCode" id="cb1031"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1034"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## define codon table as named vector</span></span>
 <span><span class="va">codons</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Gly"</span>, <span class="st">"Pro"</span>, <span class="st">"Lys"</span>, <span class="st">"Ser"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">codons</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"GGA"</span>, <span class="st">"CCU"</span>, <span class="st">"AAA"</span>, <span class="st">"AGU"</span><span class="op">)</span></span>
@@ -520,7 +520,7 @@ $Rose$rent
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">codons</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   GGA   CCU   AAA   AGU 
 ## "Gly" "Pro" "Lys" "Ser"</code></pre>
-<div class="sourceCode" id="cb1033"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1036"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## the DNA to translate</span></span>
 <span><span class="va">my_DNA</span> <span class="op">&lt;-</span> <span class="st">"GGACCUAAAAGU"</span></span>
 <span><span class="va">my_prot</span> <span class="op">&lt;-</span> <span class="st">""</span></span>
@@ -535,7 +535,7 @@ $Rose$rent
 Make a modified copy of this code chunk in such a way that no spaces are present between the amino acid residues and that single-letter codes of amino acids are used instead of three-letter codes.</p>
 <p><strong>B</strong> [❋❋❋]<br>
 Below is a vector called <code>nuc_weights</code>. It holds the weights for the nucleotides A, C, G and U respectively. Convert it into a named vector. Then use a similar <code>for</code> code block as above to iterate <code>my_DNA</code> from the above code chunk to calculate its molecular weight.</p>
-<div class="sourceCode" id="cb1035"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1038"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nuc_weights</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">491.2</span>, <span class="fl">467.2</span>, <span class="fl">507.2</span>, <span class="fl">482.2</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div id="lowry" class="section level3" number="18.4.4">
@@ -545,11 +545,11 @@ Below is a vector called <code>nuc_weights</code>. It holds the weights for the 
 <p>The Lowry method is a widely used spectroscopic method to quantify protein amounts in solutions. Here are some real Lowry results for the quantification of proteins:
 The calibration curve is made using BSA (bovine serum albumin) as a standard.
 The concentrations are in mg/ml:</p>
-<div class="sourceCode" id="cb1036"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1039"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bsa_conc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,    <span class="fl">0</span>,  <span class="fl">0.025</span>,  <span class="fl">0.025</span>,  <span class="fl">0.075</span>,  <span class="fl">0.075</span>,  <span class="fl">0.125</span>,  <span class="fl">0.125</span><span class="op">)</span></span></code></pre></div>
 <p>Note that the duplo measurements are all put into one vector, in subsequent pairs of values. We’ll deal with that later.</p>
 <p>These are the measured absorption values at 750 nm (again for the duplo measurements):</p>
-<div class="sourceCode" id="cb1037"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1040"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">OD750</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.063</span>,   <span class="fl">0.033</span>,  <span class="fl">0.16</span>,   <span class="fl">0.181</span>,  <span class="fl">0.346</span>,  <span class="fl">0.352</span>,  <span class="fl">0.491</span>,  <span class="fl">0.488</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong> [❋]</p>
 <p>Combine these two vectors in a dataframe and assign to a variable with name <code>dilution</code>. Do not add column names yet!</p>
@@ -557,7 +557,7 @@ The concentrations are in mg/ml:</p>
 <p>Now add the appropriate column names: <code>prot_conc</code> and <code>absorption</code>.</p>
 <p><strong>C</strong> [❋]</p>
 <p>You forgot to include the last data points (again these are duplos):</p>
-<div class="sourceCode" id="cb1038"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1041"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bsa_conc2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.175</span>,   <span class="fl">0.175</span>,  <span class="fl">0.25</span>,   <span class="fl">0.25</span><span class="op">)</span></span>
 <span><span class="va">OD750_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.597</span>, <span class="fl">0.595</span>,  <span class="fl">0.743</span>,  <span class="fl">0.742</span><span class="op">)</span></span></code></pre></div>
 <p>Generate a data frame assigned to the variable <code>df_temp</code> from these data points. This time, add the appropriate column names with creation of the data frame. Be sure you use exactly the same column names.</p>
@@ -652,7 +652,7 @@ First look at the file, and answer the questions of section <a href="data-io.htm
 A file is read correctly when the result has 50 rows and 6 columns, the fold induction and protein length are numeric,
 and all missing values are <code>NA</code>. Check this with <code>glimpse()</code> and <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>.</p>
 <p>Start like this, and replace the file number and the function as needed:</p>
-<div class="sourceCode" id="cb1042"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1045"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://readr.tidyverse.org">readr</a></span><span class="op">)</span></span>
 <span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/file_reading/file01.txt"</span>,</span>
 <span>               <span class="co">#more arguments</span></span>
@@ -751,7 +751,7 @@ Type <code><a href="https://rdrr.io/r/datasets/OrchardSprays.html">?OrchardSpray
 <p>Some of the data used to generate the figure in that original publication are in file <code>data/monod_diauxic_growth.csv</code> (see the Datasets appendix).</p>
 <p>The file has one column per substrate combination. This code reads it and makes it tidy with <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>
 (see section <a href="ggplot2.html#ggplot-tidy-data">6.2.2</a>), so that you have three columns: <code>Time</code>, <code>Substrate</code> and <code>OD</code>:</p>
-<div class="sourceCode" id="cb1043"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1046"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://readr.tidyverse.org">readr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyr.tidyverse.org">tidyr</a></span><span class="op">)</span></span>
 <span><span class="va">diauxic</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim</a></span><span class="op">(</span><span class="st">"data/monod_diauxic_growth.csv"</span>, delim <span class="op">=</span> <span class="st">";"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -775,7 +775,7 @@ Look at the data before and after tidying (<code><a href="https://rdrr.io/r/util
 <p>The <code>datasets</code> package that is shipped with R has a dataset (a <code>matrix</code>) called <code>VADeaths</code>. Type <code><a href="https://rdrr.io/r/datasets/VADeaths.html">?VADeaths</a></code> to get
 information on it. This code converts the matrix into a tidy data frame (<code><a href="https://rdrr.io/r/base/table.html">as.table()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> turn the
 matrix into one row per cell; <code><a href="https://rdrr.io/r/base/grep.html">sub()</a></code> splits “Rural Male” into its two words, see chapter <a href="regex.html#regex">12</a>):</p>
-<div class="sourceCode" id="cb1044"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1047"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">virginia_death_rates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">as.table</a></span><span class="op">(</span><span class="va">VADeaths</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">virginia_death_rates</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"age_group"</span>, <span class="st">"habitat_gender"</span>, <span class="st">"death_rate"</span><span class="op">)</span></span>
 <span><span class="va">virginia_death_rates</span><span class="op">$</span><span class="va">habitat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html">sub</a></span><span class="op">(</span><span class="st">" .*"</span>, <span class="st">""</span>, <span class="va">virginia_death_rates</span><span class="op">$</span><span class="va">habitat_gender</span><span class="op">)</span> <span class="co"># first word</span></span>
@@ -973,7 +973,7 @@ prints “unknown” in that case.</p>
 </h4>
 <p><strong>Level: ❋❋</strong></p>
 <p>A patient receives these daily doses of a drug (mg):</p>
-<div class="sourceCode" id="cb1046"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1049"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">doses</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">50</span>, <span class="fl">75</span>, <span class="fl">0</span>, <span class="fl">100</span>, <span class="fl">50</span><span class="op">)</span></span></code></pre></div>
 <p>Use a <code>for</code> loop to calculate the cumulative dose after every day, as a vector of the same length as <code>doses</code>.
 Create the result vector before the loop. Check your answer with the vectorised function <code><a href="https://rdrr.io/r/base/cumsum.html">cumsum()</a></code>.</p>
@@ -983,7 +983,7 @@ Create the result vector before the loop. Check your answer with the vectorised 
 </h4>
 <p><strong>Level: ❋❋</strong></p>
 <p>A pH meter gave these readings:</p>
-<div class="sourceCode" id="cb1047"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1050"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">readings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">7.1</span>, <span class="fl">7.3</span>, <span class="cn">NA</span>, <span class="fl">7.0</span>, <span class="fl">8.9</span>, <span class="fl">7.2</span><span class="op">)</span></span></code></pre></div>
 <p>Write a <code>for</code> loop that prints every reading, but skips missing values (<code><a href="https://rdrr.io/r/base/Control.html">next</a></code>) and stops at the first reading above
 8.5 (<code><a href="https://rdrr.io/r/base/Control.html">break</a></code>), printing the position of that reading.</p>
@@ -1021,7 +1021,7 @@ deviation of a vector of numbers, without actually using <code><a href="https://
 </h4>
 <p><strong>Level: ❋❋❋</strong></p>
 <p>Suppose we have some random numbers:</p>
-<div class="sourceCode" id="cb1048"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1051"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span> </span>
 <span><span class="va">my_nums</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">10000</span>, <span class="fl">1000</span><span class="op">)</span></span></code></pre></div>
 <p>Use a <code>for</code> loop and <code>if</code>/<code>else</code> to find the largest number in a vector. Do not use the built-in <code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code> or <code><a href="https://rdrr.io/r/base/sort.html">sort()</a></code>
@@ -1048,7 +1048,7 @@ number of elements is the mean of the middle two. Hint: use the <code><a href="h
 <p>Create a function, <code>where_is_it()</code>, that reports the positions where a value occurs in a vector.
 Use only <code>for</code>, <code>if</code> and <code><a href="https://rdrr.io/r/base/c.html">c()</a></code> (and <code><a href="https://rdrr.io/r/base/seq.html">seq_along()</a></code>) to get to your solution.</p>
 <p>So, this snippet should return the given expected result:</p>
-<div class="sourceCode" id="cb1049"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1052"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Pro"</span>, <span class="st">"Glu"</span>, <span class="st">"Lys"</span>, <span class="st">"Pro"</span>, <span class="st">"Ser"</span><span class="op">)</span></span>
 <span><span class="fu">where_is_it</span><span class="op">(</span><span class="va">x</span>, <span class="st">"Pro"</span><span class="op">)</span></span>
 <span><span class="co">## expected:</span></span>
@@ -1084,7 +1084,7 @@ not right (not a data frame, column does not exist, not a numeric column). Make 
 numeric vector, a lower quantile and an upper quantile (as probabilities between 0 and 1). It should return the
 difference (range) between these two quantile values. The lower quantile should default to 0 and the upper to 1,
 thus returning <code>max(x)</code> minus <code>min(x)</code>. The function therefore has this “signature”:</p>
-<div class="sourceCode" id="cb1050"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1053"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">interquantile_range</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">lower</span> <span class="op">=</span> <span class="fl">0</span>, <span class="va">upper</span> <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">{</span><span class="op">}</span></span></code></pre></div>
 <p>Perform some tests on the arguments to make a robust function: are all arguments numeric, and do <code>lower</code> and
 <code>upper</code> lie between 0 and 1?</p>
@@ -1282,7 +1282,7 @@ This one is surprisingly difficult. Use <code>filter(if_any())</code>.</p>
 </h3>
 <p><strong>Level: ❋❋ - ❋❋❋</strong></p>
 <p>A small study has two tables: the patients, and the results of their lab tests.</p>
-<div class="sourceCode" id="cb1052"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1055"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patients</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">patient_id</span>, <span class="op">~</span><span class="va">sex</span>, <span class="op">~</span><span class="va">birth_year</span>,</span>
 <span>  <span class="st">"P01"</span>, <span class="st">"f"</span>, <span class="fl">1961</span>,</span>
@@ -1345,7 +1345,7 @@ normal watering (control) or with little water (drought). The week should be a n
 <p>The R <code>datasets</code> package has three related time series of deaths from lung diseases in the UK: <code>ldeaths</code>, <code>mdeaths</code>
 and <code>fdeaths</code> for total, male and female deaths respectively.</p>
 <p>For convenience, this chunk converts the time series into a data frame:</p>
-<div class="sourceCode" id="cb1053"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1056"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lung_deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1974</span><span class="op">:</span><span class="fl">1979</span>, each <span class="op">=</span> <span class="fl">12</span><span class="op">)</span>,</span>
 <span>                      month <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">month.abb</span>, times <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>,</span>
 <span>                      male <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">mdeaths</span><span class="op">)</span>,</span>
@@ -1367,7 +1367,7 @@ Create a boxplot per type: female, male and total. Are there outliers? If so, fi
 <p>A student typed the results of a growth experiment into a spreadsheet: the optical density (OD) of three replicate
 cultures per treatment. The treatment was typed only once per group, and one culture was lost (replicate 2 of
 “drug B” is not in the table). The OD of one culture could not be measured.</p>
-<div class="sourceCode" id="cb1054"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1057"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">growth</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">treatment</span>, <span class="op">~</span><span class="va">replicate</span>, <span class="op">~</span><span class="va">od</span>,</span>
 <span>  <span class="st">"control"</span>,           <span class="fl">1</span>, <span class="fl">0.12</span>,</span>
@@ -1460,7 +1460,7 @@ columns and one row per pig, for both the weight and the feed intake.</p>
 </h3>
 <p>Here are some Dutch postal codes, written in different ways. A Dutch postal code has four digits (the first one is
 not a zero) and two letters, optionally separated by a space or a hyphen. The last two elements are not correct.</p>
-<div class="sourceCode" id="cb1055"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1058"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">zips</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1234 AA"</span>, <span class="st">"2345-BB"</span>, <span class="st">"3456CC"</span>, <span class="st">"4567 dd"</span>, <span class="st">"56789aa"</span>, <span class="st">"6789a_"</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong> [❋]<br>
 Write a regex that detects the correct postal codes, and test it with <code>str_detect()</code>.</p>

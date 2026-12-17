@@ -171,7 +171,7 @@ That makes factors efficient, but it also explains some surprising behaviour, as
 <span class="header-section-number">4.1.1</span> Creating factors<a class="anchor" aria-label="anchor" href="#factor-creation"><i class="fas fa-link"></i></a>
 </h3>
 <p>Create a factor with <code><a href="https://rdrr.io/r/base/factor.html">factor()</a></code>, or convert an existing vector with <code><a href="https://rdrr.io/r/base/factor.html">as.factor()</a></code>:</p>
-<div class="sourceCode" id="cb195"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb198"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">eye_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"green"</span>, <span class="st">"blue"</span>, <span class="st">"brown"</span>, <span class="st">"brown"</span>, <span class="st">"blue"</span>,</span>
 <span>                <span class="st">"brown"</span>, <span class="st">"brown"</span>, <span class="st">"brown"</span>, <span class="st">"blue"</span>, <span class="st">"brown"</span>, <span class="st">"green"</span>,</span>
 <span>                <span class="st">"brown"</span>, <span class="st">"brown"</span>, <span class="st">"blue"</span>, <span class="st">"blue"</span>, <span class="st">"brown"</span><span class="op">)</span></span>
@@ -180,21 +180,21 @@ That makes factors efficient, but it also explains some surprising behaviour, as
 <pre><code>##  [1] green blue  brown brown blue  brown brown brown blue  brown green brown
 ## [13] brown blue  blue  brown
 ## Levels: blue brown green</code></pre>
-<div class="sourceCode" id="cb197"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb200"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">eye_colors_f</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "blue"  "brown" "green"</code></pre>
-<div class="sourceCode" id="cb199"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb202"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nlevels.html">nlevels</a></span><span class="op">(</span><span class="va">eye_colors_f</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 3</code></pre>
 <p><code><a href="https://rdrr.io/r/base/table.html">table()</a></code> counts how often each level occurs:</p>
-<div class="sourceCode" id="cb201"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb204"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">eye_colors_f</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## eye_colors_f
 ##  blue brown green 
 ##     5     9     2</code></pre>
 <p>Factors are the natural way to represent groups in a plot.
 Here is a preview of a bar chart made with the <code>ggplot2</code> package, which you will learn in chapter <a href="ggplot2.html#ggplot2">6</a>:</p>
-<div class="sourceCode" id="cb203"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb206"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>eye_color <span class="op">=</span> <span class="va">eye_colors_f</span><span class="op">)</span>,</span>
 <span>       mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">eye_color</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -214,7 +214,7 @@ Figure 4.1: Number of persons per eye color: one bar per factor level.
 <p>By default, the levels are sorted alphabetically (or numerically, for numbers). That is rarely the order you want.
 Use the <code>levels =</code> argument to set the order; it is used in tables, plots and model output.
 Values that are not among the levels become <code>NA</code>, and levels that do not occur in the data are kept:</p>
-<div class="sourceCode" id="cb204"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb207"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">class_sizes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"big"</span>, <span class="st">"small"</span>, <span class="st">"huge"</span>, <span class="st">"huge"</span>, <span class="st">"small"</span>, <span class="st">"big"</span>, <span class="st">"small"</span>, <span class="st">"big"</span><span class="op">)</span></span>
 <span><span class="va">class_sizes_f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">class_sizes</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"small"</span>, <span class="st">"normal"</span>, <span class="st">"big"</span>, <span class="st">"huge"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">class_sizes_f</span><span class="op">)</span></span></code></pre></div>
@@ -223,7 +223,7 @@ Values that are not among the levels become <code>NA</code>, and levels that do 
 ##      3      0      3      2</code></pre>
 <p>With <code>labels =</code> you give the levels other names, for example to turn codes into readable text.
 The labels are matched to the levels in the same order:</p>
-<div class="sourceCode" id="cb206"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb209"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pain</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">pain_f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">pain</span>,</span>
 <span>                 levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>,</span>
@@ -232,7 +232,7 @@ The labels are matched to the levels in the same order:</p>
 <pre><code>## [1] none     moderate mild     severe   moderate moderate none     mild    
 ## Levels: none mild moderate severe</code></pre>
 <p>To make an <strong>ordinal</strong> factor, add <code>ordered = TRUE</code>. Ordered factors can be compared with <code>&lt;</code> and <code>&gt;</code>:</p>
-<div class="sourceCode" id="cb208"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb211"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pain_ord</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">pain</span>,</span>
 <span>                   levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>,</span>
 <span>                   labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"none"</span>, <span class="st">"mild"</span>, <span class="st">"moderate"</span>, <span class="st">"severe"</span><span class="op">)</span>,</span>
@@ -240,10 +240,10 @@ The labels are matched to the levels in the same order:</p>
 <span><span class="va">pain_ord</span></span></code></pre></div>
 <pre><code>## [1] none     moderate mild     severe   moderate moderate none     mild    
 ## Levels: none &lt; mild &lt; moderate &lt; severe</code></pre>
-<div class="sourceCode" id="cb210"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb213"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pain_ord</span> <span class="op">&gt;=</span> <span class="st">"moderate"</span></span></code></pre></div>
 <pre><code>## [1] FALSE  TRUE FALSE  TRUE  TRUE  TRUE FALSE FALSE</code></pre>
-<div class="sourceCode" id="cb212"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb215"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">pain_ord</span> <span class="op">&gt;=</span> <span class="st">"moderate"</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 4</code></pre>
 <p>For an unordered factor, such a comparison gives <code>NA</code> with a warning, because the levels have no order.</p>
@@ -254,7 +254,7 @@ The labels are matched to the levels in the same order:</p>
 <li>
 <code>factor(x)</code> on an existing factor does the same; <code>as.factor(x)</code> leaves an existing factor unchanged.</li>
 </ul>
-<div class="sourceCode" id="cb214"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb217"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/droplevels.html">droplevels</a></span><span class="op">(</span><span class="va">class_sizes_f</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] big   small huge  huge  small big   small big  
 ## Levels: small big huge</code></pre>
@@ -265,15 +265,15 @@ The labels are matched to the levels in the same order:</p>
 </h3>
 <p>A factor is not a number, even when its levels look like numbers. Arithmetic does not work,
 and <code><a href="https://rdrr.io/r/base/numeric.html">as.numeric()</a></code> gives the internal level codes, <em>not</em> the values:</p>
-<div class="sourceCode" id="cb216"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb219"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">doses</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">50</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">doses</span> <span class="op">+</span> <span class="fl">1</span></span></code></pre></div>
 <pre><code>## Warning in Ops.factor(doses, 1): '+' not meaningful for factors</code></pre>
 <pre><code>## [1] NA NA NA NA</code></pre>
-<div class="sourceCode" id="cb219"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb222"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">doses</span><span class="op">)</span>                  <span class="co"># the level codes 1, 3, 2, 3!</span></span></code></pre></div>
 <pre><code>## [1] 1 2 3 2</code></pre>
-<div class="sourceCode" id="cb221"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb224"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">doses</span><span class="op">)</span><span class="op">)</span>    <span class="co"># the actual values</span></span></code></pre></div>
 <pre><code>## [1]  10  50 100  50</code></pre>
 <p>Convert to character first, then to numeric. Better still: only make a factor of numbers when you really need categories.</p>
@@ -285,7 +285,7 @@ and <code><a href="https://rdrr.io/r/base/numeric.html">as.numeric()</a></code> 
 <p>You will see factors all the time, for groups like diet, treatment or genotype.
 The built-in dataset <code>ChickWeight</code> (the weights of chicks on four diets) has a factor column <code>Diet</code>,
 so ggplot automatically makes one box per diet:</p>
-<div class="sourceCode" id="cb223"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">ChickWeight</span>,</span>
 <span>       mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Diet</span>, y <span class="op">=</span> <span class="va">weight</span>, fill <span class="op">=</span> <span class="va">Diet</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -318,7 +318,7 @@ vectors of different types, data frames, or other lists.</p>
 <span class="header-section-number">4.2.1</span> Creating lists<a class="anchor" aria-label="anchor" href="#list-creation"><i class="fas fa-link"></i></a>
 </h3>
 <p>Create a list with <code><a href="https://rdrr.io/r/base/list.html">list()</a></code>, preferably with a name for each element:</p>
-<div class="sourceCode" id="cb224"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb227"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"P007"</span>,</span>
 <span>                age <span class="op">=</span> <span class="fl">54</span>,</span>
 <span>                medication <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"metformin"</span>, <span class="st">"lisinopril"</span><span class="op">)</span>,</span>
@@ -336,7 +336,7 @@ vectors of different types, data frames, or other lists.</p>
 ## $visits
 ## [1] 2023 2024 2026</code></pre>
 <p><code><a href="https://rdrr.io/r/utils/str.html">str()</a></code> gives a compact overview of the structure of any R object; for a list it shows each element on one line:</p>
-<div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb229"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">patient</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## List of 4
 ##  $ id        : chr "P007"
@@ -386,13 +386,13 @@ vectors of different types, data frames, or other lists.</p>
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb228"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb231"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span><span class="op">$</span><span class="va">medication</span>       <span class="co"># the vector</span></span></code></pre></div>
 <pre><code>## [1] "metformin"  "lisinopril"</code></pre>
-<div class="sourceCode" id="cb230"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb233"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span><span class="op">[[</span><span class="st">"medication"</span><span class="op">]</span><span class="op">]</span>  <span class="co"># the same</span></span></code></pre></div>
 <pre><code>## [1] "metformin"  "lisinopril"</code></pre>
-<div class="sourceCode" id="cb232"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb235"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span><span class="op">[</span><span class="st">"medication"</span><span class="op">]</span>    <span class="co"># a list with one element</span></span></code></pre></div>
 <pre><code>## $medication
 ## [1] "metformin"  "lisinopril"</code></pre>
@@ -401,22 +401,22 @@ vectors of different types, data frames, or other lists.</p>
 Use single brackets to select several elements: <code>patient[c("id", "age")]</code>.</p>
 </div>
 <p>Selections can be <strong><em>chained</em></strong>: first select the element, then select within it.</p>
-<div class="sourceCode" id="cb234"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb237"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span><span class="op">$</span><span class="va">medication</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## [1] "lisinopril"</code></pre>
-<div class="sourceCode" id="cb236"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb239"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span><span class="op">[[</span><span class="st">"visits"</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## [1] 2023</code></pre>
 <p>The <code>$</code> notation only works with a literal name. When the name is stored in a variable, use double brackets:</p>
-<div class="sourceCode" id="cb238"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb241"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">field</span> <span class="op">&lt;-</span> <span class="st">"age"</span></span>
 <span><span class="va">patient</span><span class="op">[[</span><span class="va">field</span><span class="op">]</span><span class="op">]</span>   <span class="co"># OK: the element called "age"</span></span></code></pre></div>
 <pre><code>## [1] 54</code></pre>
-<div class="sourceCode" id="cb240"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb243"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span><span class="op">$</span><span class="va">field</span>      <span class="co"># NULL: there is no element called "field"</span></span></code></pre></div>
 <pre><code>## NULL</code></pre>
 <p>Change, add or remove elements with an assignment; assigning <code>NULL</code> removes an element:</p>
-<div class="sourceCode" id="cb242"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb245"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">patient</span><span class="op">$</span><span class="va">age</span> <span class="op">&lt;-</span> <span class="fl">55</span>           <span class="co"># change</span></span>
 <span><span class="va">patient</span><span class="op">$</span><span class="va">smoker</span> <span class="op">&lt;-</span> <span class="cn">FALSE</span>     <span class="co"># add</span></span>
 <span><span class="va">patient</span><span class="op">$</span><span class="va">visits</span> <span class="op">&lt;-</span> <span class="cn">NULL</span>      <span class="co"># remove</span></span>
@@ -444,7 +444,7 @@ a measurement). It is the most important data structure for data analysis in R.<
 </h3>
 <p>Most of the time, data frames are read from a file (chapter <a href="data-io.html#data-io">5</a>). You can also create one with <code><a href="https://rdrr.io/r/base/data.frame.html">data.frame()</a></code>,
 in the same way as a list:</p>
-<div class="sourceCode" id="cb244"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb247"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"TP53"</span>, <span class="st">"BRCA1"</span>, <span class="st">"VAMP1"</span>, <span class="st">"FHIT"</span><span class="op">)</span>,</span>
 <span>                    significant <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">FALSE</span><span class="op">)</span>,</span>
 <span>                    expression <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4.5</span>, <span class="fl">7.3</span>, <span class="fl">5.4</span>, <span class="fl">2.4</span><span class="op">)</span><span class="op">)</span></span>
@@ -457,7 +457,7 @@ in the same way as a list:</p>
 <p>The tidyverse uses a modern variant of the data frame: the <strong><em>tibble</em></strong>. A tibble is a data frame
 that prints more compactly, shows the type of each column and never prints more rows than fit on the screen.
 Functions from the tidyverse (such as <code><a href="https://readr.tidyverse.org/reference/read_delim.html">readr::read_csv()</a></code>) return tibbles; they work everywhere a data frame works.</p>
-<div class="sourceCode" id="cb246"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb249"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="va">genes</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## # A tibble: 4 × 3
 ##   name  significant expression
@@ -518,14 +518,14 @@ Functions from the tidyverse (such as <code><a href="https://readr.tidyverse.org
 </tr>
 </tbody>
 </table></div>
-<div class="sourceCode" id="cb248"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb251"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">airquality</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   Ozone Solar.R Wind Temp Month Day
 ## 1    41     190  7.4   67     5   1
 ## 2    36     118  8.0   72     5   2
 ## 3    12     149 12.6   74     5   3
 ## 4    18     313 11.5   62     5   4</code></pre>
-<div class="sourceCode" id="cb250"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb253"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## 'data.frame':    153 obs. of  6 variables:
 ##  $ Ozone  : int  41 36 12 18 NA 28 23 19 8 NA ...
@@ -534,7 +534,7 @@ Functions from the tidyverse (such as <code><a href="https://readr.tidyverse.org
 ##  $ Temp   : int  67 72 74 62 56 66 65 59 61 69 ...
 ##  $ Month  : int  5 5 5 5 5 5 5 5 5 5 ...
 ##  $ Day    : int  1 2 3 4 5 6 7 8 9 10 ...</code></pre>
-<div class="sourceCode" id="cb252"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb255"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##      Ozone           Solar.R           Wind             Temp      
 ##  Min.   :  1.00   Min.   :  7.0   Min.   : 1.700   Min.   :56.00  
@@ -558,13 +558,13 @@ Functions from the tidyverse (such as <code><a href="https://readr.tidyverse.org
 <span class="header-section-number">4.3.3</span> Selecting columns<a class="anchor" aria-label="anchor" href="#column-selection"><i class="fas fa-link"></i></a>
 </h3>
 <p>Because a data frame is a list of columns, the list selections work too:</p>
-<div class="sourceCode" id="cb254"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb257"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">$</span><span class="va">name</span>               <span class="co"># a vector</span></span></code></pre></div>
 <pre><code>## [1] "TP53"  "BRCA1" "VAMP1" "FHIT"</code></pre>
-<div class="sourceCode" id="cb256"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb259"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[[</span><span class="st">"expression"</span><span class="op">]</span><span class="op">]</span>    <span class="co"># a vector</span></span></code></pre></div>
 <pre><code>## [1] 4.5 7.3 5.4 2.4</code></pre>
-<div class="sourceCode" id="cb258"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb261"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span><span class="st">"expression"</span><span class="op">]</span>      <span class="co"># a data frame with one column</span></span></code></pre></div>
 <pre><code>##   expression
 ## 1        4.5
@@ -584,24 +584,24 @@ Each of them can be</p>
 <li>a logical vector: <code>genes[c(TRUE, FALSE, TRUE, FALSE), ]</code>;</li>
 <li>empty, which means “all”: <code>genes[2, ]</code> is the whole second row.</li>
 </ul>
-<div class="sourceCode" id="cb260"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb263"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">]</span>                      <span class="co"># row 2, column 1</span></span></code></pre></div>
 <pre><code>## [1] "BRCA1"</code></pre>
-<div class="sourceCode" id="cb262"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb265"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span><span class="fl">2</span>, <span class="op">]</span>                       <span class="co"># row 2, all columns</span></span></code></pre></div>
 <pre><code>##    name significant expression
 ## 2 BRCA1        TRUE        7.3</code></pre>
-<div class="sourceCode" id="cb264"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb267"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"expression"</span><span class="op">)</span><span class="op">]</span> <span class="co"># rows 1 and 2, two columns</span></span></code></pre></div>
 <pre><code>##    name expression
 ## 1  TP53        4.5
 ## 2 BRCA1        7.3</code></pre>
-<div class="sourceCode" id="cb266"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb269"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span>, <span class="fl">3</span><span class="op">]</span>                       <span class="co"># column 3, as a vector</span></span></code></pre></div>
 <pre><code>## [1] 4.5 7.3 5.4 2.4</code></pre>
 <p>When the result is a single column, R returns a vector instead of a data frame.
 Use <code>drop = FALSE</code> to keep a data frame:</p>
-<div class="sourceCode" id="cb268"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb271"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span>, <span class="fl">3</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span></code></pre></div>
 <pre><code>##   expression
 ## 1        4.5
@@ -615,23 +615,23 @@ Use <code>drop = FALSE</code> to keep a data frame:</p>
 </h3>
 <p>The most common selection is: <em>all rows that meet a condition</em>. Just like with vectors (section <a href="basic-r.html#logical-indexing">3.9.2</a>),
 you put a logical vector in the row position:</p>
-<div class="sourceCode" id="cb270"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb273"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span><span class="va">genes</span><span class="op">$</span><span class="va">expression</span> <span class="op">&gt;</span> <span class="fl">5</span>, <span class="op">]</span></span></code></pre></div>
 <pre><code>##    name significant expression
 ## 2 BRCA1        TRUE        7.3
 ## 3 VAMP1       FALSE        5.4</code></pre>
-<div class="sourceCode" id="cb272"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb275"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">[</span><span class="va">genes</span><span class="op">$</span><span class="va">significant</span> <span class="op">&amp;</span> <span class="va">genes</span><span class="op">$</span><span class="va">expression</span> <span class="op">&gt;</span> <span class="fl">5</span>, <span class="st">"name"</span><span class="op">]</span></span></code></pre></div>
 <pre><code>## [1] "BRCA1"</code></pre>
 <p><code>genes$expression &gt; 5</code> gives one <code>TRUE</code> or <code>FALSE</code> per row; only the <code>TRUE</code> rows are kept.
 Don’t forget the comma: without it, R would select <em>columns</em>.</p>
 <p>With missing values, the condition is <code>NA</code> for some rows, and those rows show up as rows full of <code>NA</code>s.
 Exclude them explicitly:</p>
-<div class="sourceCode" id="cb274"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb277"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hot_days</span> <span class="op">&lt;-</span> <span class="va">airquality</span><span class="op">[</span><span class="va">airquality</span><span class="op">$</span><span class="va">Temp</span> <span class="op">&gt;</span> <span class="fl">90</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">$</span><span class="va">Ozone</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">hot_days</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 10</code></pre>
-<div class="sourceCode" id="cb276"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb279"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">hot_days</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##     Ozone Solar.R Wind Temp Month Day
 ## 69     97     267  6.3   92     7   8
@@ -646,7 +646,7 @@ easier to write and read.</p>
 </h3>
 <p>Assign a vector to a new column name to add a column; assign to an existing name to change it.
 Assigning <code>NULL</code> removes a column:</p>
-<div class="sourceCode" id="cb278"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb281"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genes</span><span class="op">$</span><span class="va">expression_log2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log2</a></span><span class="op">(</span><span class="va">genes</span><span class="op">$</span><span class="va">expression</span><span class="op">)</span>   <span class="co"># add a column</span></span>
 <span><span class="va">genes</span><span class="op">$</span><span class="va">name</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/chartr.html">tolower</a></span><span class="op">(</span><span class="va">genes</span><span class="op">$</span><span class="va">name</span><span class="op">)</span>                 <span class="co"># change a column</span></span>
 <span><span class="va">genes</span><span class="op">$</span><span class="va">significant</span> <span class="op">&lt;-</span> <span class="cn">NULL</span>                         <span class="co"># remove a column</span></span>
@@ -658,7 +658,7 @@ Assigning <code>NULL</code> removes a column:</p>
 ## 4  fhit        2.4        1.263034</code></pre>
 <p>The new column must have one value per row, or a single value that is recycled.</p>
 <p>To rename columns, assign new names to <code><a href="https://rdrr.io/r/base/names.html">names()</a></code>; to rename a single column, combine it with a selection:</p>
-<div class="sourceCode" id="cb280"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb283"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">genes</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">genes</span><span class="op">)</span> <span class="op">==</span> <span class="st">"expression_log2"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"log2_expr"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">genes</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "name"       "expression" "log2_expr"</code></pre>
@@ -669,7 +669,7 @@ Assigning <code>NULL</code> removes a column:</p>
 </h3>
 <p><code><a href="https://rdrr.io/r/base/cbind.html">rbind()</a></code> adds rows; the column names of both data frames must be the same.
 <code><a href="https://rdrr.io/r/base/cbind.html">cbind()</a></code> puts columns side by side; the number of rows must be the same.</p>
-<div class="sourceCode" id="cb282"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb285"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">batch_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"S1"</span>, <span class="st">"S2"</span><span class="op">)</span>, od <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.31</span>, <span class="fl">0.45</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">batch_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>sample <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"S3"</span>, <span class="st">"S4"</span>, <span class="st">"S5"</span><span class="op">)</span>, od <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.29</span>, <span class="fl">0.52</span>, <span class="fl">0.48</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">all_samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">batch_1</span>, <span class="va">batch_2</span><span class="op">)</span></span>
@@ -680,7 +680,7 @@ Assigning <code>NULL</code> removes a column:</p>
 ## 3     S3 0.29
 ## 4     S4 0.52
 ## 5     S5 0.48</code></pre>
-<div class="sourceCode" id="cb284"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb287"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">all_samples</span>, batch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   sample   od batch
 ## 1     S1 0.31     1
@@ -697,22 +697,22 @@ Assigning <code>NULL</code> removes a column:</p>
 </h2>
 <p><code><a href="https://rdrr.io/r/base/sort.html">sort()</a></code> returns the values of a vector in sorted order; <code>decreasing = TRUE</code> sorts from high to low.
 <code><a href="https://rdrr.io/r/base/rev.html">rev()</a></code> reverses a vector.</p>
-<div class="sourceCode" id="cb286"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb289"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">9</span>, <span class="fl">1</span>, <span class="fl">7</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 1 4 7 9</code></pre>
-<div class="sourceCode" id="cb288"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb291"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="va">x</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 9 7 4 1</code></pre>
 <p>To sort a data frame, you need <code><a href="https://rdrr.io/r/base/order.html">order()</a></code>. It does not return the sorted values, but the <strong>positions</strong> of the values in
 sorted order. Use that as the row selection:</p>
-<div class="sourceCode" id="cb290"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb293"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>                 <span class="co"># position of the smallest value first</span></span></code></pre></div>
 <pre><code>## [1] 3 1 4 2</code></pre>
-<div class="sourceCode" id="cb292"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb295"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">]</span>              <span class="co"># the same as sort(x)</span></span></code></pre></div>
 <pre><code>## [1] 1 4 7 9</code></pre>
-<div class="sourceCode" id="cb294"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb297"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">airquality_sorted</span> <span class="op">&lt;-</span> <span class="va">airquality</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">airquality</span><span class="op">$</span><span class="va">Temp</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">airquality_sorted</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##     Ozone Solar.R Wind Temp Month Day

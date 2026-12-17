@@ -258,14 +258,23 @@ Use the source editor for everything that lives longer than a few minutes: analy
 as scripts and R Markdown documents.</p>
 <p>The source editor is much more than a plain text editor such as Notepad or TextEdit: it knows the structure of R code,
 and helps you read and write it with colours, auto-completion and error alerts.
-Here is the same piece of code in the macOS TextEdit app and in the RStudio editor:</p>
-<div class="figure">
-<img src="figures/R_code_plain.png" alt=""><p class="caption">Code in TextEdit</p>
-</div>
-<div class="figure">
-<img src="figures/R_code_highlighted.png" alt=""><p class="caption">The same file in the RStudio editor</p>
-</div>
-<p>In RStudio you can clearly see which parts are code, numbers and text.</p>
+In a plain text editor, all code looks the same:</p>
+<pre class="text"><code># body mass index (BMI) of three patients
+weight_kg &lt;- c(72, 85.5, 60)
+height_m &lt;- c(1.80, 1.75, 1.62)
+bmi &lt;- weight_kg / height_m^2
+round(bmi, digits = 1)
+paste("Mean BMI:", round(mean(bmi), digits = 1))</code></pre>
+<p>The RStudio editor (like this book) gives the parts of the code their own colour:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># body mass index (BMI) of three patients</span></span>
+<span><span class="va">weight_kg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">72</span>, <span class="fl">85.5</span>, <span class="fl">60</span><span class="op">)</span></span>
+<span><span class="va">height_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.80</span>, <span class="fl">1.75</span>, <span class="fl">1.62</span><span class="op">)</span></span>
+<span><span class="va">bmi</span> <span class="op">&lt;-</span> <span class="va">weight_kg</span> <span class="op">/</span> <span class="va">height_m</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">bmi</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"Mean BMI:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">bmi</span><span class="op">)</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>With colours you see at a glance which parts are comments, numbers, text and function names.
+A missing quote or bracket shows up at once: everything after it gets the wrong colour.</p>
 <div id="rstudio-setup" class="section level3" number="2.4.1">
 <h3>
 <span class="header-section-number">2.4.1</span> Setting up RStudio<a class="anchor" aria-label="anchor" href="#rstudio-setup"><i class="fas fa-link"></i></a>
@@ -415,24 +424,24 @@ R Markdown is Markdown with embedded pieces of R code.</p>
 <li>Click the <strong>Knit</strong> button at the top of the editor (or press <code>Ctrl/Cmd + Shift + K</code>). The rendered report opens in the Viewer or a browser window.</li>
 </ol>
 <p>An R Markdown document has three parts. Here is a small, complete example:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="toolbox.html#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb5-2"><a href="toolbox.html#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Whale selenium"</span></span>
-<span id="cb5-3"><a href="toolbox.html#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
-<span id="cb5-4"><a href="toolbox.html#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2027-02-01"</span></span>
-<span id="cb5-5"><a href="toolbox.html#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">output:</span><span class="co"> html_document</span></span>
-<span id="cb5-6"><a href="toolbox.html#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb5-7"><a href="toolbox.html#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="toolbox.html#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
-<span id="cb5-9"><a href="toolbox.html#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="toolbox.html#cb5-10" aria-hidden="true" tabindex="-1"></a>Selenium concentrations were measured in the liver and teeth of **20 whales**.</span>
-<span id="cb5-11"><a href="toolbox.html#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="toolbox.html#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="in">```{r load-data}</span></span>
-<span id="cb5-13"><a href="toolbox.html#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="in">library(readr)</span></span>
-<span id="cb5-14"><a href="toolbox.html#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="in">whale &lt;- read_delim("data/whale_selenium.txt", delim = " ")</span></span>
-<span id="cb5-15"><a href="toolbox.html#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="in">summary(whale)</span></span>
-<span id="cb5-16"><a href="toolbox.html#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-17"><a href="toolbox.html#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="toolbox.html#cb5-18" aria-hidden="true" tabindex="-1"></a>The mean liver selenium concentration is <span class="in">`r round(mean(whale$liver.Se), 1)`</span> µg/g.</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a href="toolbox.html#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="toolbox.html#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Whale selenium"</span></span>
+<span id="cb7-3"><a href="toolbox.html#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb7-4"><a href="toolbox.html#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2027-02-01"</span></span>
+<span id="cb7-5"><a href="toolbox.html#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="an">output:</span><span class="co"> html_document</span></span>
+<span id="cb7-6"><a href="toolbox.html#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-7"><a href="toolbox.html#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="toolbox.html#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb7-9"><a href="toolbox.html#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="toolbox.html#cb7-10" aria-hidden="true" tabindex="-1"></a>Selenium concentrations were measured in the liver and teeth of **20 whales**.</span>
+<span id="cb7-11"><a href="toolbox.html#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="toolbox.html#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="in">```{r load-data}</span></span>
+<span id="cb7-13"><a href="toolbox.html#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="in">library(readr)</span></span>
+<span id="cb7-14"><a href="toolbox.html#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="in">whale &lt;- read_delim("data/whale_selenium.txt", delim = " ")</span></span>
+<span id="cb7-15"><a href="toolbox.html#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="in">summary(whale)</span></span>
+<span id="cb7-16"><a href="toolbox.html#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-17"><a href="toolbox.html#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="toolbox.html#cb7-18" aria-hidden="true" tabindex="-1"></a>The mean liver selenium concentration is <span class="in">`r round(mean(whale$liver.Se), 1)`</span> µg/g.</span></code></pre></div>
 <ol style="list-style-type: decimal">
 <li>The <strong>YAML header</strong> between the two <code>---</code> lines, with the document’s metadata and output format.</li>
 <li>
@@ -449,16 +458,16 @@ which puts a single result in a sentence.</li>
 <p>A code chunk has a header between curly braces and a body with the R code.
 The header starts with the language (<code>r</code>), followed by an optional label (a name, which must be unique in the document)
 and optional <strong>chunk options</strong> that tell <code>knitr</code>, the engine that runs the code, how to treat the code and its output:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a href="toolbox.html#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r scatter-demo, fig.asp = 0.6, out.width = '80%', fig.cap = 'A simple scatter plot'}</span></span>
-<span id="cb6-2"><a href="toolbox.html#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="in">set.seed(42)</span></span>
-<span id="cb6-3"><a href="toolbox.html#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="in">demo &lt;- data.frame(x = 1:100)</span></span>
-<span id="cb6-4"><a href="toolbox.html#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="in">demo$y &lt;- demo$x * rnorm(100, mean = 0.2, sd = 0.1) + rnorm(100)</span></span>
-<span id="cb6-5"><a href="toolbox.html#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(demo, aes(x = x, y = y)) +</span></span>
-<span id="cb6-6"><a href="toolbox.html#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_point()</span></span>
-<span id="cb6-7"><a href="toolbox.html#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb8-1"><a href="toolbox.html#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r scatter-demo, fig.asp = 0.6, out.width = '80%', fig.cap = 'A simple scatter plot'}</span></span>
+<span id="cb8-2"><a href="toolbox.html#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="in">set.seed(42)</span></span>
+<span id="cb8-3"><a href="toolbox.html#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="in">demo &lt;- data.frame(x = 1:100)</span></span>
+<span id="cb8-4"><a href="toolbox.html#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="in">demo$y &lt;- demo$x * rnorm(100, mean = 0.2, sd = 0.1) + rnorm(100)</span></span>
+<span id="cb8-5"><a href="toolbox.html#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(demo, aes(x = x, y = y)) +</span></span>
+<span id="cb8-6"><a href="toolbox.html#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_point()</span></span>
+<span id="cb8-7"><a href="toolbox.html#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div>
 <p>This chunk has label <code>scatter-demo</code> and specifies the <em>aspect ratio</em> (height / width) of the figure, its width relative to the page,
 and the figure caption. When the document is knitted, it produces this:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span><span class="va">demo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">)</span></span>
 <span><span class="va">demo</span><span class="op">$</span><span class="va">y</span> <span class="op">&lt;-</span> <span class="va">demo</span><span class="op">$</span><span class="va">x</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">100</span>, mean <span class="op">=</span> <span class="fl">0.2</span>, sd <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span>
@@ -565,8 +574,100 @@ Figure 2.3: A simple scatter plot
 <span class="header-section-number">2.6.3</span> Markdown syntax<a class="anchor" aria-label="anchor" href="#markdown-syntax"><i class="fas fa-link"></i></a>
 </h3>
 <p>Here are the most used Markdown elements:</p>
-<div class="figure">
-<img src="figures/markdownOverview.png" alt=""><p class="caption">Markdown syntax</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="55%">
+<col width="45%">
+</colgroup>
+<thead><tr class="header">
+<th>You write</th>
+<th>You get</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code># Title</code>, <code>## Section</code>, <code>### Subsection</code>
+</td>
+<td>a heading of level 1, 2 or 3 (with a space after the last <code>#</code>, and an empty line above the heading)</td>
+</tr>
+<tr class="even">
+<td>
+<code>*italic*</code> or <code>_italic_</code>
+</td>
+<td><em>italic</em></td>
+</tr>
+<tr class="odd">
+<td><code>**bold**</code></td>
+<td><strong>bold</strong></td>
+</tr>
+<tr class="even">
+<td>
+<code>`code`</code> (backticks)</td>
+<td>
+<code>code</code> in a fixed-width font</td>
+</tr>
+<tr class="odd">
+<td>
+<code>x^2^</code>, <code>H~2~O</code>
+</td>
+<td>x<sup>2</sup> (superscript), H<sub>2</sub>O (subscript)</td>
+</tr>
+<tr class="even">
+<td><code>[link text](https://www.r-project.org)</code></td>
+<td><a href="https://www.r-project.org">link text</a></td>
+</tr>
+<tr class="odd">
+<td><code>![caption](figures/plot.png)</code></td>
+<td>the image, with its caption</td>
+</tr>
+<tr class="even">
+<td>
+<code>- item</code> (or <code>* item</code>), one per line</td>
+<td>a bulleted list (indent with 2 spaces for a sublist)</td>
+</tr>
+<tr class="odd">
+<td>
+<code>1. item</code>, one per line</td>
+<td>a numbered list</td>
+</tr>
+<tr class="even">
+<td><code>&gt; text</code></td>
+<td>a block quote</td>
+</tr>
+<tr class="odd">
+<td>a line with three backticks before and after the lines</td>
+<td>a code block; <code>```{r}</code> starts an R code chunk</td>
+</tr>
+<tr class="even">
+<td>
+<code>---</code> on a line of its own</td>
+<td>a horizontal line</td>
+</tr>
+<tr class="odd">
+<td>an empty line</td>
+<td>a new paragraph (a single line break is not enough)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A short example. This Markdown:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode md"><code class="sourceCode markdown"><span id="cb10-1"><a href="toolbox.html#cb10-1" aria-hidden="true" tabindex="-1"></a>Penguins in the *Palmer* archipelago were measured from **2007 to 2009**:</span>
+<span id="cb10-2"><a href="toolbox.html#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="toolbox.html#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>bill length, in mm (<span class="in">`bill_length_mm`</span>)</span>
+<span id="cb10-4"><a href="toolbox.html#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>body mass, in grams (<span class="in">`body_mass_g`</span>)</span>
+<span id="cb10-5"><a href="toolbox.html#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="toolbox.html#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; The data are in the R package</span></span>
+<span id="cb10-7"><a href="toolbox.html#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="co">[</span><span class="ot">palmerpenguins</span><span class="co">](https://allisonhorst.github.io/palmerpenguins/)</span><span class="at">.</span></span></code></pre></div>
+<p>gives this result:</p>
+<div class="md-result">
+<p>Penguins in the <em>Palmer</em> archipelago were measured from <strong>2007 to 2009</strong>:</p>
+<ul>
+<li>bill length, in mm (<code>bill_length_mm</code>)</li>
+<li>body mass, in grams (<code>body_mass_g</code>)</li>
+</ul>
+<blockquote>
+<p>The data are in the R package
+<a href="https://allisonhorst.github.io/palmerpenguins/">palmerpenguins</a>.</p>
+</blockquote>
 </div>
 <p>You can also write equations, in LaTeX syntax. This:</p>
 <pre><code>$$d(p, q) = \sqrt{\sum_{i = 1}^{n}(q_i-p_i)^2}$$</code></pre>

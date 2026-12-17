@@ -254,32 +254,32 @@ the <code>#|</code> style is recommended because it is the same for all language
 <span class="header-section-number">B.3</span> Converting an R Markdown document, step by step<a class="anchor" aria-label="anchor" href="#quarto-convert"><i class="fas fa-link"></i></a>
 </h2>
 <p>Take this R Markdown document, <code>report.Rmd</code>:</p>
-<div class="sourceCode" id="cb1530"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1530-1"><a href="quarto.html#cb1530-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1530-2"><a href="quarto.html#cb1530-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Whale selenium"</span></span>
-<span id="cb1530-3"><a href="quarto.html#cb1530-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
-<span id="cb1530-4"><a href="quarto.html#cb1530-4" aria-hidden="true" tabindex="-1"></a><span class="an">output:</span><span class="co"> html_document</span></span>
-<span id="cb1530-5"><a href="quarto.html#cb1530-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1530-6"><a href="quarto.html#cb1530-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1530-7"><a href="quarto.html#cb1530-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
-<span id="cb1530-8"><a href="quarto.html#cb1530-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1530-9"><a href="quarto.html#cb1530-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r load-data, echo = FALSE, message = FALSE}</span></span>
-<span id="cb1530-10"><a href="quarto.html#cb1530-10" aria-hidden="true" tabindex="-1"></a><span class="in">library(ggplot2)</span></span>
-<span id="cb1530-11"><a href="quarto.html#cb1530-11" aria-hidden="true" tabindex="-1"></a><span class="in">library(readr)</span></span>
-<span id="cb1530-12"><a href="quarto.html#cb1530-12" aria-hidden="true" tabindex="-1"></a><span class="in">whale &lt;- read_delim("data/whale_selenium.txt", delim = " ")</span></span>
-<span id="cb1530-13"><a href="quarto.html#cb1530-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1530-14"><a href="quarto.html#cb1530-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1530-15"><a href="quarto.html#cb1530-15" aria-hidden="true" tabindex="-1"></a><span class="in">```{r scatter, fig.cap = "Tooth versus liver selenium", out.width = "70%"}</span></span>
-<span id="cb1530-16"><a href="quarto.html#cb1530-16" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(whale, aes(x = liver.Se, y = tooth.Se)) +</span></span>
-<span id="cb1530-17"><a href="quarto.html#cb1530-17" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_point()</span></span>
-<span id="cb1530-18"><a href="quarto.html#cb1530-18" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1530-19"><a href="quarto.html#cb1530-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1530-20"><a href="quarto.html#cb1530-20" aria-hidden="true" tabindex="-1"></a>The mean liver selenium concentration is <span class="in">`r round(mean(whale$liver.Se), 1)`</span> µg/g.</span></code></pre></div>
+<div class="sourceCode" id="cb1533"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1533-1"><a href="quarto.html#cb1533-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1533-2"><a href="quarto.html#cb1533-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Whale selenium"</span></span>
+<span id="cb1533-3"><a href="quarto.html#cb1533-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb1533-4"><a href="quarto.html#cb1533-4" aria-hidden="true" tabindex="-1"></a><span class="an">output:</span><span class="co"> html_document</span></span>
+<span id="cb1533-5"><a href="quarto.html#cb1533-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1533-6"><a href="quarto.html#cb1533-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1533-7"><a href="quarto.html#cb1533-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
+<span id="cb1533-8"><a href="quarto.html#cb1533-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1533-9"><a href="quarto.html#cb1533-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r load-data, echo = FALSE, message = FALSE}</span></span>
+<span id="cb1533-10"><a href="quarto.html#cb1533-10" aria-hidden="true" tabindex="-1"></a><span class="in">library(ggplot2)</span></span>
+<span id="cb1533-11"><a href="quarto.html#cb1533-11" aria-hidden="true" tabindex="-1"></a><span class="in">library(readr)</span></span>
+<span id="cb1533-12"><a href="quarto.html#cb1533-12" aria-hidden="true" tabindex="-1"></a><span class="in">whale &lt;- read_delim("data/whale_selenium.txt", delim = " ")</span></span>
+<span id="cb1533-13"><a href="quarto.html#cb1533-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1533-14"><a href="quarto.html#cb1533-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1533-15"><a href="quarto.html#cb1533-15" aria-hidden="true" tabindex="-1"></a><span class="in">```{r scatter, fig.cap = "Tooth versus liver selenium", out.width = "70%"}</span></span>
+<span id="cb1533-16"><a href="quarto.html#cb1533-16" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(whale, aes(x = liver.Se, y = tooth.Se)) +</span></span>
+<span id="cb1533-17"><a href="quarto.html#cb1533-17" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_point()</span></span>
+<span id="cb1533-18"><a href="quarto.html#cb1533-18" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1533-19"><a href="quarto.html#cb1533-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1533-20"><a href="quarto.html#cb1533-20" aria-hidden="true" tabindex="-1"></a>The mean liver selenium concentration is <span class="in">`r round(mean(whale$liver.Se), 1)`</span> µg/g.</span></code></pre></div>
 <ol style="list-style-type: decimal">
 <li><p><strong>Rename</strong> the file to <code>report.qmd</code> (or save a copy under that name).</p></li>
 <li><p><strong>Change the YAML header</strong>: replace <code>output: html_document</code> by <code>format: html</code>.</p></li>
 <li>
 <p><strong>Convert the chunk headers</strong> (optional, but recommended). <code>knitr</code> can do this for you:</p>
-<div class="sourceCode" id="cb1531"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1534"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/convert_chunk_header.html">convert_chunk_header</a></span><span class="op">(</span><span class="st">"report.Rmd"</span>, output <span class="op">=</span> <span class="st">"report.qmd"</span>, type <span class="op">=</span> <span class="st">"yaml"</span><span class="op">)</span></span></code></pre></div>
 <p>This moves all chunk options into <code>#|</code> lines, with Quarto’s names and values. It does not change the YAML header, so do step 2 afterwards.</p>
 </li>
@@ -287,36 +287,36 @@ the <code>#|</code> style is recommended because it is the same for all language
 <li><p><em>Optional</em>: use Quarto’s extra features, such as cross-references and callouts.</p></li>
 </ol>
 <p>The result, with a figure cross-reference and a callout added:</p>
-<div class="sourceCode" id="cb1532"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1532-1"><a href="quarto.html#cb1532-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1532-2"><a href="quarto.html#cb1532-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Whale selenium"</span></span>
-<span id="cb1532-3"><a href="quarto.html#cb1532-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
-<span id="cb1532-4"><a href="quarto.html#cb1532-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
-<span id="cb1532-5"><a href="quarto.html#cb1532-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1532-6"><a href="quarto.html#cb1532-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1532-7"><a href="quarto.html#cb1532-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
-<span id="cb1532-8"><a href="quarto.html#cb1532-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1532-9"><a href="quarto.html#cb1532-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1532-10"><a href="quarto.html#cb1532-10" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: load-data</span></span>
-<span id="cb1532-11"><a href="quarto.html#cb1532-11" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: false</span></span>
-<span id="cb1532-12"><a href="quarto.html#cb1532-12" aria-hidden="true" tabindex="-1"></a><span class="in">#| message: false</span></span>
-<span id="cb1532-13"><a href="quarto.html#cb1532-13" aria-hidden="true" tabindex="-1"></a><span class="in">library(ggplot2)</span></span>
-<span id="cb1532-14"><a href="quarto.html#cb1532-14" aria-hidden="true" tabindex="-1"></a><span class="in">library(readr)</span></span>
-<span id="cb1532-15"><a href="quarto.html#cb1532-15" aria-hidden="true" tabindex="-1"></a><span class="in">whale &lt;- read_delim("data/whale_selenium.txt", delim = " ")</span></span>
-<span id="cb1532-16"><a href="quarto.html#cb1532-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1532-17"><a href="quarto.html#cb1532-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1532-18"><a href="quarto.html#cb1532-18" aria-hidden="true" tabindex="-1"></a>@fig-scatter shows that the two concentrations are related.</span>
-<span id="cb1532-19"><a href="quarto.html#cb1532-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1532-20"><a href="quarto.html#cb1532-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1532-21"><a href="quarto.html#cb1532-21" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: fig-scatter</span></span>
-<span id="cb1532-22"><a href="quarto.html#cb1532-22" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: Tooth versus liver selenium</span></span>
-<span id="cb1532-23"><a href="quarto.html#cb1532-23" aria-hidden="true" tabindex="-1"></a><span class="in">#| out-width: 70%</span></span>
-<span id="cb1532-24"><a href="quarto.html#cb1532-24" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(whale, aes(x = liver.Se, y = tooth.Se)) +</span></span>
-<span id="cb1532-25"><a href="quarto.html#cb1532-25" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_point()</span></span>
-<span id="cb1532-26"><a href="quarto.html#cb1532-26" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1532-27"><a href="quarto.html#cb1532-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1532-28"><a href="quarto.html#cb1532-28" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
-<span id="cb1532-29"><a href="quarto.html#cb1532-29" aria-hidden="true" tabindex="-1"></a>The mean liver selenium concentration is <span class="in">`r round(mean(whale$liver.Se), 1)`</span> µg/g.</span>
-<span id="cb1532-30"><a href="quarto.html#cb1532-30" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
+<div class="sourceCode" id="cb1535"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1535-1"><a href="quarto.html#cb1535-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1535-2"><a href="quarto.html#cb1535-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Whale selenium"</span></span>
+<span id="cb1535-3"><a href="quarto.html#cb1535-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
+<span id="cb1535-4"><a href="quarto.html#cb1535-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb1535-5"><a href="quarto.html#cb1535-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1535-6"><a href="quarto.html#cb1535-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1535-7"><a href="quarto.html#cb1535-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
+<span id="cb1535-8"><a href="quarto.html#cb1535-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1535-9"><a href="quarto.html#cb1535-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1535-10"><a href="quarto.html#cb1535-10" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: load-data</span></span>
+<span id="cb1535-11"><a href="quarto.html#cb1535-11" aria-hidden="true" tabindex="-1"></a><span class="in">#| echo: false</span></span>
+<span id="cb1535-12"><a href="quarto.html#cb1535-12" aria-hidden="true" tabindex="-1"></a><span class="in">#| message: false</span></span>
+<span id="cb1535-13"><a href="quarto.html#cb1535-13" aria-hidden="true" tabindex="-1"></a><span class="in">library(ggplot2)</span></span>
+<span id="cb1535-14"><a href="quarto.html#cb1535-14" aria-hidden="true" tabindex="-1"></a><span class="in">library(readr)</span></span>
+<span id="cb1535-15"><a href="quarto.html#cb1535-15" aria-hidden="true" tabindex="-1"></a><span class="in">whale &lt;- read_delim("data/whale_selenium.txt", delim = " ")</span></span>
+<span id="cb1535-16"><a href="quarto.html#cb1535-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1535-17"><a href="quarto.html#cb1535-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1535-18"><a href="quarto.html#cb1535-18" aria-hidden="true" tabindex="-1"></a>@fig-scatter shows that the two concentrations are related.</span>
+<span id="cb1535-19"><a href="quarto.html#cb1535-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1535-20"><a href="quarto.html#cb1535-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1535-21"><a href="quarto.html#cb1535-21" aria-hidden="true" tabindex="-1"></a><span class="in">#| label: fig-scatter</span></span>
+<span id="cb1535-22"><a href="quarto.html#cb1535-22" aria-hidden="true" tabindex="-1"></a><span class="in">#| fig-cap: Tooth versus liver selenium</span></span>
+<span id="cb1535-23"><a href="quarto.html#cb1535-23" aria-hidden="true" tabindex="-1"></a><span class="in">#| out-width: 70%</span></span>
+<span id="cb1535-24"><a href="quarto.html#cb1535-24" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(whale, aes(x = liver.Se, y = tooth.Se)) +</span></span>
+<span id="cb1535-25"><a href="quarto.html#cb1535-25" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_point()</span></span>
+<span id="cb1535-26"><a href="quarto.html#cb1535-26" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1535-27"><a href="quarto.html#cb1535-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1535-28"><a href="quarto.html#cb1535-28" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb1535-29"><a href="quarto.html#cb1535-29" aria-hidden="true" tabindex="-1"></a>The mean liver selenium concentration is <span class="in">`r round(mean(whale$liver.Se), 1)`</span> µg/g.</span>
+<span id="cb1535-30"><a href="quarto.html#cb1535-30" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
 <p>Note that a figure can only be cross-referenced when its label starts with <code>fig-</code>; Quarto then numbers it
 and replaces <code>@fig-scatter</code> by “Figure 1”. The same works for tables (<code>tbl-</code>) and sections (<code>sec-</code>).</p>
 </div>
@@ -326,17 +326,17 @@ and replaces <code>@fig-scatter</code> by “Figure 1”. The same works for tab
 </h2>
 <p>In R Markdown you set options for all chunks in a setup chunk with <code>knitr::opts_chunk$set(echo = FALSE)</code>.
 In Quarto you put them in the YAML header, under <code>execute:</code> (for code execution) and under the format (for figures):</p>
-<div class="sourceCode" id="cb1533"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1533-1"><a href="quarto.html#cb1533-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb1533-2"><a href="quarto.html#cb1533-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Whale selenium"</span></span>
-<span id="cb1533-3"><a href="quarto.html#cb1533-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb1533-4"><a href="quarto.html#cb1533-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb1533-5"><a href="quarto.html#cb1533-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">6</span></span>
-<span id="cb1533-6"><a href="quarto.html#cb1533-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig-height</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
-<span id="cb1533-7"><a href="quarto.html#cb1533-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb1533-8"><a href="quarto.html#cb1533-8" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
-<span id="cb1533-9"><a href="quarto.html#cb1533-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb1533-10"><a href="quarto.html#cb1533-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb1533-11"><a href="quarto.html#cb1533-11" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<div class="sourceCode" id="cb1536"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1536-1"><a href="quarto.html#cb1536-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb1536-2"><a href="quarto.html#cb1536-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Whale selenium"</span></span>
+<span id="cb1536-3"><a href="quarto.html#cb1536-3" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb1536-4"><a href="quarto.html#cb1536-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb1536-5"><a href="quarto.html#cb1536-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">6</span></span>
+<span id="cb1536-6"><a href="quarto.html#cb1536-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">fig-height</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
+<span id="cb1536-7"><a href="quarto.html#cb1536-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1536-8"><a href="quarto.html#cb1536-8" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb1536-9"><a href="quarto.html#cb1536-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb1536-10"><a href="quarto.html#cb1536-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb1536-11"><a href="quarto.html#cb1536-11" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 </div>
 <div id="quarto-more" class="section level2" number="21.5">
 <h2>

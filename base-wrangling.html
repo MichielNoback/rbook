@@ -207,18 +207,18 @@ function exists.</p>
 </h3>
 <p><code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> needs the data (<code>X</code>), the margin (<code>MARGIN</code>: <code>1</code> = rows, <code>2</code> = columns) and the function (<code>FUN</code>).
 Extra arguments for the function come after it, such as <code>na.rm = TRUE</code> here:</p>
-<div class="sourceCode" id="cb1546"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1549"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">cars</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## speed  dist 
 ##  15.4  43.0</code></pre>
-<div class="sourceCode" id="cb1548"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1551"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">airquality</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="va">mean</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   Ozone Solar.R    Wind    Temp 
 ##   42.13  185.93    9.96   77.88</code></pre>
 <p>For sums and means there are faster vectorised functions: <code><a href="https://rdrr.io/r/base/colSums.html">colMeans()</a></code>, <code><a href="https://rdrr.io/r/base/colSums.html">colSums()</a></code>, <code><a href="https://rdrr.io/r/base/colSums.html">rowMeans()</a></code> and <code><a href="https://rdrr.io/r/base/colSums.html">rowSums()</a></code>.
 <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> is useful for other functions, including your own. You can write a short function in place, with the
 <code>\(x)</code> notation (short for <code>function(x)</code>, see section <a href="flow-control.html#writing-functions">8.3</a>):</p>
-<div class="sourceCode" id="cb1550"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1553"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## the range (max - min) of the four measurements of the first three flowers</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">iris</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, MARGIN <span class="op">=</span> <span class="fl">1</span>, FUN <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   1   2   3 
@@ -226,7 +226,7 @@ Extra arguments for the function come after it, such as <code>na.rm = TRUE</code
 <div class="attention">
 <p><code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> first converts a data frame to a <strong>matrix</strong>, and a matrix has only one data type.
 When a data frame has one non-numeric column, <em>everything</em> becomes text:</p>
-<div class="sourceCode" id="cb1552"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1555"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">iris</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="va">class</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Sepal.Length  Sepal.Width Petal.Length  Petal.Width      Species 
 ##  "character"  "character"  "character"  "character"  "character"</code></pre>
@@ -239,7 +239,7 @@ or use <code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code>/<c
 <span class="header-section-number">D.1.2</span> <code>lapply()</code>, <code>sapply()</code> and <code>vapply()</code>: lists<a class="anchor" aria-label="anchor" href="#lapply-sapply"><i class="fas fa-link"></i></a>
 </h3>
 <p><code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> applies a function to every element of a list and always returns a list of the same length:</p>
-<div class="sourceCode" id="cb1554"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1557"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">numbers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
 <span>  one <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>,</span>
 <span>  two <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">2</span>, <span class="fl">6</span>, <span class="fl">1</span><span class="op">)</span>,</span>
@@ -256,16 +256,16 @@ or use <code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code>/<c
 ## [1] 7</code></pre>
 <p><code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code> does the same but simplifies the result: here to a named vector. When the results have different lengths,
 it cannot simplify and returns a list, just like <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>:</p>
-<div class="sourceCode" id="cb1556"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1559"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">numbers</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   one   two three 
 ##  2.67  3.00  7.00</code></pre>
-<div class="sourceCode" id="cb1558"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1561"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">numbers</span>, FUN <span class="op">=</span> <span class="va">range</span><span class="op">)</span>   <span class="co"># every result has length 2: a matrix</span></span></code></pre></div>
 <pre><code>##      one two three
 ## [1,]   1   1     5
 ## [2,]   4   6     9</code></pre>
-<div class="sourceCode" id="cb1560"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1563"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">numbers</span>, FUN <span class="op">=</span> <span class="va">sqrt</span><span class="op">)</span>    <span class="co"># different lengths: a list</span></span></code></pre></div>
 <pre><code>## $one
 ## [1] 1.00 1.73 2.00
@@ -277,17 +277,17 @@ it cannot simplify and returns a list, just like <code><a href="https://rdrr.io/
 ## [1] 2.24 2.65 2.45 2.83 3.00</code></pre>
 <p>Because the type of the result depends on the data, <code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code> can surprise you in a script. <code><a href="https://rdrr.io/r/base/lapply.html">vapply()</a></code> is the safe
 variant: you tell it what each result looks like (<code>FUN.VALUE</code>), and it gives an error when a result does not match:</p>
-<div class="sourceCode" id="cb1562"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1565"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">numbers</span>, FUN <span class="op">=</span> <span class="va">mean</span>, FUN.VALUE <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span>   <span class="co"># each result: one number</span></span></code></pre></div>
 <pre><code>##   one   two three 
 ##  2.67  3.00  7.00</code></pre>
 <p>A data frame is a list of columns, so these functions also work column by column on a data frame,
 each column keeping its own type:</p>
-<div class="sourceCode" id="cb1564"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1567"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">iris</span>, FUN <span class="op">=</span> <span class="va">class</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Sepal.Length  Sepal.Width Petal.Length  Petal.Width      Species 
 ##    "numeric"    "numeric"    "numeric"    "numeric"     "factor"</code></pre>
-<div class="sourceCode" id="cb1566"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1569"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, FUN <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>   <span class="co"># coefficient of variation</span></span></code></pre></div>
 <pre><code>## Sepal.Length  Sepal.Width Petal.Length  Petal.Width 
 ##         0.14         0.14         0.47         0.64</code></pre>
@@ -298,7 +298,7 @@ each column keeping its own type:</p>
 </h3>
 <p><code><a href="https://rdrr.io/r/base/tapply.html">tapply()</a></code> splits a vector into groups, given by a second vector (usually a factor),
 and applies a function to each group:</p>
-<div class="sourceCode" id="cb1568"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1571"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">chickwts</span><span class="op">$</span><span class="va">weight</span>, INDEX <span class="op">=</span> <span class="va">chickwts</span><span class="op">$</span><span class="va">feed</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    casein horsebean   linseed  meatmeal   soybean sunflower 
 ##       324       160       219       277       246       329</code></pre>
@@ -315,17 +315,17 @@ and applies a function to each group:</p>
 <p><code><a href="https://rdrr.io/r/base/split.html">split()</a></code> divides a vector or data frame into groups and returns a <strong>list</strong> with one element per group.
 Together with <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> and <code>do.call(rbind, ...)</code> this is the base R version of a grouped analysis
 (“split, apply, combine”):</p>
-<div class="sourceCode" id="cb1570"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1573"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">per_feed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html">split</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">chickwts</span>, f <span class="op">=</span> <span class="va">chickwts</span><span class="op">$</span><span class="va">feed</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">per_feed</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] "casein"    "horsebean" "linseed"   "meatmeal"  "soybean"   "sunflower"</code></pre>
-<div class="sourceCode" id="cb1572"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1575"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">per_feed</span><span class="op">$</span><span class="va">casein</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    weight   feed
 ## 60    368 casein
 ## 61    390 casein
 ## 62    379 casein</code></pre>
-<div class="sourceCode" id="cb1574"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1577"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## apply: a one-row data frame per group</span></span>
 <span><span class="va">feed_stats</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">per_feed</span>, \<span class="op">(</span><span class="va">df</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>feed <span class="op">=</span> <span class="va">df</span><span class="op">$</span><span class="va">feed</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span>, mean_weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">weight</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -346,7 +346,7 @@ does the same.</p>
 <span class="header-section-number">D.2.2</span> <code>merge()</code>: joining two data frames<a class="anchor" aria-label="anchor" href="#merge"><i class="fas fa-link"></i></a>
 </h3>
 <p><code><a href="https://rdrr.io/r/base/merge.html">merge()</a></code> joins two data frames on one or more key columns, like the dplyr joins (section <a href="dplyr-advanced.html#joins">10.5</a>):</p>
-<div class="sourceCode" id="cb1576"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1579"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"s1"</span>, <span class="st">"s2"</span>, <span class="st">"s3"</span>, <span class="st">"s4"</span><span class="op">)</span>,</span>
 <span>                      treatment <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"control"</span>, <span class="st">"drug"</span>, <span class="st">"drug"</span>, <span class="st">"control"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">measurements</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"s1"</span>, <span class="st">"s2"</span>, <span class="st">"s3"</span>, <span class="st">"s5"</span><span class="op">)</span>,</span>
@@ -356,14 +356,14 @@ does the same.</p>
 ## 1 s1   control 0.41
 ## 2 s2      drug 0.95
 ## 3 s3      drug 0.88</code></pre>
-<div class="sourceCode" id="cb1578"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1581"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="va">samples</span>, <span class="va">measurements</span>, by <span class="op">=</span> <span class="st">"id"</span>, all.x <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># left join: all samples</span></span></code></pre></div>
 <pre><code>##   id treatment   od
 ## 1 s1   control 0.41
 ## 2 s2      drug 0.95
 ## 3 s3      drug 0.88
 ## 4 s4   control   NA</code></pre>
-<div class="sourceCode" id="cb1580"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1583"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="va">samples</span>, <span class="va">measurements</span>, by <span class="op">=</span> <span class="st">"id"</span>, all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>    <span class="co"># full join: all ids</span></span></code></pre></div>
 <pre><code>##   id treatment   od
 ## 1 s1   control 0.41
@@ -381,7 +381,7 @@ does the same.</p>
 </h2>
 <p><code><a href="https://rdrr.io/r/stats/aggregate.html">aggregate()</a></code> splits the data into groups, computes a summary for each group and returns a data frame.
 The easiest form uses a formula: <code>values ~ groups</code>.</p>
-<div class="sourceCode" id="cb1582"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1585"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">weight</span> <span class="op">~</span> <span class="va">feed</span>, data <span class="op">=</span> <span class="va">chickwts</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##        feed weight
 ## 1    casein    324
@@ -391,7 +391,7 @@ The easiest form uses a formula: <code>values ~ groups</code>.</p>
 ## 5   soybean    246
 ## 6 sunflower    329</code></pre>
 <p>Several value columns go in <code><a href="https://rdrr.io/r/base/cbind.html">cbind()</a></code>, all other columns are <code>.</code>, and several grouping columns are joined with <code>+</code>:</p>
-<div class="sourceCode" id="cb1584"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1587"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">Temp</span>, <span class="va">Wind</span><span class="op">)</span> <span class="op">~</span> <span class="va">Month</span>, data <span class="op">=</span> <span class="va">airquality</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   Month Temp  Wind
 ## 1     5 65.5 11.62
@@ -399,7 +399,7 @@ The easiest form uses a formula: <code>values ~ groups</code>.</p>
 ## 3     7 83.9  8.94
 ## 4     8 84.0  8.79
 ## 5     9 76.9 10.18</code></pre>
-<div class="sourceCode" id="cb1586"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1589"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">aq</span> <span class="op">&lt;-</span> <span class="va">airquality</span>   <span class="co"># a copy: the built-in dataset is not changed</span></span>
 <span><span class="va">aq</span><span class="op">$</span><span class="va">temp_class</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">aq</span><span class="op">$</span><span class="va">Temp</span>, breaks <span class="op">=</span> <span class="fl">2</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"low"</span>, <span class="st">"high"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">Wind</span> <span class="op">~</span> <span class="va">Month</span> <span class="op">+</span> <span class="va">temp_class</span>, data <span class="op">=</span> <span class="va">aq</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
@@ -417,7 +417,7 @@ The easiest form uses a formula: <code>values ~ groups</code>.</p>
 <div class="attention">
 <p>With a formula, <code><a href="https://rdrr.io/r/stats/aggregate.html">aggregate()</a></code> silently <strong>drops every row with an <code>NA</code></strong> in one of the columns used. So the mean
 Ozone per month changes when you add <code>Solar.R</code>, which has <code>NA</code>s in other rows:</p>
-<div class="sourceCode" id="cb1588"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1591"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">Ozone</span> <span class="op">~</span> <span class="va">Month</span>, data <span class="op">=</span> <span class="va">airquality</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   Month Ozone
 ## 1     5  23.6
@@ -425,7 +425,7 @@ Ozone per month changes when you add <code>Solar.R</code>, which has <code>NA</c
 ## 3     7  59.1
 ## 4     8  60.0
 ## 5     9  31.4</code></pre>
-<div class="sourceCode" id="cb1590"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1593"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">Ozone</span>, <span class="va">Solar.R</span><span class="op">)</span> <span class="op">~</span> <span class="va">Month</span>, data <span class="op">=</span> <span class="va">airquality</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   Month Ozone Solar.R
 ## 1     5  24.1     182
@@ -434,7 +434,7 @@ Ozone per month changes when you add <code>Solar.R</code>, which has <code>NA</c
 ## 4     8  60.0     173
 ## 5     9  31.4     168</code></pre>
 <p>To keep all rows, pass the <code>NA</code>s on (<code>na.action = na.pass</code>) and remove them per column in the function:</p>
-<div class="sourceCode" id="cb1592"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1595"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">Ozone</span>, <span class="va">Solar.R</span><span class="op">)</span> <span class="op">~</span> <span class="va">Month</span>, data <span class="op">=</span> <span class="va">airquality</span>,</span>
 <span>          FUN <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, na.action <span class="op">=</span> <span class="va">na.pass</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   Month Ozone Solar.R
@@ -446,7 +446,7 @@ Ozone per month changes when you add <code>Solar.R</code>, which has <code>NA</c
 </div>
 <p>The other form of <code><a href="https://rdrr.io/r/stats/aggregate.html">aggregate()</a></code> takes vectors: the values as <code>x</code> and the groups as a named list <code>by</code>.
 It keeps the <code>NA</code> rows. <code><a href="https://rdrr.io/r/base/with.html">with()</a></code> saves you from typing the data frame name before every column:</p>
-<div class="sourceCode" id="cb1594"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1597"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">aq</span>, <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Wind</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>month <span class="op">=</span> <span class="va">Month</span>, temperature <span class="op">=</span> <span class="va">temp_class</span><span class="op">)</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    month temperature     x
 ## 1      5         low 11.71
@@ -590,7 +590,7 @@ key column <code>id</code>. Use <code>?function</code> for the details.</p>
 <p><code>df[df$a &gt; 1, ]</code> keeps rows where <code>a</code> is <code>NA</code>, as rows full of <code>NA</code>s. <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code>, <code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code> and <code><a href="https://rdrr.io/r/base/which.html">which()</a></code> drop them.</p>
 </div>
 <p>The “grouped summary” row in action: there is more than one way to do it.</p>
-<div class="sourceCode" id="cb1596"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1599"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="va">weight</span> <span class="op">~</span> <span class="va">feed</span>, data <span class="op">=</span> <span class="va">chickwts</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##        feed weight
 ## 1    casein    324
@@ -599,15 +599,15 @@ key column <code>id</code>. Use <code>?function</code> for the details.</p>
 ## 4  meatmeal    277
 ## 5   soybean    246
 ## 6 sunflower    329</code></pre>
-<div class="sourceCode" id="cb1598"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1601"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">chickwts</span><span class="op">$</span><span class="va">weight</span>, <span class="va">chickwts</span><span class="op">$</span><span class="va">feed</span>, <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    casein horsebean   linseed  meatmeal   soybean sunflower 
 ##       324       160       219       277       246       329</code></pre>
-<div class="sourceCode" id="cb1600"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1603"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/split.html">split</a></span><span class="op">(</span><span class="va">chickwts</span><span class="op">$</span><span class="va">weight</span>, <span class="va">chickwts</span><span class="op">$</span><span class="va">feed</span><span class="op">)</span>, <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##    casein horsebean   linseed  meatmeal   soybean sunflower 
 ##       324       160       219       277       246       329</code></pre>
-<div class="sourceCode" id="cb1602"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1605"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span><span class="va">chickwts</span>, mean_weight <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">weight</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">feed</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##        feed mean_weight
 ## 1 horsebean         160
@@ -653,7 +653,7 @@ you specify. On a data frame they work column by column.</li>
 </h3>
 <p>File <code>data/whale_selenium.txt</code> contains the selenium concentration in the liver and the teeth of 20 whales.
 Read it with base R; the first column (the whale number) becomes the row names:</p>
-<div class="sourceCode" id="cb1604"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1607"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">whale_selenium</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="st">"data/whale_selenium.txt"</span>, header <span class="op">=</span> <span class="cn">TRUE</span>, row.names <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong> [❋]
 Report the means of both columns using <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code>.</p>
@@ -719,20 +719,20 @@ to the formation of oxalate crystals?</p>
 <h3>
 <span class="header-section-number">D.7.1</span> Whale selenium<a class="anchor" aria-label="anchor" href="#sol-whale-selenium"><i class="fas fa-link"></i></a>
 </h3>
-<div class="sourceCode" id="cb1606"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1609"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">whale_selenium</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.table</a></span><span class="op">(</span><span class="st">"data/whale_selenium.txt"</span>, header <span class="op">=</span> <span class="cn">TRUE</span>, row.names <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><strong>A</strong></p>
-<div class="sourceCode" id="cb1607"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1610"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">whale_selenium</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## liver.Se tooth.Se 
 ##     20.7    156.6</code></pre>
 <p><strong>B</strong></p>
-<div class="sourceCode" id="cb1609"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1612"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">whale_selenium</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="va">sd</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## liver.Se tooth.Se 
 ##     13.4     36.1</code></pre>
 <p><strong>C</strong></p>
-<div class="sourceCode" id="cb1611"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1614"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sem</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
@@ -741,7 +741,7 @@ to the formation of oxalate crystals?</p>
 ##     3.01     8.06</code></pre>
 <p><strong>D</strong>
 No <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> needed: <code>/</code> is vectorised and divides the two columns element by element.</p>
-<div class="sourceCode" id="cb1613"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1616"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">whale_selenium</span><span class="op">$</span><span class="va">ratio</span> <span class="op">&lt;-</span> <span class="va">whale_selenium</span><span class="op">$</span><span class="va">tooth.Se</span> <span class="op">/</span> <span class="va">whale_selenium</span><span class="op">$</span><span class="va">liver.Se</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">whale_selenium</span>, mapping <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ratio</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>bins <span class="op">=</span> <span class="fl">15</span><span class="op">)</span> <span class="op">+</span></span>
@@ -750,7 +750,7 @@ No <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> needed: 
 <p><strong>E</strong>
 <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> converts the data frame to a matrix. Because <code>level</code> is text, the whole matrix becomes text,
 and <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code> of text gives <code>NA</code> with a warning.</p>
-<div class="sourceCode" id="cb1614"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1617"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">whale_selenium</span><span class="op">$</span><span class="va">level</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">whale_selenium</span><span class="op">$</span><span class="va">liver.Se</span> <span class="op">&gt;</span> <span class="fl">20</span>, <span class="st">"high"</span>, <span class="st">"low"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">whale_selenium</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## Warning in mean.default(newX[, i], ...): argument is not numeric or logical:
@@ -765,11 +765,11 @@ and <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code> of text g
 ##       NA       NA       NA       NA</code></pre>
 <p>Two solutions: use only the numeric columns, or use <code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code>/<code><a href="https://rdrr.io/r/base/lapply.html">vapply()</a></code>, which handle every column separately
 (the text column still gives <code>NA</code>, but the others are correct):</p>
-<div class="sourceCode" id="cb1617"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1620"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">whale_selenium</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"liver.Se"</span>, <span class="st">"tooth.Se"</span>, <span class="st">"ratio"</span><span class="op">)</span><span class="op">]</span>, MARGIN <span class="op">=</span> <span class="fl">2</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## liver.Se tooth.Se    ratio 
 ##     20.7    156.6     10.6</code></pre>
-<div class="sourceCode" id="cb1619"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1622"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colMeans</a></span><span class="op">(</span><span class="va">whale_selenium</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"liver.Se"</span>, <span class="st">"tooth.Se"</span>, <span class="st">"ratio"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## liver.Se tooth.Se    ratio 
 ##     20.7    156.6     10.6</code></pre>
@@ -779,15 +779,15 @@ and <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code> of text g
 <span class="header-section-number">D.7.2</span> Urine properties<a class="anchor" aria-label="anchor" href="#sol-urine"><i class="fas fa-link"></i></a>
 </h3>
 <p><strong>A</strong></p>
-<div class="sourceCode" id="cb1621"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1624"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">urine</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"data/urine.csv"</span><span class="op">)</span></span></code></pre></div>
 <p><strong>B</strong></p>
-<div class="sourceCode" id="cb1622"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1625"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">urine</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">urine</span><span class="op">)</span> <span class="op">==</span> <span class="st">"r"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"ox_crystals"</span></span>
 <span><span class="va">urine</span><span class="op">$</span><span class="va">ox_crystals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">urine</span><span class="op">$</span><span class="va">ox_crystals</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"no"</span>, <span class="st">"yes"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><strong>C</strong>
 There are missing values, so <code>na.rm = TRUE</code> is needed.</p>
-<div class="sourceCode" id="cb1623"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1626"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mean_and_sd</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>    sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
@@ -799,7 +799,7 @@ There are missing values, so <code>na.rm = TRUE</code> is needed.</p>
 <p><strong>D</strong>
 Two specimens have an <code>NA</code> (in <code>osmo</code> and <code>cond</code>); with the default <code>na.action</code>, <code><a href="https://rdrr.io/r/stats/aggregate.html">aggregate()</a></code> would drop them
 from <em>all</em> columns.</p>
-<div class="sourceCode" id="cb1625"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb1628"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">gravity</span>, <span class="va">ph</span>, <span class="va">osmo</span>, <span class="va">cond</span>, <span class="va">urea</span>, <span class="va">calc</span><span class="op">)</span> <span class="op">~</span> <span class="va">ox_crystals</span>, data <span class="op">=</span> <span class="va">urine</span>,</span>
 <span>          FUN <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>, na.action <span class="op">=</span> <span class="va">na.pass</span><span class="op">)</span></span></code></pre></div>
 <pre><code>##   ox_crystals gravity   ph osmo cond urea calc
